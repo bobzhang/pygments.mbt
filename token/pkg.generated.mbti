@@ -185,15 +185,15 @@ pub struct TokenType {
 }
 pub fn TokenType::compare(Self, Self) -> Int32
 pub fn TokenType::equal(Self, Self) -> Bool
+pub fn TokenType::ge(Self, Self) -> Bool
+pub fn TokenType::gt(Self, Self) -> Bool
 pub fn TokenType::hash(Self) -> Int32
 pub fn TokenType::hash_combine(Self, Hasher) -> Unit
 pub fn TokenType::is_subtype_of(Self, Self) -> Bool
 pub fn TokenType::last(Self) -> String
+pub fn TokenType::le(Self, Self) -> Bool
+pub fn TokenType::lt(Self, Self) -> Bool
 pub fn TokenType::not_equal(Self, Self) -> Bool
-pub fn TokenType::op_ge(Self, Self) -> Bool
-pub fn TokenType::op_gt(Self, Self) -> Bool
-pub fn TokenType::op_le(Self, Self) -> Bool
-pub fn TokenType::op_lt(Self, Self) -> Bool
 #deprecated
 pub fn TokenType::output(Self, &Logger) -> Unit
 pub fn TokenType::parent(Self) -> Self?
