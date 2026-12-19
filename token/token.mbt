@@ -3,8 +3,8 @@
 /// (`Token.Name.Builtin`, ...). Token types are interned, so equality is
 /// identity.
 #derive(Eq, Hash, Compare)
-pub struct TokenType {
-  priv id : Int32
+struct TokenType {
+  id : Int32
 }
 
 ///|
