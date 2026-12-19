@@ -33,6 +33,7 @@ jobs:
         run: moon fmt --check
 
       - name: Interface check
+        if: matrix.moonbit == 'pre-release'
         run: |
           moon info
           git diff --exit-code -- '*.mbti'
