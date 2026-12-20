@@ -6,7 +6,7 @@ test "latex correct output" {
   let tokens = @lexers.get_lexer_by_name("python").get_tokens(
     "def f(x):\n    return x  # comment\n",
   )
-  let out = @formatters.LatexFormatter::new(options={ "nowrap": "True" }).format(
+  let out = @formatters.LatexFormatter(options={ "nowrap": "True" }).format(
     tokens,
   )
   assert_true(!out.contains("\\begin{Verbatim}"))

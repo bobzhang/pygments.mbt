@@ -73,7 +73,7 @@ let things_db_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ThingsDBLexer",
     [
       "root", "expression", "comments", "whitespace", "names", "comment", "arguments",
@@ -106,7 +106,7 @@ let things_db_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn things_db_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     things_db_lexer_info,
     options,
     opts => things_db_lexer(options=opts),

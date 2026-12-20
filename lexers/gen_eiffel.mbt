@@ -57,7 +57,7 @@ let eiffel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(705, 8, Emit(tk_name_class), None),
     r(137, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "EiffelLexer",
     ["root", "numbers"],
     rules,
@@ -72,12 +72,9 @@ let eiffel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `EiffelLexer` (Eiffel).
 pub fn eiffel_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    eiffel_lexer_info,
-    options,
-    opts => eiffel_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, eiffel_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(eiffel_lexer_info, options, opts => eiffel_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, eiffel_lexer_def.force(), text, stack))
 }

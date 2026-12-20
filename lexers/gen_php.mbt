@@ -142,7 +142,7 @@ let php_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5512, 26, Emit(tk_name_decorator), None),
     r(96, 26, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PhpLexer",
     [
       "root", "php", "magicconstants", "variablevariable", "magicfuncs", "classname",
@@ -180,7 +180,7 @@ let php_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PhpLexer` (PHP).
 pub fn php_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     php_lexer_info,
     options,
     opts => php_lexer(options=opts),
@@ -208,7 +208,7 @@ pub let psysh_console_lexer_info : @lexer.LexerInfo = {
 pub fn psysh_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     psysh_console_lexer_info,
     options,
     opts => psysh_console_lexer(options=opts),
@@ -257,7 +257,7 @@ let zephir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(92, 24, Emit(tk_literal_string_double), None),
     r(93, 24, Emit(tk_literal_string_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ZephirLexer",
     ["commentsandwhitespace", "slashstartsregex", "badregex", "root"],
     rules,
@@ -274,12 +274,9 @@ let zephir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ZephirLexer` (Zephir).
 pub fn zephir_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    zephir_lexer_info,
-    options,
-    opts => zephir_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, zephir_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(zephir_lexer_info, options, opts => zephir_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, zephir_lexer_def.force(), text, stack))
 }

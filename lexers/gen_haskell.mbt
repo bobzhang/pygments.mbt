@@ -81,7 +81,7 @@ let agda_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AgdaLexer",
     ["root", "hole", "module", "comment", "character", "string", "escape"],
     rules,
@@ -101,14 +101,11 @@ let agda_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AgdaLexer` (Agda).
 pub fn agda_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    agda_lexer_info,
-    options,
-    opts => agda_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, agda_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(agda_lexer_info, options, opts => agda_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, agda_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -234,7 +231,7 @@ let cryptol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CryptolLexer",
     [
       "root", "import", "module", "funclist", "comment", "character", "string", "escape",
@@ -260,7 +257,7 @@ let cryptol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CryptolLexer` (Cryptol).
 pub fn cryptol_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cryptol_lexer_info,
     options,
     opts => cryptol_lexer(options=opts),
@@ -402,7 +399,7 @@ let haskell_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HaskellLexer",
     [
       "root", "import", "module", "funclist", "comment", "character", "string", "escape",
@@ -428,7 +425,7 @@ let haskell_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HaskellLexer` (Haskell).
 pub fn haskell_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     haskell_lexer_info,
     options,
     opts => haskell_lexer(options=opts),
@@ -602,7 +599,7 @@ let hspec_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HspecLexer",
     [
       "root", "import", "module", "funclist", "comment", "character", "string", "escape",
@@ -628,14 +625,11 @@ let hspec_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HspecLexer` (Hspec).
 pub fn hspec_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    hspec_lexer_info,
-    options,
-    opts => hspec_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, hspec_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(hspec_lexer_info, options, opts => hspec_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, hspec_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -755,7 +749,7 @@ let idris_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "IdrisLexer",
     ["root", "module", "funclist", "comment", "character", "string", "escape"],
     rules,
@@ -775,14 +769,11 @@ let idris_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `IdrisLexer` (Idris).
 pub fn idris_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    idris_lexer_info,
-    options,
-    opts => idris_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, idris_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(idris_lexer_info, options, opts => idris_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, idris_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -953,7 +944,7 @@ let koka_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3885, 8, Emit(tk_literal_string_char), None),
     r(3886, 8, Emit(tk_literal_string_char), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "KokaLexer",
     [
       "root", "whitespace", "alias-type", "type", "type-content", "struct-type",
@@ -984,14 +975,11 @@ let koka_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `KokaLexer` (Koka).
 pub fn koka_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    koka_lexer_info,
-    options,
-    opts => koka_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, koka_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(koka_lexer_info, options, opts => koka_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, koka_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -1014,7 +1002,7 @@ pub let literate_agda_lexer_info : @lexer.LexerInfo = {
 pub fn literate_agda_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     literate_agda_lexer_info,
     options,
     opts => literate_agda_lexer(options=opts),
@@ -1042,7 +1030,7 @@ pub let literate_cryptol_lexer_info : @lexer.LexerInfo = {
 pub fn literate_cryptol_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     literate_cryptol_lexer_info,
     options,
     opts => literate_cryptol_lexer(options=opts),
@@ -1070,7 +1058,7 @@ pub let literate_haskell_lexer_info : @lexer.LexerInfo = {
 pub fn literate_haskell_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     literate_haskell_lexer_info,
     options,
     opts => literate_haskell_lexer(options=opts),
@@ -1098,7 +1086,7 @@ pub let literate_idris_lexer_info : @lexer.LexerInfo = {
 pub fn literate_idris_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     literate_idris_lexer_info,
     options,
     opts => literate_idris_lexer(options=opts),

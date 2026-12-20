@@ -105,13 +105,9 @@ fn ruby_intp_callback(
 ) -> Unit raise {
   ctx.emit(m.start(group=1), delim, m.group(1).unwrap_or(""))
   let inner = m.group(3).unwrap_or("")
-  let nctx = @lexer.Ctx::new(
-    ctx.lexer,
-    ctx.def,
-    inner,
-    callbacks=ctx.callbacks,
-    stack=[state],
-  )
+  let nctx = @lexer.Ctx(ctx.lexer, ctx.def, inner, callbacks=ctx.callbacks, stack=[
+    state,
+  ])
   @lexer.run_context(nctx)
   let offset = m.start(group=3)
   for t in nctx.out {

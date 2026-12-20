@@ -121,7 +121,7 @@ let abap_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(27, 10, Emit(tk_punctuation), None),
     r(28, 10, ByGroups([Emit(tk_operator), Emit(tk_name)]), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ABAPLexer",
     ["common", "variable-names", "root"],
     rules,
@@ -140,14 +140,11 @@ let abap_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ABAPLexer` (ABAP).
 pub fn abap_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    abap_lexer_info,
-    options,
-    opts => abap_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, abap_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(abap_lexer_info, options, opts => abap_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, abap_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -187,7 +184,7 @@ let cobol_freeformat_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
     r(1361, 10, Emit(tk_name_variable), None),
     r(175, 10, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CobolFreeformatLexer",
     ["comment", "root", "strings", "core", "nums"],
     rules,
@@ -207,7 +204,7 @@ let cobol_freeformat_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
 pub fn cobol_freeformat_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cobol_freeformat_lexer_info,
     options,
     opts => cobol_freeformat_lexer(options=opts),
@@ -254,7 +251,7 @@ let cobol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1361, 10, Emit(tk_name_variable), None),
     r(175, 10, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CobolLexer",
     ["root", "comment", "strings", "core", "nums"],
     rules,
@@ -272,14 +269,11 @@ let cobol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CobolLexer` (COBOL).
 pub fn cobol_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cobol_lexer_info,
-    options,
-    opts => cobol_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cobol_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cobol_lexer_info, options, opts => cobol_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cobol_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -316,7 +310,7 @@ let good_data_cl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 2, Emit(tk_literal_string), Some([Pop])),
     r(199, 2, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GoodDataCLLexer",
     ["root", "args-list", "string-literal"],
     rules,
@@ -330,7 +324,7 @@ let good_data_cl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn good_data_cl_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     good_data_cl_lexer_info,
     options,
     opts => good_data_cl_lexer(options=opts),
@@ -375,7 +369,7 @@ let maql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 2, Emit(tk_literal_string), Some([Pop])),
     r(199, 2, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MaqlLexer",
     ["root", "string-literal"],
     rules,
@@ -387,14 +381,11 @@ let maql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MaqlLexer` (MAQL).
 pub fn maql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    maql_lexer_info,
-    options,
-    opts => maql_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, maql_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(maql_lexer_info, options, opts => maql_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, maql_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -438,7 +429,7 @@ let open_edge_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 8, Emit(tk_comment_preproc), Some([Dup])),
     r(339, 8, Emit(tk_comment_preproc), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OpenEdgeLexer",
     ["root", "comment", "preprocessor"],
     rules,
@@ -456,7 +447,7 @@ let open_edge_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn open_edge_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     open_edge_lexer_info,
     options,
     opts => open_edge_lexer(options=opts),

@@ -35,7 +35,7 @@ let ptx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4222, 8, Emit(tk_literal_number), None),
     r(4223, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PtxLexer",
     ["root", "whitespace", "keyword"],
     rules,
@@ -51,7 +51,7 @@ let ptx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PtxLexer` (PTX).
 pub fn ptx_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(ptx_lexer_info, options, opts => ptx_lexer(options=opts), (
+  @lexer.Lexer(ptx_lexer_info, options, opts => ptx_lexer(options=opts), (
     lx,
     text,
     stack,

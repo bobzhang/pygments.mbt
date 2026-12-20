@@ -29,7 +29,7 @@ let x10_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(541, 8, Emit(tk_literal_string_char), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "X10Lexer",
     ["root"],
     rules,
@@ -41,7 +41,7 @@ let x10_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `X10Lexer` (X10).
 pub fn x10_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(x10_lexer_info, options, opts => x10_lexer(options=opts), (
+  @lexer.Lexer(x10_lexer_info, options, opts => x10_lexer(options=opts), (
     lx,
     text,
     stack,

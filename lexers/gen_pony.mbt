@@ -69,7 +69,7 @@ let pony_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(556, 8, Emit(tk_literal_string), None),
     r(199, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PonyLexer",
     ["root", "typename", "methodname", "nested_comment", "string"],
     rules,
@@ -87,12 +87,9 @@ let pony_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PonyLexer` (Pony).
 pub fn pony_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    pony_lexer_info,
-    options,
-    opts => pony_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, pony_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(pony_lexer_info, options, opts => pony_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, pony_lexer_def.force(), text, stack))
 }

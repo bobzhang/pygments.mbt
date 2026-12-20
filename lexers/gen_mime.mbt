@@ -27,7 +27,7 @@ let mime_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4481, 8, Emit(tk_text), Some([Pop])),
     r(4482, 8, Call("MIMELexer.store_content_transfer_encoding", []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MIMELexer",
     ["root", "header", "content-type", "content-transfer-encoding"],
     rules,
@@ -39,7 +39,7 @@ let mime_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MIMELexer` (MIME).
 pub fn mime_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mime_lexer_info,
     options,
     opts => mime_lexer(options=opts),

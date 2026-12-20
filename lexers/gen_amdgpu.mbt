@@ -36,7 +36,7 @@ let amdgpu_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(43, 2, Emit(tk_literal_number_float), None),
     r(44, 2, Emit(tk_literal_number_integer), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AMDGPULexer",
     ["root"],
     rules,
@@ -48,12 +48,9 @@ let amdgpu_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AMDGPULexer` (AMDGPU).
 pub fn amdgpu_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    amdgpu_lexer_info,
-    options,
-    opts => amdgpu_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, amdgpu_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(amdgpu_lexer_info, options, opts => amdgpu_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, amdgpu_lexer_def.force(), text, stack))
 }

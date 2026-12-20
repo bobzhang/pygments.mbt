@@ -57,7 +57,7 @@ let futhark_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FutharkLexer",
     ["root", "character", "string", "escape"],
     rules,
@@ -74,7 +74,7 @@ let futhark_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FutharkLexer` (Futhark).
 pub fn futhark_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     futhark_lexer_info,
     options,
     opts => futhark_lexer(options=opts),

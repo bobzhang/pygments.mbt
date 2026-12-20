@@ -34,7 +34,7 @@ priv struct TntLexer {
 }
 
 ///|
-fn TntLexer::new(text : String) -> TntLexer {
+fn TntLexer::TntLexer(text : String) -> TntLexer {
   let chars = text.to_array()
   let off = Array::make(chars.length() + 1, 0)
   let cp_of = Array::make(text.length() + 1, 0)
@@ -403,7 +403,7 @@ fn tnt_lexer_tokenizer(
   text : String,
   _stack : Array[String],
 ) -> Array[@lexer.Token] raise {
-  let st = TntLexer::new(text)
+  let st = TntLexer(text)
   st.run()
   st.cur.map(t => { index: st.off[t.0], ttype: t.1, value: t.2, })
 }

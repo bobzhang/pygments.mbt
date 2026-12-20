@@ -176,7 +176,7 @@ fn words(s : String) -> Array[String] {
 ///
 /// ```mbt check
 /// test {
-///   let st = @styles.Style::new([
+///   let st = @styles.Style([
 ///     (@token.keyword, "bold #008000"),
 ///     (@token.keyword_type, "nobold"),
 ///   ])
@@ -185,7 +185,7 @@ fn words(s : String) -> Array[String] {
 ///   inspect(kt.bold, content="false")
 /// }
 /// ```
-pub fn Style::new(
+pub fn Style::Style(
   styles : Array[(@token.TokenType, String)],
   name~ : String = "unnamed",
   aliases~ : Array[String] = [],

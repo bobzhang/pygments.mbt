@@ -251,7 +251,7 @@ let kuin_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
     r(339, 8, Emit(tk_literal_string_double), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "KuinLexer",
     [
       "root", "statement", "whitespace", "multiline_comment", "func_", "expr", "func",
@@ -428,12 +428,9 @@ let kuin_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `KuinLexer` (Kuin).
 pub fn kuin_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    kuin_lexer_info,
-    options,
-    opts => kuin_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, kuin_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(kuin_lexer_info, options, opts => kuin_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, kuin_lexer_def.force(), text, stack))
 }

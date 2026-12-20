@@ -44,7 +44,7 @@ pub fn groff_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let monospaced = @lexer.get_bool_opt(options, "monospaced", true)
   let linenos = @lexer.get_bool_opt(options, "linenos", false)
   let wrap = @lexer.get_int_opt(options, "wrap", 0)
@@ -106,7 +106,7 @@ pub fn groff_formatter(
       line
     }
   }
-  Formatter::new(groff_info, base, tokens => {
+  Formatter(groff_info, base, tokens => {
     let buf = StringBuilder()
     // Python's `_define_colors`
     let colors = []

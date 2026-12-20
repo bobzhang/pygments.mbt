@@ -20,7 +20,7 @@ fn html_test_tokens() -> Array[(@token.TokenType, String)] raise {
 
 ///|
 fn html_format(options : Map[String, String]) -> String raise {
-  @formatters.HtmlFormatter::new(options~).format(html_test_tokens())
+  @formatters.HtmlFormatter(options~).format(html_test_tokens())
 }
 
 ///|
@@ -45,7 +45,7 @@ fn strip_tags(s : String) -> String {
 ///|
 test "correct output" {
   let tokens = html_test_tokens()
-  let html = @formatters.HtmlFormatter::new(options={ "nowrap": "True" }).format(
+  let html = @formatters.HtmlFormatter(options={ "nowrap": "True" }).format(
     tokens,
   )
   let text = @formatters.null_formatter().format(tokens)
@@ -54,10 +54,9 @@ test "correct output" {
 
 ///|
 test "quotes in token text are not escaped" {
-  let out = @formatters.HtmlFormatter::new(options={ "nowrap": "True" }).format([
-      (@token.text, "a \"b\" 'c' & <d>\n"),
-    ],
-  )
+  let out = @formatters.HtmlFormatter(options={ "nowrap": "True" }).format([
+    (@token.text, "a \"b\" 'c' & <d>\n"),
+  ])
   assert_true(out.contains("\"b\""))
   assert_true(out.contains("'c'"))
   assert_true(!out.contains("&quot;"))
@@ -68,7 +67,7 @@ test "quotes in token text are not escaped" {
 
 ///|
 test "external css" {
-  let f = @formatters.HtmlFormatter::new(options={
+  let f = @formatters.HtmlFormatter(options={
     "full": "True",
     "cssfile": "fmt1.css",
     "outencoding": "utf-8",
@@ -85,10 +84,7 @@ test "external css" {
   assert_eq(aux.length(), 1)
   assert_eq(aux[0].path, "fmt1.css")
   assert_eq(aux[0].contents, f.cssfile_contents())
-  assert_eq(
-    @formatters.HtmlFormatter::new().to_formatter().aux_files().length(),
-    0,
-  )
+  assert_eq(@formatters.HtmlFormatter().to_formatter().aux_files().length(), 0)
 }
 
 ///|
@@ -102,7 +98,7 @@ test "all options" {
       { "hl_lines": "1 5 10 xxx" },
       { "hl_lines": "1 5 10", "noclasses": "True" },
     ] {
-    ignore(@formatters.HtmlFormatter::new(options~).format(tokens))
+    ignore(@formatters.HtmlFormatter(options~).format(tokens))
   }
   for linenos in ["", "table", "inline"] {
     for noclasses in ["False", "True"] {
@@ -116,7 +112,7 @@ test "all options" {
           if linenos != "" {
             options["linenos"] = linenos
           }
-          ignore(@formatters.HtmlFormatter::new(options~).format(tokens))
+          ignore(@formatters.HtmlFormatter(options~).format(tokens))
         }
       }
     }
@@ -159,19 +155,13 @@ test "lineanchors with startnum" {
 
 ///|
 test "get_style_defs contains pre style" {
-  let defs = @formatters.HtmlFormatter::new()
-    .get_style_defs()
-    .split("\n")
-    .collect()
+  let defs = @formatters.HtmlFormatter().get_style_defs().split("\n").collect()
   inspect(defs[0], content="pre { line-height: 125%; }")
 }
 
 ///|
 test "get_style_defs contains default line numbers styles" {
-  let defs = @formatters.HtmlFormatter::new()
-    .get_style_defs()
-    .split("\n")
-    .collect()
+  let defs = @formatters.HtmlFormatter().get_style_defs().split("\n").collect()
   inspect(
     defs[1],
     content="td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }",
@@ -184,14 +174,14 @@ test "get_style_defs contains default line numbers styles" {
 
 ///|
 test "get_style_defs contains style specific line numbers styles" {
-  let style = @styles.Style::new(
+  let style = @styles.Style(
     [],
     line_number_color="#ff0000",
     line_number_background_color="#0000ff",
     line_number_special_color="#00ff00",
     line_number_special_background_color="#ffffff",
   )
-  let defs = @formatters.HtmlFormatter::new(style~)
+  let defs = @formatters.HtmlFormatter(style~)
     .get_style_defs()
     .split("\n")
     .collect()
@@ -208,7 +198,7 @@ test "get_style_defs contains style specific line numbers styles" {
 
 ///|
 test "get_style_defs allows transparent color" {
-  let style = @styles.Style::new([
+  let style = @styles.Style([
     (@token.name, "transparent bg:transparent border:transparent"),
   ])
   let ndef = style.style_for_token(@token.name)
@@ -216,7 +206,7 @@ test "get_style_defs allows transparent color" {
   assert_eq(ndef.bgcolor, Some("transparent"))
   assert_eq(ndef.border, Some("transparent"))
   assert_true(
-    @formatters.HtmlFormatter::new(style~)
+    @formatters.HtmlFormatter(style~)
     .get_style_defs()
     .contains(
       ".n { color: transparent; background-color: transparent; border: 1px solid transparent } /* Name */",
@@ -235,8 +225,8 @@ test "get_token_style_defs uses css prefix" {
       }
     }
   }
-  check(@formatters.HtmlFormatter::new().get_token_style_defs(), ".", [])
-  let foo = @formatters.HtmlFormatter::new(options={ "cssclass": "foo" })
+  check(@formatters.HtmlFormatter().get_token_style_defs(), ".", [])
+  let foo = @formatters.HtmlFormatter(options={ "cssclass": "foo" })
   check(foo.get_token_style_defs(), ".foo .", [])
   check(foo.get_token_style_defs(arg=".bar"), ".bar .", [])
   check(foo.get_token_style_defs_for([".bar", ".baz"]), ".ba", [
@@ -246,7 +236,7 @@ test "get_token_style_defs uses css prefix" {
 
 ///|
 test "get_background_style_defs uses multiple css prefixes" {
-  let lines = @formatters.HtmlFormatter::new().get_background_style_defs_for([
+  let lines = @formatters.HtmlFormatter().get_background_style_defs_for([
     ".foo", ".bar",
   ])
   assert_true(lines[0].has_prefix(".foo .hll, .bar .hll {"))
@@ -255,7 +245,7 @@ test "get_background_style_defs uses multiple css prefixes" {
 
 ///|
 test "unicode options" {
-  let f = @formatters.HtmlFormatter::new(options={
+  let f = @formatters.HtmlFormatter(options={
     "title": "Föö",
     "cssclass": "bär",
     "cssstyles": "div:before { content: 'bäz' }",
@@ -274,7 +264,7 @@ test "unicode options" {
 ///|
 test "ctags is not supported" {
   let r = try
-    @formatters.HtmlFormatter::new(options={ "tagsfile": "tests/support/tags" })
+    @formatters.HtmlFormatter(options={ "tagsfile": "tests/support/tags" })
   catch {
     _ => true
   } noraise {
@@ -303,7 +293,7 @@ test "debug token types" {
 
 ///|
 test "html escape attributes" {
-  let f = @formatters.HtmlFormatter::new(options={
+  let f = @formatters.HtmlFormatter(options={
     "cssclass": "bad<script>",
     "cssstyles": "color: \"&\"",
     "filename": "<file'>.py",

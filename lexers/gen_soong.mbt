@@ -63,7 +63,7 @@ let soong_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), None),
     r(339, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SoongLexer",
     ["root", "comments", "assign-rhs", "expr", "in-list", "in-map", "in-rule"],
     rules,
@@ -83,12 +83,9 @@ let soong_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SoongLexer` (Soong).
 pub fn soong_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    soong_lexer_info,
-    options,
-    opts => soong_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, soong_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(soong_lexer_info, options, opts => soong_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, soong_lexer_def.force(), text, stack))
 }

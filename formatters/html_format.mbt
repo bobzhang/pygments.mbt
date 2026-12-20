@@ -366,7 +366,7 @@ fn HtmlFormatter::wrap_full(
 ///
 /// ```mbt check
 /// test {
-///   let f = @formatters.HtmlFormatter::new()
+///   let f = @formatters.HtmlFormatter()
 ///   inspect(
 ///     f.format([(@token.keyword, "def"), (@token.text, " f\n")]),
 ///     content=(

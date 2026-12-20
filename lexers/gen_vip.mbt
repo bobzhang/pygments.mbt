@@ -58,7 +58,7 @@ let visual_prolog_grammar_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy((
     r(173, 8, Emit(tk_literal_string_symbol), Some([Pop])),
     r(920, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VisualPrologGrammarLexer",
     [
       "root", "commentdoc", "commentline", "comment", "stringescape", "stringsingle",
@@ -84,7 +84,7 @@ let visual_prolog_grammar_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy((
 pub fn visual_prolog_grammar_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     visual_prolog_grammar_lexer_info,
     options,
     opts => visual_prolog_grammar_lexer(options=opts),
@@ -153,7 +153,7 @@ let visual_prolog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string_symbol), Some([Pop])),
     r(920, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VisualPrologLexer",
     [
       "root", "commentdoc", "commentline", "comment", "stringescape", "stringsingle",
@@ -179,7 +179,7 @@ let visual_prolog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn visual_prolog_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     visual_prolog_lexer_info,
     options,
     opts => visual_prolog_lexer(options=opts),

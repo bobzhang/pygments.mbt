@@ -142,7 +142,7 @@ let logtalk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 8, Emit(tk_text), None),
     r(0, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LogtalkLexer",
     [
       "root", "quoted_atom", "double_quoted_term", "directive", "entityrelations",
@@ -171,7 +171,7 @@ let logtalk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LogtalkLexer` (Logtalk).
 pub fn logtalk_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     logtalk_lexer_info,
     options,
     opts => logtalk_lexer(options=opts),
@@ -238,7 +238,7 @@ let prolog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(523, 8, Emit(tk_comment_multiline), None),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PrologLexer",
     ["root", "nested-comment"],
     rules,
@@ -256,12 +256,9 @@ let prolog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PrologLexer` (Prolog).
 pub fn prolog_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    prolog_lexer_info,
-    options,
-    opts => prolog_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, prolog_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(prolog_lexer_info, options, opts => prolog_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, prolog_lexer_def.force(), text, stack))
 }

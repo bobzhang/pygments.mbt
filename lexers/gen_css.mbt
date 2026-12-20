@@ -161,7 +161,7 @@ let css_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1744, 8, Emit(tk_keyword_type), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CssLexer",
     [
       "root", "basics", "atrule", "atcontent", "content", "value-start", "urls",
@@ -193,7 +193,7 @@ let css_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CssLexer` (CSS).
 pub fn css_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(css_lexer_info, options, opts => css_lexer(options=opts), (
+  @lexer.Lexer(css_lexer_info, options, opts => css_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -375,7 +375,7 @@ let less_css_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1744, 8, Emit(tk_keyword_type), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LessCssLexer",
     [
       "root", "basics", "atcontent", "atrule", "content", "value-start", "urls",
@@ -409,7 +409,7 @@ let less_css_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn less_css_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     less_css_lexer_info,
     options,
     opts => less_css_lexer(options=opts),
@@ -579,7 +579,7 @@ let sass_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(98, 0, Nop, Some([Pop])),
     r(6433, 10, Emit(tk_operator_word), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SassLexer",
     [
       "root", "content", "single-comment", "multi-comment", "import", "old-style-attr",
@@ -623,20 +623,19 @@ let sass_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SassLexer` (Sass).
 pub fn sass_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    sass_lexer_info,
-    options,
-    opts => sass_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        sass_lexer_def.force(),
-        text,
-        stack,
-        callbacks=sass_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(sass_lexer_info, options, opts => sass_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      sass_lexer_def.force(),
+      text,
+      stack,
+      callbacks=sass_lexer_callbacks(lx),
+    )
+  })
 }
 
 ///|
@@ -764,7 +763,7 @@ let scss_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(98, 0, Nop, Some([Pop])),
     r(6433, 18, Emit(tk_operator_word), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ScssLexer",
     [
       "root", "attr", "inline-comment", "value", "interpolation", "selector", "string-double",
@@ -802,12 +801,9 @@ let scss_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ScssLexer` (SCSS).
 pub fn scss_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    scss_lexer_info,
-    options,
-    opts => scss_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, scss_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(scss_lexer_info, options, opts => scss_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, scss_lexer_def.force(), text, stack))
 }

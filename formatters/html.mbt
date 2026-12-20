@@ -46,11 +46,11 @@ pub struct HtmlFormatter {
 ///|
 /// Creates an HTML formatter from `options` (see Python's documentation of
 /// `HtmlFormatter` for the option names).
-pub fn HtmlFormatter::new(
+pub fn HtmlFormatter::HtmlFormatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> HtmlFormatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let tagsfile = options.get("tagsfile").unwrap_or("")
   if tagsfile != "" {
     raise FormatterError(
@@ -414,7 +414,7 @@ pub fn HtmlFormatter::cssfile_contents(self : HtmlFormatter) -> String {
 ///|
 /// Wraps the HTML formatter as a generic `Formatter`.
 pub fn HtmlFormatter::to_formatter(self : HtmlFormatter) -> Formatter {
-  Formatter::new(
+  Formatter(
     html_info,
     self.base,
     tokens => self.format(tokens),

@@ -52,7 +52,7 @@ let fortran_fixed_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(98, 0, Nop, Some([Push("root")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FortranFixedLexer",
     ["root", "cont-char", "code"],
     rules,
@@ -66,7 +66,7 @@ let fortran_fixed_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn fortran_fixed_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     fortran_fixed_lexer_info,
     options,
     opts => fortran_fixed_lexer(options=opts),
@@ -131,7 +131,7 @@ let fortran_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2684, 10, Emit(tk_literal_number_float), None),
     r(2685, 10, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FortranLexer",
     ["root", "strings", "core", "nums"],
     rules,
@@ -148,7 +148,7 @@ let fortran_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FortranLexer` (Fortran).
 pub fn fortran_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     fortran_lexer_info,
     options,
     opts => fortran_lexer(options=opts),

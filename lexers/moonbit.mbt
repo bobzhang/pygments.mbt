@@ -80,7 +80,7 @@ fn mbt_rule(
   action : @lexer.Action,
   transition? : Array[@lexer.StateOp],
 ) -> @lexer.Rule {
-  @lexer.Rule::new(pattern, @regex.MULTILINE, action, transition)
+  @lexer.Rule(pattern, @regex.MULTILINE, action, transition)
 }
 
 ///|
@@ -253,7 +253,7 @@ let moon_bit_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ] +
     code,
   )
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MoonBitLexer",
     states.map(s => s.0),
     rules,
@@ -266,7 +266,7 @@ let moon_bit_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn moon_bit_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moon_bit_lexer_info,
     options,
     opts => moon_bit_lexer(options=opts),

@@ -162,7 +162,7 @@ let cypher_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(223, 10, Emit(tk_literal_number), None),
     r(317, 10, Emit(tk_comment_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CypherLexer",
     [
       "root", "clauses", "keywords", "relations", "strings", "whitespace", "barewords",
@@ -189,12 +189,9 @@ let cypher_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CypherLexer` (Cypher).
 pub fn cypher_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cypher_lexer_info,
-    options,
-    opts => cypher_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cypher_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cypher_lexer_info, options, opts => cypher_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cypher_lexer_def.force(), text, stack))
 }

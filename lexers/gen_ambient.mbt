@@ -54,7 +54,7 @@ let ambient_talk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(274, 24, Emit(tk_name_variable), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AmbientTalkLexer",
     ["root", "numbers", "namespace", "annotations", "arglist"],
     rules,
@@ -74,7 +74,7 @@ let ambient_talk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn ambient_talk_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     ambient_talk_lexer_info,
     options,
     opts => ambient_talk_lexer(options=opts),

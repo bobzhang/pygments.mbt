@@ -46,7 +46,7 @@ let maxima_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MaximaLexer",
     ["root", "comment"],
     rules,
@@ -58,12 +58,9 @@ let maxima_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MaximaLexer` (Maxima).
 pub fn maxima_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    maxima_lexer_info,
-    options,
-    opts => maxima_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, maxima_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(maxima_lexer_info, options, opts => maxima_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, maxima_lexer_def.force(), text, stack))
 }

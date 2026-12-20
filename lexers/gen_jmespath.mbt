@@ -51,7 +51,7 @@ let jmes_path_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2539, 8, Emit(tk_literal), None),
     r(729, 8, Emit(tk_literal), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JMESPathLexer",
     [
       "string", "punctuation", "ws", "dq-identifier", "identifier", "root", "literal",
@@ -75,7 +75,7 @@ let jmes_path_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn jmes_path_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     jmes_path_lexer_info,
     options,
     opts => jmes_path_lexer(options=opts),

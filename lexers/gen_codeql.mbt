@@ -37,7 +37,7 @@ let code_ql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CodeQLLexer",
     ["root", "multiline-comments"],
     rules,
@@ -49,7 +49,7 @@ let code_ql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CodeQLLexer` (CodeQL).
 pub fn code_ql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     code_ql_lexer_info,
     options,
     opts => code_ql_lexer(options=opts),

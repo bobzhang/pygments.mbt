@@ -105,7 +105,7 @@ let lily_pond_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4161, 24, Emit(tk_comment), None),
     r(4162, 88, Emit(tk_comment), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LilyPondLexer",
     [
       "root", "string", "value", "maybe-subproperties", "scheme-root", "multiline-comment",
@@ -137,7 +137,7 @@ let lily_pond_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn lily_pond_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     lily_pond_lexer_info,
     options,
     opts => lily_pond_lexer(options=opts),

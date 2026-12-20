@@ -38,7 +38,7 @@ let xorg_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "XorgLexer",
     ["root"],
     rules,
@@ -50,12 +50,9 @@ let xorg_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `XorgLexer` (Xorg).
 pub fn xorg_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    xorg_lexer_info,
-    options,
-    opts => xorg_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, xorg_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(xorg_lexer_info, options, opts => xorg_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, xorg_lexer_def.force(), text, stack))
 }

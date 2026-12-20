@@ -159,7 +159,7 @@ let usd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(152, 8, Emit(tk_text), None),
     r(7504, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "UsdLexer",
     ["root"],
     rules,
@@ -179,7 +179,7 @@ let usd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `UsdLexer` (USD).
 pub fn usd_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(usd_lexer_info, options, opts => usd_lexer(options=opts), (
+  @lexer.Lexer(usd_lexer_info, options, opts => usd_lexer(options=opts), (
     lx,
     text,
     stack,

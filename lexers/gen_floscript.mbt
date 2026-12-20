@@ -40,7 +40,7 @@ let flo_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(920, 8, Emit(tk_literal_string), None),
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FloScriptLexer",
     ["root", "name", "numbers", "string"],
     rules,
@@ -59,7 +59,7 @@ let flo_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn flo_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     flo_script_lexer_info,
     options,
     opts => flo_script_lexer(options=opts),

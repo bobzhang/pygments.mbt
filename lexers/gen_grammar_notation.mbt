@@ -37,7 +37,7 @@ let abnf_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(0, 8, Emit(tk_text_whitespace), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AbnfLexer",
     ["root"],
     rules,
@@ -49,14 +49,11 @@ let abnf_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AbnfLexer` (ABNF).
 pub fn abnf_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    abnf_lexer_info,
-    options,
-    opts => abnf_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, abnf_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(abnf_lexer_info, options, opts => abnf_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, abnf_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -87,19 +84,13 @@ let bnf_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(948, 8, Emit(tk_text), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
-    "BnfLexer",
-    ["root"],
-    rules,
-    [[0, 1, 2, 3]],
-    extended=false,
-  )
+  @lexer.RegexDef("BnfLexer", ["root"], rules, [[0, 1, 2, 3]], extended=false)
 })
 
 ///|
 /// Creates a `BnfLexer` (BNF).
 pub fn bnf_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(bnf_lexer_info, options, opts => bnf_lexer(options=opts), (
+  @lexer.Lexer(bnf_lexer_info, options, opts => bnf_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -202,7 +193,7 @@ let jsgf_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(76, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JsgfLexer",
     [
       "root", "comments", "non-comments", "string", "tag", "grammar name", "rulename",
@@ -227,14 +218,11 @@ let jsgf_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JsgfLexer` (JSGF).
 pub fn jsgf_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    jsgf_lexer_info,
-    options,
-    opts => jsgf_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, jsgf_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(jsgf_lexer_info, options, opts => jsgf_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, jsgf_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -274,7 +262,7 @@ let peg_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5385, 8, Emit(tk_name_class), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PegLexer",
     ["root"],
     rules,
@@ -286,7 +274,7 @@ let peg_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PegLexer` (PEG).
 pub fn peg_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(peg_lexer_info, options, opts => peg_lexer(options=opts), (
+  @lexer.Lexer(peg_lexer_info, options, opts => peg_lexer(options=opts), (
     lx,
     text,
     stack,

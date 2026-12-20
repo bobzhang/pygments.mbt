@@ -195,7 +195,7 @@ let cython_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1813, 8, Emit(tk_name_namespace), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CythonLexer",
     [
       "root", "keywords", "builtins", "backtick", "stringescape", "tdqs", "strings",
@@ -237,14 +237,11 @@ let cython_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CythonLexer` (Cython).
 pub fn cython_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cython_lexer_info,
-    options,
-    opts => cython_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cython_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cython_lexer_info, options, opts => cython_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cython_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -302,7 +299,7 @@ let dg_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(224, 8, Emit(tk_literal_string), Some([Pop])),
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DgLexer",
     [
       "root", "stringescape", "tsqs", "string", "_tmp_0", "tdqs", "_tmp_1", "sqs",
@@ -332,7 +329,7 @@ let dg_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DgLexer` (dg).
 pub fn dg_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(dg_lexer_info, options, opts => dg_lexer(options=opts), (
+  @lexer.Lexer(dg_lexer_info, options, opts => dg_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -679,7 +676,7 @@ let num_py_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4753, 8, Emit(tk_name_namespace), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NumPyLexer",
     [
       "root", "keywords", "soft-keywords", "expr", "rfstringescape", "tdqf", "fstrings-double",
@@ -766,7 +763,7 @@ let num_py_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NumPyLexer` (NumPy).
 pub fn num_py_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     num_py_lexer_info,
     options,
     opts => num_py_lexer(options=opts),
@@ -940,7 +937,7 @@ let python2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1813, 8, Emit(tk_name_namespace), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Python2Lexer",
     [
       "root", "keywords", "builtins", "magicfuncs", "magicvars", "backtick", "stringescape",
@@ -984,7 +981,7 @@ let python2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Python2Lexer` (Python 2.x).
 pub fn python2_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     python2_lexer_info,
     options,
     opts => python2_lexer(options=opts),
@@ -1087,7 +1084,7 @@ let python2_traceback_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
     ),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Python2TracebackLexer",
     ["root", "intb", "marker"],
     rules,
@@ -1101,7 +1098,7 @@ let python2_traceback_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
 pub fn python2_traceback_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     python2_traceback_lexer_info,
     options,
     opts => python2_traceback_lexer(options=opts),
@@ -1131,7 +1128,7 @@ pub let python_console_lexer_info : @lexer.LexerInfo = {
 pub fn python_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     python_console_lexer_info,
     options,
     opts => python_console_lexer(options=opts),
@@ -1493,7 +1490,7 @@ let python_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4753, 8, Emit(tk_name_namespace), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PythonLexer",
     [
       "root", "keywords", "soft-keywords", "expr", "rfstringescape", "tdqf", "fstrings-double",
@@ -1580,14 +1577,11 @@ let python_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PythonLexer` (Python).
 pub fn python_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    python_lexer_info,
-    options,
-    opts => python_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, python_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(python_lexer_info, options, opts => python_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, python_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -1690,7 +1684,7 @@ let python_traceback_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
     ),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PythonTracebackLexer",
     ["root", "intb", "markers"],
     rules,
@@ -1704,7 +1698,7 @@ let python_traceback_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
 pub fn python_traceback_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     python_traceback_lexer_info,
     options,
     opts => python_traceback_lexer(options=opts),
@@ -1734,7 +1728,7 @@ let _replace_inner_code_info : @lexer.LexerInfo = {
 fn _replace_inner_code(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     _replace_inner_code_info,
     options,
     opts => _replace_inner_code(options=opts),
@@ -1794,7 +1788,7 @@ let _python_console_lexer_base_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(()
     r(8418, 8, ByGroups([Emit(tk_name_class), Emit(tk_text_whitespace)]), None),
     r(1915, 8, Emit(tk_other_traceback), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "_PythonConsoleLexerBase",
     ["root", "continuations", "traceback"],
     rules,
@@ -1808,7 +1802,7 @@ let _python_console_lexer_base_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(()
 fn _python_console_lexer_base(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     _python_console_lexer_base_info,
     options,
     opts => _python_console_lexer_base(options=opts),

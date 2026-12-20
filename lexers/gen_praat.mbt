@@ -213,7 +213,7 @@ let praat_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(5726, 8, Emit(tk_keyword), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PraatLexer",
     [
       "root", "function_call", "variable_name", "operator", "number", "string_interpolated",
@@ -252,12 +252,9 @@ let praat_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PraatLexer` (Praat).
 pub fn praat_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    praat_lexer_info,
-    options,
-    opts => praat_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, praat_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(praat_lexer_info, options, opts => praat_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, praat_lexer_def.force(), text, stack))
 }

@@ -41,7 +41,7 @@ let maple_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4535, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(1915, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MapleLexer",
     ["root", "comment"],
     rules,
@@ -53,18 +53,17 @@ let maple_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MapleLexer` (Maple).
 pub fn maple_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    maple_lexer_info,
-    options,
-    opts => maple_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        maple_lexer_def.force(),
-        text,
-        stack,
-        callbacks=maple_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(maple_lexer_info, options, opts => maple_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      maple_lexer_def.force(),
+      text,
+      stack,
+      callbacks=maple_lexer_callbacks(lx),
+    )
+  })
 }

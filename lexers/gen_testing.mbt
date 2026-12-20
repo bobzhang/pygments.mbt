@@ -94,7 +94,7 @@ let gherkin_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(2821, 8, Emit(tk_name_function), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GherkinLexer",
     [
       "comments", "feature_elements", "feature_elements_on_stack", "examples_table",
@@ -129,7 +129,7 @@ let gherkin_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GherkinLexer` (Gherkin).
 pub fn gherkin_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     gherkin_lexer_info,
     options,
     opts => gherkin_lexer(options=opts),
@@ -196,7 +196,7 @@ let tap_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(502, 8, Emit(tk_comment), None),
     r(264, 8, Emit(tk_comment), Some([Pop, Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TAPLexer",
     ["root", "plan", "test", "directive"],
     rules,
@@ -213,7 +213,7 @@ let tap_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TAPLexer` (TAP).
 pub fn tap_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(tap_lexer_info, options, opts => tap_lexer(options=opts), (
+  @lexer.Lexer(tap_lexer_info, options, opts => tap_lexer(options=opts), (
     lx,
     text,
     stack,

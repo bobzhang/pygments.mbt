@@ -46,7 +46,7 @@ let go_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2893, 8, Emit(tk_punctuation), None),
     r(1025, 8, Emit(tk_name_other), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GoLexer",
     ["root"],
     rules,
@@ -63,7 +63,7 @@ let go_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GoLexer` (Go).
 pub fn go_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(go_lexer_info, options, opts => go_lexer(options=opts), (
+  @lexer.Lexer(go_lexer_info, options, opts => go_lexer(options=opts), (
     lx,
     text,
     stack,

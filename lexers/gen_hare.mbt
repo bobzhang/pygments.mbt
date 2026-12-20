@@ -43,7 +43,7 @@ let hare_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(434, 8, Emit(tk_literal_string), None),
     r(200, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HareLexer",
     ["whitespace", "statements", "string", "root"],
     rules,
@@ -60,12 +60,9 @@ let hare_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HareLexer` (Hare).
 pub fn hare_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    hare_lexer_info,
-    options,
-    opts => hare_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, hare_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(hare_lexer_info, options, opts => hare_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, hare_lexer_def.force(), text, stack))
 }

@@ -54,7 +54,7 @@ let yang_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(8196, 8, Emit(tk_name_class), None),
     r(8197, 8, Emit(tk_name_variable), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "YangLexer",
     ["comments", "root"],
     rules,
@@ -72,12 +72,9 @@ let yang_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `YangLexer` (YANG).
 pub fn yang_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    yang_lexer_info,
-    options,
-    opts => yang_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, yang_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(yang_lexer_info, options, opts => yang_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, yang_lexer_def.force(), text, stack))
 }

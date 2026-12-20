@@ -62,7 +62,7 @@ let cel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1030, 8, Emit(tk_literal_string_escape), None),
     r(1033, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CELLexer",
     [
       "root", "triple-double-raw", "triple-single-raw", "triple-double", "triple-single",
@@ -88,7 +88,7 @@ let cel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CELLexer` (CEL).
 pub fn cel_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(cel_lexer_info, options, opts => cel_lexer(options=opts), (
+  @lexer.Lexer(cel_lexer_info, options, opts => cel_lexer(options=opts), (
     lx,
     text,
     stack,

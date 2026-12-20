@@ -295,7 +295,7 @@ let fantom_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(339, 8, Emit(tk_punctuation), Some([Pop])),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FantomLexer",
     [
       "comments", "literals", "insideStr", "insideUri", "protectionKeywords", "typeKeywords",
@@ -352,12 +352,9 @@ let fantom_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FantomLexer` (Fantom).
 pub fn fantom_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    fantom_lexer_info,
-    options,
-    opts => fantom_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, fantom_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(fantom_lexer_info, options, opts => fantom_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, fantom_lexer_def.force(), text, stack))
 }

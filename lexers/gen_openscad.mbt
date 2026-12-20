@@ -78,7 +78,7 @@ let open_scad_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OpenScadLexer",
     ["root", "includes", "comment", "comment-single", "comment-multi"],
     rules,
@@ -98,7 +98,7 @@ let open_scad_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn open_scad_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     open_scad_lexer_info,
     options,
     opts => open_scad_lexer(options=opts),

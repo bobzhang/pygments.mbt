@@ -93,7 +93,7 @@ let graph_ql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(275, 8, Emit(tk_name_decorator), Some([Push("directive")])),
     r(245, 8, Emit(tk_punctuation), Some([Pop, Push("selection_set")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GraphQLLexer",
     [
       "ignored_tokens", "value", "list_value", "object_value", "string", "root",
@@ -127,7 +127,7 @@ let graph_ql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn graph_ql_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     graph_ql_lexer_info,
     options,
     opts => graph_ql_lexer(options=opts),

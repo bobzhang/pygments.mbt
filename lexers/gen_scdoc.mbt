@@ -66,7 +66,7 @@ let scdoc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4567, 8, Emit(tk_text), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ScdocLexer",
     ["root", "inline"],
     rules,
@@ -78,12 +78,9 @@ let scdoc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ScdocLexer` (scdoc).
 pub fn scdoc_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    scdoc_lexer_info,
-    options,
-    opts => scdoc_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, scdoc_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(scdoc_lexer_info, options, opts => scdoc_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, scdoc_lexer_def.force(), text, stack))
 }

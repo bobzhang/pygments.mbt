@@ -41,7 +41,7 @@ let yara_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "YaraLexer",
     ["root", "comment"],
     rules,
@@ -56,12 +56,9 @@ let yara_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `YaraLexer` (YARA).
 pub fn yara_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    yara_lexer_info,
-    options,
-    opts => yara_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, yara_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(yara_lexer_info, options, opts => yara_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, yara_lexer_def.force(), text, stack))
 }

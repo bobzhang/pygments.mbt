@@ -35,7 +35,7 @@ let bb_code_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(658, 8, ByGroups([Emit(tk_operator), Emit(tk_literal_string)]), None),
     r(151, 8, Emit(tk_keyword), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BBCodeLexer",
     ["root", "tag"],
     rules,
@@ -47,7 +47,7 @@ let bb_code_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BBCodeLexer` (BBCode).
 pub fn bb_code_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     bb_code_lexer_info,
     options,
     opts => bb_code_lexer(options=opts),
@@ -98,7 +98,7 @@ let groff_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(502, 8, Emit(tk_literal_string), None),
     r(0, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GroffLexer",
     ["root", "textline", "escapes", "request"],
     rules,
@@ -115,14 +115,11 @@ let groff_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GroffLexer` (Groff).
 pub fn groff_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    groff_lexer_info,
-    options,
-    opts => groff_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, groff_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(groff_lexer_info, options, opts => groff_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, groff_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -257,7 +254,7 @@ let markdown_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4567, 8, Emit(tk_text), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MarkdownLexer",
     ["root", "inline"],
     rules,
@@ -277,7 +274,7 @@ let markdown_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn markdown_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     markdown_lexer_info,
     options,
     opts => markdown_lexer(options=opts),
@@ -351,7 +348,7 @@ let moin_wiki_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1852, 10, Emit(tk_comment_preproc), None),
     r(76, 10, Emit(tk_comment_preproc), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MoinWikiLexer",
     ["root", "codeblock"],
     rules,
@@ -365,7 +362,7 @@ let moin_wiki_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn moin_wiki_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moin_wiki_lexer_info,
     options,
     opts => moin_wiki_lexer(options=opts),
@@ -395,7 +392,7 @@ pub let moz_preproc_css_lexer_info : @lexer.LexerInfo = {
 pub fn moz_preproc_css_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moz_preproc_css_lexer_info,
     options,
     opts => moz_preproc_css_lexer(options=opts),
@@ -448,7 +445,7 @@ let moz_preproc_hash_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
     r(0, 8, Emit(tk_text), None),
     r(4095, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MozPreprocHashLexer",
     ["root", "exprstart", "expr"],
     rules,
@@ -462,7 +459,7 @@ let moz_preproc_hash_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
 pub fn moz_preproc_hash_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moz_preproc_hash_lexer_info,
     options,
     opts => moz_preproc_hash_lexer(options=opts),
@@ -492,7 +489,7 @@ pub let moz_preproc_javascript_lexer_info : @lexer.LexerInfo = {
 pub fn moz_preproc_javascript_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moz_preproc_javascript_lexer_info,
     options,
     opts => moz_preproc_javascript_lexer(options=opts),
@@ -550,7 +547,7 @@ let moz_preproc_percent_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() 
     r(0, 8, Emit(tk_text), None),
     r(4095, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MozPreprocPercentLexer",
     ["root", "exprstart", "expr"],
     rules,
@@ -564,7 +561,7 @@ let moz_preproc_percent_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() 
 pub fn moz_preproc_percent_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moz_preproc_percent_lexer_info,
     options,
     opts => moz_preproc_percent_lexer(options=opts),
@@ -594,7 +591,7 @@ pub let moz_preproc_xul_lexer_info : @lexer.LexerInfo = {
 pub fn moz_preproc_xul_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moz_preproc_xul_lexer_info,
     options,
     opts => moz_preproc_xul_lexer(options=opts),
@@ -831,7 +828,7 @@ let org_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5342, 8, Emit(tk_text), Some([Pop])),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OrgLexer",
     ["root", "dateline"],
     rules,
@@ -849,7 +846,7 @@ let org_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `OrgLexer` (Org Mode).
 pub fn org_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(org_lexer_info, options, opts => org_lexer(options=opts), (
+  @lexer.Lexer(org_lexer_info, options, opts => org_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -1073,7 +1070,7 @@ let rst_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6211, 8, Emit(tk_literal_string), Some([Pop])),
     r(729, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RstLexer",
     ["root", "inline", "literal"],
     rules,
@@ -1092,7 +1089,7 @@ let rst_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RstLexer` (reStructuredText).
 pub fn rst_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     rst_lexer_info,
     options,
     opts => rst_lexer(options=opts),
@@ -1163,7 +1160,7 @@ let tex_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(71, 8, Emit(tk_keyword), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TexLexer",
     [
       "general", "root", "math", "inlinemath", "displaymath", "environmentmath",
@@ -1186,7 +1183,7 @@ let tex_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TexLexer` (TeX).
 pub fn tex_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(tex_lexer_info, options, opts => tex_lexer(options=opts), (
+  @lexer.Lexer(tex_lexer_info, options, opts => tex_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -1307,7 +1304,7 @@ let tiddly_wiki5_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5900, 8, Emit(tk_text), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TiddlyWiki5Lexer",
     ["root", "keywords", "inline"],
     rules,
@@ -1331,7 +1328,7 @@ let tiddly_wiki5_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn tiddly_wiki5_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     tiddly_wiki5_lexer_info,
     options,
     opts => tiddly_wiki5_lexer(options=opts),
@@ -2273,7 +2270,7 @@ let wikitext_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(7915, 26, Using(Other(opts => json_lexer(options=opts)), None, []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WikitextLexer",
     [
       "root", "list", "inline", "entity", "replaceable", "text", "redirect-inner",
@@ -2421,7 +2418,7 @@ let wikitext_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn wikitext_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     wikitext_lexer_info,
     options,
     opts => wikitext_lexer(options=opts),

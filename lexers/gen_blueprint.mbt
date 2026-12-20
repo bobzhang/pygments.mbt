@@ -217,7 +217,7 @@ let blueprint_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(333, 2, Emit(tk_punctuation), None),
     r(245, 2, Emit(tk_punctuation), Some([Pop, Push("brace-block")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BlueprintLexer",
     [
       "root", "block-content", "content", "whitespace", "value", "type", "comment-multiline",
@@ -270,7 +270,7 @@ let blueprint_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn blueprint_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     blueprint_lexer_info,
     options,
     opts => blueprint_lexer(options=opts),

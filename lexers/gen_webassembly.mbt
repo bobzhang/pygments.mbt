@@ -91,7 +91,7 @@ let wat_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WatLexer",
     ["root", "nesting_comment", "string", "arguments"],
     rules,
@@ -108,7 +108,7 @@ let wat_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `WatLexer` (WebAssembly).
 pub fn wat_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(wat_lexer_info, options, opts => wat_lexer(options=opts), (
+  @lexer.Lexer(wat_lexer_info, options, opts => wat_lexer(options=opts), (
     lx,
     text,
     stack,

@@ -71,7 +71,7 @@ pub fn terminal_formatter(
   style? : @styles.Style,
   colorscheme? : Map[@token.TokenType, (String, String)],
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let darkbg = @lexer.get_choice_opt(options, "bg", ["light", "dark"], "light") ==
     "dark"
   let scheme = match colorscheme {
@@ -86,7 +86,7 @@ pub fn terminal_formatter(
     buf.write_string(@pystr.rjust(lineno.val.to_string(), 4, fill='0'))
     buf.write_string(": ")
   }
-  Formatter::new(terminal_info, base, tokens => {
+  Formatter(terminal_info, base, tokens => {
     let buf = StringBuilder()
     if linenos {
       write_lineno(buf)

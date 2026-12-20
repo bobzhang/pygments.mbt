@@ -44,7 +44,7 @@ let bst_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 10, Emit(tk_punctuation), Some([Push("group-end"), Push("body")])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BSTLexer",
     ["root", "whitespace", "group", "group-end", "body"],
     rules,
@@ -62,7 +62,7 @@ let bst_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BSTLexer` (BST).
 pub fn bst_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(bst_lexer_info, options, opts => bst_lexer(options=opts), (
+  @lexer.Lexer(bst_lexer_info, options, opts => bst_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -129,7 +129,7 @@ let bib_te_x_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(339, 2, Emit(tk_literal_string), Some([Pop])),
     r(863, 2, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BibTeXLexer",
     [
       "root", "whitespace", "opening-brace", "closing-brace", "command-body", "fields",
@@ -158,7 +158,7 @@ let bib_te_x_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn bib_te_x_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     bib_te_x_lexer_info,
     options,
     opts => bib_te_x_lexer(options=opts),

@@ -16,7 +16,7 @@ pub fn svg_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let st = base.style
   let nowrap = @lexer.get_bool_opt(options, "nowrap", false)
   let fontfamily = options.get("fontfamily").unwrap_or("monospace")
@@ -62,7 +62,7 @@ pub fn svg_formatter(
     stylecache[tokentype] = result
     result
   }
-  Formatter::new(svg_info, base, tokens => {
+  Formatter(svg_info, base, tokens => {
     let buf = StringBuilder()
     let x = xoffset
     let mut y = yoffset

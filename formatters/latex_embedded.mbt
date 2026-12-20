@@ -29,7 +29,7 @@ pub fn latex_embedded_lexer(
   for k, v in options {
     merged[k] = v
   }
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     latex_embedded_info,
     merged,
     o => latex_embedded_lexer(left, right, lang, options=o),

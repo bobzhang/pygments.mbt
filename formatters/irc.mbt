@@ -110,7 +110,7 @@ pub fn irc_formatter(
   style? : @styles.Style,
   colorscheme? : Map[@token.TokenType, (String, String)],
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let darkbg = @lexer.get_choice_opt(options, "bg", ["light", "dark"], "light") ==
     "dark"
   let scheme = match colorscheme {
@@ -126,7 +126,7 @@ pub fn irc_formatter(
       buf.write_string(": ")
     }
   }
-  Formatter::new(irc_info, base, tokens => {
+  Formatter(irc_info, base, tokens => {
     let buf = StringBuilder()
     write_lineno(buf)
     for tok in tokens {

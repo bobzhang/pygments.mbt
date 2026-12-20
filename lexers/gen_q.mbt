@@ -87,7 +87,7 @@ let k_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(583, 8, Emit(tk_literal_string_escape), None),
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "KLexer",
     [
       "whitespace", "root", "keywords", "declarations", "numbers", "functions", "parentheses",
@@ -128,7 +128,7 @@ let k_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `KLexer` (K).
 pub fn k_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(k_lexer_info, options, opts => k_lexer(options=opts), (
+  @lexer.Lexer(k_lexer_info, options, opts => k_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -223,7 +223,7 @@ let q_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(583, 8, Emit(tk_literal_string_escape), None),
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "QLexer",
     [
       "root", "whitespace", "keywords", "declarations", "numbers", "functions", "parentheses",
@@ -264,7 +264,7 @@ let q_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `QLexer` (Q).
 pub fn q_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(q_lexer_info, options, opts => q_lexer(options=opts), (
+  @lexer.Lexer(q_lexer_info, options, opts => q_lexer(options=opts), (
     lx,
     text,
     stack,

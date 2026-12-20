@@ -18,7 +18,7 @@ pub let delphi_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `DelphiLexer` (Delphi).
 pub fn delphi_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     delphi_lexer_info,
     options,
     opts => delphi_lexer(options=opts),
@@ -46,7 +46,7 @@ pub let portugol_lexer_info : @lexer.LexerInfo = {
 pub fn portugol_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     portugol_lexer_info,
     options,
     opts => portugol_lexer(options=opts),

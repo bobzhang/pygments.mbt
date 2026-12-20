@@ -47,7 +47,7 @@ pub struct BaseOptions {
 ///|
 /// Parses the common options. `style` overrides the `style` option (like
 /// passing a `Style` class in Python).
-pub fn BaseOptions::new(
+pub fn BaseOptions::BaseOptions(
   options : @lexer.Options,
   style? : @styles.Style,
 ) -> BaseOptions raise {
@@ -95,7 +95,7 @@ pub(all) struct AuxFile {
 
 ///|
 /// Wraps the operations of a formatter class.
-pub fn Formatter::new(
+pub fn Formatter::Formatter(
   info : FormatterInfo,
   base : BaseOptions,
   format : (Tokens) -> String raise,

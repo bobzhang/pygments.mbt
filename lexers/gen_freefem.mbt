@@ -262,7 +262,7 @@ let free_fem_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FreeFemLexer",
     [
       "statements", "keywords", "types", "root", "whitespace", "classname", "enumname",
@@ -331,7 +331,7 @@ let free_fem_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn free_fem_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     free_fem_lexer_info,
     options,
     opts => free_fem_lexer(options=opts),

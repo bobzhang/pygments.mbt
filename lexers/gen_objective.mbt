@@ -478,7 +478,7 @@ let logos_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LogosLexer",
     [
       "statements", "keywords", "types", "logos_init_directive", "logos_classname",
@@ -601,7 +601,7 @@ let logos_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LogosLexer` (Logos).
 pub fn logos_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     logos_lexer_info,
     options,
     opts => logos_lexer(options=opts),
@@ -909,7 +909,7 @@ let objective_c_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ObjectiveCLexer",
     [
       "statements", "keywords", "types", "oc_classname", "oc_forward_classname",
@@ -1004,7 +1004,7 @@ let objective_c_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn objective_c_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     objective_c_lexer_info,
     options,
     opts => objective_c_lexer(options=opts),
@@ -1390,7 +1390,7 @@ let objective_cpp_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ObjectiveCppLexer",
     [
       "statements", "keywords", "types", "oc_classname", "oc_forward_classname",
@@ -1510,7 +1510,7 @@ let objective_cpp_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn objective_cpp_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     objective_cpp_lexer_info,
     options,
     opts => objective_cpp_lexer(options=opts),
@@ -1634,7 +1634,7 @@ let swift_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 8, Emit(tk_literal_string_interpol), Some([Dup])),
     r(96, 8, Emit(tk_literal_string_interpol), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SwiftLexer",
     [
       "root", "keywords", "comment", "comment-single", "comment-multi", "module",
@@ -1674,7 +1674,7 @@ let swift_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SwiftLexer` (Swift).
 pub fn swift_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     swift_lexer_info,
     options,
     opts => swift_lexer(options=opts),

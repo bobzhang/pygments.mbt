@@ -48,7 +48,7 @@ let urbiscript_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 16, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 16, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "UrbiscriptLexer",
     ["root", "string.double", "string.single", "comment"],
     rules,
@@ -67,7 +67,7 @@ let urbiscript_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn urbiscript_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     urbiscript_lexer_info,
     options,
     opts => urbiscript_lexer(options=opts),

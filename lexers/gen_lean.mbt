@@ -51,7 +51,7 @@ let lean3_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4102, 8, Emit(tk_literal_string_escape), None),
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Lean3Lexer",
     ["expression", "root", "attribute", "comment", "docstring", "string"],
     rules,
@@ -70,14 +70,11 @@ let lean3_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Lean3Lexer` (Lean).
 pub fn lean3_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    lean3_lexer_info,
-    options,
-    opts => lean3_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, lean3_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(lean3_lexer_info, options, opts => lean3_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, lean3_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -129,7 +126,7 @@ let lean4_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4111, 8, Emit(tk_literal_string_escape), None),
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Lean4Lexer",
     ["expression", "root", "attribute", "comment", "docstring", "string"],
     rules,
@@ -148,12 +145,9 @@ let lean4_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Lean4Lexer` (Lean4).
 pub fn lean4_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    lean4_lexer_info,
-    options,
-    opts => lean4_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, lean4_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(lean4_lexer_info, options, opts => lean4_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, lean4_lexer_def.force(), text, stack))
 }

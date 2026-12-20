@@ -158,7 +158,7 @@ let vcl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7555, 8, Emit(tk_literal_string), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VCLLexer",
     [
       "probe", "whitespace", "comments", "acl", "backend", "statements", "comment",
@@ -190,7 +190,7 @@ let vcl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `VCLLexer` (VCL).
 pub fn vcl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(vcl_lexer_info, options, opts => vcl_lexer(options=opts), (
+  @lexer.Lexer(vcl_lexer_info, options, opts => vcl_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -358,7 +358,7 @@ let vcl_snippet_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7554, 8, Emit(tk_literal_string), Some([Pop])),
     r(7555, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VCLSnippetLexer",
     [
       "snippetspre", "snippetspost", "root", "whitespace", "comments", "statements",
@@ -394,7 +394,7 @@ let vcl_snippet_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn vcl_snippet_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     vcl_snippet_lexer_info,
     options,
     opts => vcl_snippet_lexer(options=opts),

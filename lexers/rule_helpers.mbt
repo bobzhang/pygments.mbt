@@ -6,5 +6,5 @@ fn r(
   action : @lexer.Action,
   transition : Array[@lexer.StateOp]?,
 ) -> @lexer.Rule {
-  @lexer.Rule::new(pattern_pool[pattern], flags, action, transition)
+  @lexer.Rule(pattern_pool[pattern], flags, action, transition)
 }

@@ -183,7 +183,7 @@ let tact_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(623, 8, Emit(tk_comment_multiline), None),
     r(6945, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TactLexer",
     [
       "root", "comments", "import-in", "struct-in", "contract-or-trait-in", "annotation-in",
@@ -266,12 +266,9 @@ let tact_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TactLexer` (Tact).
 pub fn tact_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    tact_lexer_info,
-    options,
-    opts => tact_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, tact_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(tact_lexer_info, options, opts => tact_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, tact_lexer_def.force(), text, stack))
 }

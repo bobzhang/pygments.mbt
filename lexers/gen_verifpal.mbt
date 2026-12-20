@@ -103,7 +103,7 @@ let verifpal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VerifpalLexer",
     ["root", "shared", "queries"],
     rules,
@@ -121,7 +121,7 @@ let verifpal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn verifpal_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     verifpal_lexer_info,
     options,
     opts => verifpal_lexer(options=opts),

@@ -39,7 +39,7 @@ let apdlexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(137, 2, Emit(tk_text_whitespace), Some([Pop])),
     r(109, 2, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "apdlexer",
     ["root", "non-keyword", "strings", "nums", "core"],
     rules,
@@ -57,7 +57,7 @@ let apdlexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `apdlexer` (ANSYS parametric design language).
 pub fn apdlexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(apdlexer_info, options, opts => apdlexer(options=opts), (
+  @lexer.Lexer(apdlexer_info, options, opts => apdlexer(options=opts), (
     lx,
     text,
     stack,

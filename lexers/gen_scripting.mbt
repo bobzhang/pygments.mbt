@@ -56,7 +56,7 @@ let apple_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(384, 24, Emit(tk_comment_multiline), None),
     r(385, 24, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AppleScriptLexer",
     ["root", "comment"],
     rules,
@@ -76,7 +76,7 @@ let apple_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn apple_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     apple_script_lexer_info,
     options,
     opts => apple_script_lexer(options=opts),
@@ -137,7 +137,7 @@ let chaiscript_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1240, 24, Emit(tk_literal_string_double), None),
     r(173, 24, Emit(tk_literal_string_double), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ChaiscriptLexer",
     [
       "commentsandwhitespace", "slashstartsregex", "badregex", "root", "dqstring",
@@ -162,7 +162,7 @@ let chaiscript_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn chaiscript_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     chaiscript_lexer_info,
     options,
     opts => chaiscript_lexer(options=opts),
@@ -234,7 +234,7 @@ let easytrieve_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(24, 0, Emit(tk_literal_string), Some([Pop])),
     r(2149, 0, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "EasytrieveLexer",
     ["root", "after_declaration", "after_macro_argument"],
     rules,
@@ -252,7 +252,7 @@ let easytrieve_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn easytrieve_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     easytrieve_lexer_info,
     options,
     opts => easytrieve_lexer(options=opts),
@@ -325,7 +325,7 @@ let hybris_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(274, 24, Emit(tk_name_class), Some([Pop])),
     r(553, 24, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HybrisLexer",
     ["root", "class", "import"],
     rules,
@@ -344,14 +344,11 @@ let hybris_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HybrisLexer` (Hybris).
 pub fn hybris_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    hybris_lexer_info,
-    options,
-    opts => hybris_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, hybris_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(hybris_lexer_info, options, opts => hybris_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, hybris_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -410,7 +407,7 @@ let jcl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(224, 2, Emit(tk_literal_string), Some([Pop])),
     r(855, 2, Emit(tk_comment_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JclLexer",
     [
       "root", "statement", "statement_command", "option", "jes2_statement", "option_string",
@@ -433,7 +430,7 @@ let jcl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JclLexer` (JCL).
 pub fn jcl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(jcl_lexer_info, options, opts => jcl_lexer(options=opts), (
+  @lexer.Lexer(jcl_lexer_info, options, opts => jcl_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -497,7 +494,7 @@ let lsl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(583, 8, Emit(tk_error), None),
     r(459, 8, Emit(tk_literal_string_double), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LSLLexer",
     ["root", "comment", "string"],
     rules,
@@ -516,7 +513,7 @@ let lsl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LSLLexer` (LSL).
 pub fn lsl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(lsl_lexer_info, options, opts => lsl_lexer(options=opts), (
+  @lexer.Lexer(lsl_lexer_info, options, opts => lsl_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -589,7 +586,7 @@ let lua_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(943, 8, Emit(tk_punctuation), Some([Pop, Pop])),
     r(4420, 8, Emit(tk_name_attribute), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LuaLexer",
     [
       "root", "ws", "base", "stringescape", "sqs", "_tmp_0", "dqs", "_tmp_1", "varname",
@@ -621,7 +618,7 @@ let lua_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LuaLexer` (Lua).
 pub fn lua_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     lua_lexer_info,
     options,
     opts => lua_lexer(options=opts),
@@ -848,7 +845,7 @@ let luau_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop, Push("type_end"), Push("type_start")]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LuauLexer",
     [
       "root", "ws", "base", "expression_static", "expression", "ternary", "closing_brace_pop",
@@ -902,7 +899,7 @@ let luau_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LuauLexer` (Luau).
 pub fn luau_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     luau_lexer_info,
     options,
     opts => luau_lexer(options=opts),
@@ -941,7 +938,7 @@ let moo_code_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1220, 8, ByGroups([Emit(tk_name_function), Emit(tk_operator)]), None),
     r(4499, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MOOCodeLexer",
     ["root"],
     rules,
@@ -955,7 +952,7 @@ let moo_code_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn moo_code_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moo_code_lexer_info,
     options,
     opts => moo_code_lexer(options=opts),
@@ -1005,7 +1002,7 @@ let mini_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
     r(264, 8, Emit(tk_text), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MiniScriptLexer",
     ["root", "base", "string_double"],
     rules,
@@ -1023,7 +1020,7 @@ let mini_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn mini_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mini_script_lexer_info,
     options,
     opts => mini_script_lexer(options=opts),
@@ -1110,7 +1107,7 @@ let moon_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(943, 8, Emit(tk_punctuation), Some([Pop, Pop])),
     r(4420, 8, Emit(tk_name_attribute), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MoonScriptLexer",
     [
       "root", "base", "stringescape", "sqs", "strings", "_tmp_0", "dqs", "_tmp_1",
@@ -1149,7 +1146,7 @@ let moon_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn moon_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     moon_script_lexer_info,
     options,
     opts => moon_script_lexer(options=opts),
@@ -1227,7 +1224,7 @@ let rexx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 2, Emit(tk_comment_multiline), Some([Pop])),
     r(71, 2, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RexxLexer",
     [
       "root", "function", "keyword", "operator", "string_double", "string_single",
@@ -1250,12 +1247,9 @@ let rexx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RexxLexer` (Rexx).
 pub fn rexx_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    rexx_lexer_info,
-    options,
-    opts => rexx_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, rexx_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(rexx_lexer_info, options, opts => rexx_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, rexx_lexer_def.force(), text, stack))
 }

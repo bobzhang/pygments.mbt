@@ -39,7 +39,7 @@ let para_sail_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5365, 8, Emit(tk_punctuation), None),
     r(137, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ParaSailLexer",
     ["root", "numbers"],
     rules,
@@ -56,7 +56,7 @@ let para_sail_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn para_sail_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     para_sail_lexer_info,
     options,
     opts => para_sail_lexer(options=opts),

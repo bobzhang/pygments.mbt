@@ -185,7 +185,7 @@ let prql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(233, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(2261, 8, Emit(tk_name_class), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PrqlLexer",
     [
       "root", "keywords", "expr", "fstringescape", "stringescape", "bytesescape",
@@ -254,12 +254,9 @@ let prql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PrqlLexer` (PRQL).
 pub fn prql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    prql_lexer_info,
-    options,
-    opts => prql_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, prql_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(prql_lexer_info, options, opts => prql_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, prql_lexer_def.force(), text, stack))
 }

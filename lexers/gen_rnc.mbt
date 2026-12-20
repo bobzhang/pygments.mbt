@@ -39,7 +39,7 @@ let rnc_compact_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(339, 8, Emit(tk_punctuation), Some([Pop])),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RNCCompactLexer",
     ["root", "variable", "maybe_xsdattributes", "xsdattributes"],
     rules,
@@ -58,7 +58,7 @@ let rnc_compact_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn rnc_compact_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     rnc_compact_lexer_info,
     options,
     opts => rnc_compact_lexer(options=opts),

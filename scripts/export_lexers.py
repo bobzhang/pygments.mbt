@@ -215,7 +215,7 @@ def regex_def(cls, tokens, defname, ctx):
     for r in rules:
         lines.append(f'    {r},')
     lines.append('  ]')
-    lines.append('  @lexer.RegexDef::new(')
+    lines.append('  @lexer.RegexDef(')
     lines.append(f'    {mbt_str(cls.__name__)},')
     lines.append('    [' + ', '.join(mbt_str(n) for n in names) + '],')
     lines.append('    rules,')
@@ -381,7 +381,7 @@ while qi < len(queue):
             f'}}\n')
     ctor = (f'///|\n/// Creates a `{name}` ({lname}).\n'
             f'{"pub " if public else ""}fn {sn}(options? : @lexer.Options = Map([])) -> @lexer.Lexer raise {{\n'
-            f'  @lexer.Lexer::new({sn}_info, options, opts => {sn}(options=opts), {tokenizer})\n'
+            f'  @lexer.Lexer({sn}_info, options, opts => {sn}(options=opts), {tokenizer})\n'
             f'}}\n')
     modules[modname.split('.')[-1]].append('\n'.join([info] + code + [ctor]))
     if public:

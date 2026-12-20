@@ -20,7 +20,7 @@ pub let c_objdump_lexer_info : @lexer.LexerInfo = {
 pub fn c_objdump_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     c_objdump_lexer_info,
     options,
     opts => c_objdump_lexer(options=opts),
@@ -67,7 +67,7 @@ let ca65_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1100, 2, Emit(tk_punctuation), None),
     r(1101, 2, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Ca65Lexer",
     ["root"],
     rules,
@@ -79,14 +79,11 @@ let ca65_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Ca65Lexer` (ca65 assembler).
 pub fn ca65_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    ca65_lexer_info,
-    options,
-    opts => ca65_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, ca65_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(ca65_lexer_info, options, opts => ca65_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, ca65_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -109,7 +106,7 @@ pub let cpp_objdump_lexer_info : @lexer.LexerInfo = {
 pub fn cpp_objdump_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cpp_objdump_lexer_info,
     options,
     opts => cpp_objdump_lexer(options=opts),
@@ -144,7 +141,7 @@ pub let d_objdump_lexer_info : @lexer.LexerInfo = {
 pub fn d_objdump_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     d_objdump_lexer_info,
     options,
     opts => d_objdump_lexer(options=opts),
@@ -198,7 +195,7 @@ let dasm16_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), None),
     r(1904, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Dasm16Lexer",
     [
       "root", "whitespace", "numeric", "arg", "deref", "instruction-line", "instruction-args",
@@ -222,20 +219,19 @@ let dasm16_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Dasm16Lexer` (DASM16).
 pub fn dasm16_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    dasm16_lexer_info,
-    options,
-    opts => dasm16_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        dasm16_lexer_def.force(),
-        text,
-        stack,
-        callbacks=dasm16_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(dasm16_lexer_info, options, opts => dasm16_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      dasm16_lexer_def.force(),
+      text,
+      stack,
+      callbacks=dasm16_lexer_callbacks(lx),
+    )
+  })
 }
 
 ///|
@@ -311,7 +307,7 @@ let gas_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1065, 8, Emit(tk_comment_multiline), None),
     r(2795, 8, Emit(tk_comment_multiline), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GasLexer",
     ["root", "whitespace", "directive-args", "punctuation", "instruction-args"],
     rules,
@@ -329,7 +325,7 @@ let gas_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GasLexer` (GAS).
 pub fn gas_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(gas_lexer_info, options, opts => gas_lexer(options=opts), (
+  @lexer.Lexer(gas_lexer_info, options, opts => gas_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -379,7 +375,7 @@ let hsail_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(223, 8, Emit(tk_literal_number_integer), None),
     r(3177, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HsailLexer",
     ["root", "whitespace", "comments", "keyword"],
     rules,
@@ -399,14 +395,11 @@ let hsail_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HsailLexer` (HSAIL).
 pub fn hsail_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    hsail_lexer_info,
-    options,
-    opts => hsail_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, hsail_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(hsail_lexer_info, options, opts => hsail_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, hsail_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -449,7 +442,7 @@ let llvm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment), Some([Pop])),
     r(71, 8, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LlvmLexer",
     ["root", "whitespace", "keyword", "c-comment"],
     rules,
@@ -466,14 +459,11 @@ let llvm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LlvmLexer` (LLVM).
 pub fn llvm_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    llvm_lexer_info,
-    options,
-    opts => llvm_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, llvm_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(llvm_lexer_info, options, opts => llvm_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, llvm_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -586,7 +576,7 @@ let llvm_mir_body_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4256, 8, Emit(tk_text), None),
     r(96, 8, Emit(tk_text), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LlvmMirBodyLexer",
     [
       "root", "global", "integer", "constantint", "constantfloat", "float", "vreg",
@@ -617,7 +607,7 @@ let llvm_mir_body_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn llvm_mir_body_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     llvm_mir_body_lexer_info,
     options,
     opts => llvm_mir_body_lexer(options=opts),
@@ -689,7 +679,7 @@ let llvm_mir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LlvmMirLexer",
     [
       "root", "llvm_ir", "llvm_mir", "name", "boolean", "number", "llvm_mir_body",
@@ -713,7 +703,7 @@ let llvm_mir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn llvm_mir_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     llvm_mir_lexer_info,
     options,
     opts => llvm_mir_lexer(options=opts),
@@ -779,7 +769,7 @@ let nasm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(881, 10, Emit(tk_comment_single), Some([Pop])),
     r(264, 10, Emit(tk_comment_preproc), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NasmLexer",
     ["root", "whitespace", "instruction-args", "punctuation", "preproc"],
     rules,
@@ -797,14 +787,11 @@ let nasm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NasmLexer` (NASM).
 pub fn nasm_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    nasm_lexer_info,
-    options,
-    opts => nasm_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, nasm_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(nasm_lexer_info, options, opts => nasm_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, nasm_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -947,7 +934,7 @@ let nasm_objdump_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(4940, 8, Emit(tk_other), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NasmObjdumpLexer",
     ["root"],
     rules,
@@ -961,7 +948,7 @@ let nasm_objdump_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn nasm_objdump_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     nasm_objdump_lexer_info,
     options,
     opts => nasm_objdump_lexer(options=opts),
@@ -1111,7 +1098,7 @@ let objdump_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(4940, 8, Emit(tk_other), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ObjdumpLexer",
     ["root"],
     rules,
@@ -1123,7 +1110,7 @@ let objdump_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ObjdumpLexer` (objdump).
 pub fn objdump_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     objdump_lexer_info,
     options,
     opts => objdump_lexer(options=opts),
@@ -1200,7 +1187,7 @@ let tasm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(881, 10, Emit(tk_comment_single), Some([Pop])),
     r(264, 10, Emit(tk_comment_preproc), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TasmLexer",
     ["root", "whitespace", "instruction-args", "punctuation", "preproc"],
     rules,
@@ -1218,12 +1205,9 @@ let tasm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TasmLexer` (TASM).
 pub fn tasm_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    tasm_lexer_info,
-    options,
-    opts => tasm_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, tasm_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(tasm_lexer_info, options, opts => tasm_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, tasm_lexer_def.force(), text, stack))
 }

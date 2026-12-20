@@ -36,7 +36,7 @@ let meson_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4649, 8, Emit(tk_name), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MesonLexer",
     ["root", "string", "keywords", "expr", "builtins"],
     rules,
@@ -54,12 +54,9 @@ let meson_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MesonLexer` (Meson).
 pub fn meson_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    meson_lexer_info,
-    options,
-    opts => meson_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, meson_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(meson_lexer_info, options, opts => meson_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, meson_lexer_def.force(), text, stack))
 }

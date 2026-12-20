@@ -116,7 +116,7 @@ let bit_bake_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(339, 8, Emit(tk_literal_string_interpol), Some([Pop])),
     r(880, 8, Using(Other(opts => python_lexer(options=opts)), None, []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BitBakeLexer",
     [
       "root", "include-line", "interp", "statement", "value", "string-double", "string-single",
@@ -142,7 +142,7 @@ let bit_bake_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn bit_bake_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     bit_bake_lexer_info,
     options,
     opts => bit_bake_lexer(options=opts),

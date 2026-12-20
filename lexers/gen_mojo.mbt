@@ -350,7 +350,7 @@ let mojo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4753, 8, Emit(tk_name_namespace), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MojoLexer",
     [
       "root", "keywords", "soft-keywords", "expr", "rfstringescape", "tdqf", "fstrings-double",
@@ -439,12 +439,9 @@ let mojo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MojoLexer` (Mojo).
 pub fn mojo_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    mojo_lexer_info,
-    options,
-    opts => mojo_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, mojo_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(mojo_lexer_info, options, opts => mojo_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, mojo_lexer_def.force(), text, stack))
 }

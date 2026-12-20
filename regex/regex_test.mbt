@@ -85,7 +85,7 @@ test "verbose patterns and scoped flags" {
 test "budget exhaustion is an error, not a failed match" {
   let re = @regex.compile("(a*)*b")
   let text = "a".repeat(40)
-  try re.match_at(text, 0, budget=@regex.Budget::new(10000)) catch {
+  try re.match_at(text, 0, budget=@regex.Budget(10000)) catch {
     BudgetExceeded(..) => ()
     e => fail("unexpected \{Repr(e)}")
   } noraise {

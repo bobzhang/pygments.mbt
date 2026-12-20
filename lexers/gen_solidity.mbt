@@ -74,7 +74,7 @@ let solidity_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(139, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SolidityLexer",
     ["root", "whitespace", "comments", "constants", "pragma"],
     rules,
@@ -94,7 +94,7 @@ let solidity_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn solidity_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     solidity_lexer_info,
     options,
     opts => solidity_lexer(options=opts),

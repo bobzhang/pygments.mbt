@@ -60,7 +60,7 @@ let typo_script_css_data_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(()
     r(7306, 8, Emit(tk_literal_string), None),
     r(7307, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TypoScriptCssDataLexer",
     ["root"],
     rules,
@@ -74,7 +74,7 @@ let typo_script_css_data_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(()
 pub fn typo_script_css_data_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     typo_script_css_data_lexer_info,
     options,
     opts => typo_script_css_data_lexer(options=opts),
@@ -144,7 +144,7 @@ let typo_script_html_data_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy((
     r(7306, 8, Emit(tk_literal_string), None),
     r(7310, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TypoScriptHtmlDataLexer",
     ["root"],
     rules,
@@ -158,7 +158,7 @@ let typo_script_html_data_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy((
 pub fn typo_script_html_data_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     typo_script_html_data_lexer_info,
     options,
     opts => typo_script_html_data_lexer(options=opts),
@@ -266,7 +266,7 @@ let typo_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7327, 24, Emit(tk_name_constant), None),
     r(7328, 24, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TypoScriptLexer",
     [
       "root", "comment", "constant", "html", "label", "whitespace", "keywords", "punctuation",
@@ -299,7 +299,7 @@ let typo_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn typo_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     typo_script_lexer_info,
     options,
     opts => typo_script_lexer(options=opts),

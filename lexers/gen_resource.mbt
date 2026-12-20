@@ -107,7 +107,7 @@ let resource_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 10, Emit(tk_literal_string_escape), Some([Push("msgname")])),
     r(1852, 10, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ResourceLexer",
     ["root", "string", "msgname", "message", "choice", "str"],
     rules,
@@ -128,7 +128,7 @@ let resource_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn resource_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     resource_lexer_info,
     options,
     opts => resource_lexer(options=opts),

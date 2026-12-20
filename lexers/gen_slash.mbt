@@ -18,19 +18,18 @@ pub let slash_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `SlashLexer` (Slash).
 pub fn slash_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    slash_lexer_info,
-    options,
-    opts => slash_lexer(options=opts),
-    (lx, text, _) => {
-      @lexer.delegate(
-        html_lexer(options=lx.options),
-        slash_language_lexer(options=lx.options),
-        text,
-        needle=tk_other,
-      )
-    },
-  )
+  @lexer.Lexer(slash_lexer_info, options, opts => slash_lexer(options=opts), (
+    lx,
+    text,
+    _,
+  ) => {
+    @lexer.delegate(
+      html_lexer(options=lx.options),
+      slash_language_lexer(options=lx.options),
+      text,
+      needle=tk_other,
+    )
+  })
 }
 
 ///|
@@ -199,7 +198,7 @@ let slash_language_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(0, 8, Emit(tk_text_whitespace), None),
     r(2255, 8, Emit(tk_name_variable), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SlashLanguageLexer",
     ["root", "string", "string_e", "regexp", "regexp_r", "slash"],
     rules,
@@ -227,7 +226,7 @@ let slash_language_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 fn slash_language_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     slash_language_lexer_info,
     options,
     opts => slash_language_lexer(options=opts),

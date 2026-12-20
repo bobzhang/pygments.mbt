@@ -40,7 +40,7 @@ let fox_pro_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2703, 10, Emit(tk_name_variable), Some([Pop])),
     r(76, 10, Emit(tk_text), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FoxProLexer",
     ["root", "newline"],
     rules,
@@ -55,7 +55,7 @@ let fox_pro_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FoxProLexer` (FoxPro).
 pub fn fox_pro_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     fox_pro_lexer_info,
     options,
     opts => fox_pro_lexer(options=opts),

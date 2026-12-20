@@ -59,7 +59,7 @@ let icon_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), None),
     r(3267, 8, Emit(tk_keyword_reserved), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "IconLexer",
     ["root", "numbers", "subprogram", "type_def", "formal_part"],
     rules,
@@ -86,14 +86,11 @@ let icon_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `IconLexer` (Icon).
 pub fn icon_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    icon_lexer_info,
-    options,
-    opts => icon_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, icon_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(icon_lexer_info, options, opts => icon_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, icon_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -126,7 +123,7 @@ let ucode_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7408, 8, Emit(tk_text), None),
     r(1717, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "UcodeLexer",
     ["root"],
     rules,
@@ -138,14 +135,11 @@ let ucode_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `UcodeLexer` (ucode).
 pub fn ucode_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    ucode_lexer_info,
-    options,
-    opts => ucode_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, ucode_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(ucode_lexer_info, options, opts => ucode_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, ucode_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -208,7 +202,7 @@ let unicon_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), None),
     r(3267, 8, Emit(tk_keyword_reserved), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "UniconLexer",
     ["root", "numbers", "subprogram", "type_def", "formal_part"],
     rules,
@@ -235,12 +229,9 @@ let unicon_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `UniconLexer` (Unicon).
 pub fn unicon_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    unicon_lexer_info,
-    options,
-    opts => unicon_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, unicon_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(unicon_lexer_info, options, opts => unicon_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, unicon_lexer_def.force(), text, stack))
 }

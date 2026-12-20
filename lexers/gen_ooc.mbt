@@ -69,7 +69,7 @@ let ooc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5244, 8, Emit(tk_text), None),
     r(5245, 8, Emit(tk_text), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OocLexer",
     ["root", "include"],
     rules,
@@ -87,7 +87,7 @@ let ooc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `OocLexer` (Ooc).
 pub fn ooc_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(ooc_lexer_info, options, opts => ooc_lexer(options=opts), (
+  @lexer.Lexer(ooc_lexer_info, options, opts => ooc_lexer(options=opts), (
     lx,
     text,
     stack,

@@ -95,11 +95,11 @@ pub(all) struct Ctx {
   out : Array[Token]
   callbacks : Map[String, (Ctx, @regex.Match, Array[CallbackArg]) -> Unit raise]
 }
+pub fn Ctx::Ctx(Lexer, RegexDef, String, callbacks? : Map[String, (Self, @regex.Match, Array[CallbackArg]) -> Unit raise], pos? : Int32, end? : Int32, stack? : Array[String]) -> Self raise
 pub fn Ctx::apply(Self, Action, @regex.Match) -> Unit raise
 pub fn Ctx::emit(Self, Int32, @token.TokenType, String) -> Unit
 pub fn Ctx::emit_lexed(Self, Lexer, String, Int32, stack? : Array[String]) -> Unit raise
 pub fn Ctx::is_extended(Self) -> Bool
-pub fn Ctx::new(Lexer, RegexDef, String, callbacks? : Map[String, (Self, @regex.Match, Array[CallbackArg]) -> Unit raise], pos? : Int32, end? : Int32, stack? : Array[String]) -> Self raise
 pub fn Ctx::pop_state(Self) -> Unit
 pub fn Ctx::push_state(Self, String) -> Unit raise
 pub fn Ctx::set_state_stack(Self, Array[String]) -> Unit raise
@@ -121,11 +121,11 @@ pub struct Lexer {
   filters : Array[Filter]
   // private fields
 }
+pub fn Lexer::Lexer(LexerInfo, Map[String, String], (Map[String, String]) -> Self raise, (Self, String, Array[String]) -> Array[Token] raise) -> Self raise OptionError
 pub fn Lexer::add_filter(Self, Filter) -> Unit
 pub fn Lexer::get_tokens(Self, String, unfiltered? : Bool) -> Array[(@token.TokenType, String)] raise
 pub fn Lexer::get_tokens_unprocessed(Self, String, stack? : Array[String]) -> Array[Token] raise
 pub fn Lexer::name(Self) -> String
-pub fn Lexer::new(LexerInfo, Map[String, String], (Map[String, String]) -> Self raise, (Self, String, Array[String]) -> Array[Token] raise) -> Self raise OptionError
 pub fn Lexer::preprocess(Self, String) -> String
 pub fn Lexer::recreate(Self, Map[String, String]) -> Self raise
 
@@ -149,7 +149,7 @@ pub struct RegexDef {
   extended : Bool
   // private fields
 }
-pub fn RegexDef::new(String, Array[String], Array[Rule], Array[Array[Int32]], extended? : Bool) -> Self
+pub fn RegexDef::RegexDef(String, Array[String], Array[Rule], Array[Array[Int32]], extended? : Bool) -> Self
 pub fn RegexDef::state(Self, String) -> Int32
 
 pub struct Rule {
@@ -159,7 +159,7 @@ pub struct Rule {
   transition : Array[StateOp]?
   // private fields
 }
-pub fn Rule::new(String, Int32, Action, Array[StateOp]?) -> Self
+pub fn Rule::Rule(String, Int32, Action, Array[StateOp]?) -> Self
 
 #derive(@debug.Debug)
 pub(all) enum StateOp {

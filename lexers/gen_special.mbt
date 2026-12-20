@@ -18,7 +18,7 @@ pub let output_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `OutputLexer` (Text output).
 pub fn output_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     output_lexer_info,
     options,
     opts => output_lexer(options=opts),
@@ -46,7 +46,7 @@ pub let raw_token_lexer_info : @lexer.LexerInfo = {
 pub fn raw_token_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     raw_token_lexer_info,
     options,
     opts => raw_token_lexer(options=opts),
@@ -72,7 +72,7 @@ pub let text_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `TextLexer` (Text only).
 pub fn text_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     text_lexer_info,
     options,
     opts => text_lexer(options=opts),

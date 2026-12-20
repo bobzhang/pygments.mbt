@@ -18,7 +18,7 @@ pub let tnt_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `TNTLexer` (Typographic Number Theory).
 pub fn tnt_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     tnt_lexer_info,
     options,
     opts => tnt_lexer(options=opts),

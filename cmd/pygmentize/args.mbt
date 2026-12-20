@@ -30,7 +30,7 @@ priv suberror UsageError {
 }
 
 ///|
-fn Args::new() -> Args {
+fn Args::Args() -> Args {
   {
     lexer: None,
     guess: false,
@@ -81,7 +81,7 @@ fn Args::set_value(self : Args, c : Char, v : String) -> Unit {
 
 ///|
 fn parse_args(argv : Array[String]) -> Args raise UsageError {
-  let a = Args::new()
+  let a = Args()
   let mut i = 0
   let mut only_positional = false
   while i < argv.length() {

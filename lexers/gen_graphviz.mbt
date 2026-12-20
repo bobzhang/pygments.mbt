@@ -49,7 +49,7 @@ let graphviz_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(0, 8, Emit(tk_text_whitespace), None),
     r(2985, 8, Emit(tk_name_tag), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GraphvizLexer",
     ["root", "attr_id", "xml"],
     rules,
@@ -63,7 +63,7 @@ let graphviz_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn graphviz_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     graphviz_lexer_info,
     options,
     opts => graphviz_lexer(options=opts),

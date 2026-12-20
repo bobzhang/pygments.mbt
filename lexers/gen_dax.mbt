@@ -40,7 +40,7 @@ let dax_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
     r(920, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DaxLexer",
     ["root", "multiline-comments", "string"],
     rules,
@@ -56,7 +56,7 @@ let dax_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DaxLexer` (Dax).
 pub fn dax_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(dax_lexer_info, options, opts => dax_lexer(options=opts), (
+  @lexer.Lexer(dax_lexer_info, options, opts => dax_lexer(options=opts), (
     lx,
     text,
     stack,

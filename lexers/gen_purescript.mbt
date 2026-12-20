@@ -143,7 +143,7 @@ let pure_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PureScriptLexer",
     [
       "root", "import", "module", "funclist", "comment", "character", "string", "rawstring",
@@ -173,7 +173,7 @@ let pure_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn pure_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     pure_script_lexer_info,
     options,
     opts => pure_script_lexer(options=opts),

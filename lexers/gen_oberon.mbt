@@ -43,7 +43,7 @@ let component_pascal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
     r(1468, 24, Emit(tk_keyword_constant), None),
     r(1469, 24, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ComponentPascalLexer",
     [
       "root", "whitespace", "comments", "punctuation", "numliterals", "strings",
@@ -73,7 +73,7 @@ let component_pascal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
 pub fn component_pascal_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     component_pascal_lexer_info,
     options,
     opts => component_pascal_lexer(options=opts),

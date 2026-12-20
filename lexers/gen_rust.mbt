@@ -110,7 +110,7 @@ let rust_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(151, 8, Emit(tk_comment_preproc), Some([Pop])),
     r(6302, 8, Emit(tk_comment_preproc), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RustLexer",
     [
       "root", "base", "comment", "doccomment", "modname", "funcname", "typename",
@@ -143,12 +143,9 @@ let rust_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RustLexer` (Rust).
 pub fn rust_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    rust_lexer_info,
-    options,
-    opts => rust_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, rust_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(rust_lexer_info, options, opts => rust_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, rust_lexer_def.force(), text, stack))
 }

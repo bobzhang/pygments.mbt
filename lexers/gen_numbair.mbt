@@ -35,7 +35,7 @@ let numba_ir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5152, 8, Emit(tk_literal_string), None),
     r(5153, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NumbaIRLexer",
     ["root", "whitespace", "keyword"],
     rules,
@@ -49,7 +49,7 @@ let numba_ir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn numba_ir_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     numba_ir_lexer_info,
     options,
     opts => numba_ir_lexer(options=opts),

@@ -112,7 +112,7 @@ let jsx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3647, 24, Emit(tk_literal_string_backtick), None),
     r(339, 24, Emit(tk_literal_string_interpol), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JsxLexer",
     [
       "root", "jsx", "commentsandwhitespace", "tag", "fragment", "attr", "expression",
@@ -148,7 +148,7 @@ let jsx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JsxLexer` (JSX).
 pub fn jsx_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(jsx_lexer_info, options, opts => jsx_lexer(options=opts), (
+  @lexer.Lexer(jsx_lexer_info, options, opts => jsx_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -296,7 +296,7 @@ let tsx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3647, 24, Emit(tk_literal_string_backtick), None),
     r(339, 24, Emit(tk_literal_string_interpol), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TsxLexer",
     [
       "root", "jsx", "commentsandwhitespace", "tag", "fragment", "attr", "expression",
@@ -335,7 +335,7 @@ let tsx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TsxLexer` (TSX).
 pub fn tsx_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(tsx_lexer_info, options, opts => tsx_lexer(options=opts), (
+  @lexer.Lexer(tsx_lexer_info, options, opts => tsx_lexer(options=opts), (
     lx,
     text,
     stack,

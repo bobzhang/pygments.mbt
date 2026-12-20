@@ -31,7 +31,7 @@ let ezhil_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(223, 8, Emit(tk_literal_number_integer), None),
     r(2371, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "EzhilLexer",
     ["root", "keywords", "identifier", "literal"],
     rules,
@@ -43,7 +43,7 @@ let ezhil_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `EzhilLexer` (Ezhil).
 pub fn ezhil_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     ezhil_lexer_info,
     options,
     opts => ezhil_lexer(options=opts),

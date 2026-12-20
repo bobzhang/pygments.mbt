@@ -60,7 +60,7 @@ let f_star_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2404, 8, Emit(tk_name), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FStarLexer",
     ["escape-sequence", "root", "comment", "string", "dotted"],
     rules,
@@ -81,14 +81,11 @@ let f_star_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FStarLexer` (FStar).
 pub fn f_star_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    f_star_lexer_info,
-    options,
-    opts => f_star_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, f_star_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(f_star_lexer_info, options, opts => f_star_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, f_star_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -147,7 +144,7 @@ let ocaml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2404, 8, Emit(tk_name), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OcamlLexer",
     ["escape-sequence", "root", "comment", "string", "dotted"],
     rules,
@@ -168,14 +165,11 @@ let ocaml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `OcamlLexer` (OCaml).
 pub fn ocaml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    ocaml_lexer_info,
-    options,
-    opts => ocaml_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, ocaml_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(ocaml_lexer_info, options, opts => ocaml_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, ocaml_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -294,7 +288,7 @@ let opa_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2044, 8, Emit(tk_comment), Some([Pop])),
     r(5280, 8, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OpaLexer",
     [
       "escape-sequence", "comments", "comments-and-spaces", "root", "type", "type-1",
@@ -336,7 +330,7 @@ let opa_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `OpaLexer` (Opa).
 pub fn opa_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(opa_lexer_info, options, opts => opa_lexer(options=opts), (
+  @lexer.Lexer(opa_lexer_info, options, opts => opa_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -400,7 +394,7 @@ let reason_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2404, 8, Emit(tk_name), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ReasonLexer",
     ["escape-sequence", "root", "comment", "string", "dotted"],
     rules,
@@ -421,14 +415,11 @@ let reason_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ReasonLexer` (ReasonML).
 pub fn reason_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    reason_lexer_info,
-    options,
-    opts => reason_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, reason_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(reason_lexer_info, options, opts => reason_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, reason_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -613,7 +604,7 @@ let sml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(383, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(2426, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SMLLexer",
     [
       "whitespace", "delimiters", "core", "dotted", "root", "main", "main-fun", "char",
@@ -666,7 +657,7 @@ let sml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SMLLexer` (Standard ML).
 pub fn sml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(sml_lexer_info, options, opts => sml_lexer(options=opts), (
+  @lexer.Lexer(sml_lexer_info, options, opts => sml_lexer(options=opts), (
     lx,
     text,
     stack,

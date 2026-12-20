@@ -70,7 +70,7 @@ let base_makefile_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 8, Emit(tk_text_whitespace), Some([Pop])),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BaseMakefileLexer",
     ["root", "expansion", "export", "block-header"],
     rules,
@@ -89,7 +89,7 @@ let base_makefile_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn base_makefile_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     base_makefile_lexer_info,
     options,
     opts => base_makefile_lexer(options=opts),
@@ -157,7 +157,7 @@ let c_make_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1045, 8, Emit(tk_literal_string), None),
     r(264, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CMakeLexer",
     ["root", "keywords", "ws", "args", "string"],
     rules,
@@ -175,14 +175,11 @@ let c_make_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CMakeLexer` (CMake).
 pub fn c_make_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    c_make_lexer_info,
-    options,
-    opts => c_make_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, c_make_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(c_make_lexer_info, options, opts => c_make_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, c_make_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -207,7 +204,7 @@ pub let makefile_lexer_info : @lexer.LexerInfo = {
 pub fn makefile_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     makefile_lexer_info,
     options,
     opts => makefile_lexer(options=opts),

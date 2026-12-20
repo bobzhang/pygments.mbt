@@ -29,7 +29,7 @@ fn make(
   web_style_gallery_exclude : Bool,
   styles : Array[(String, String)],
 ) -> Style {
-  Style::new(
+  Style(
     styles.map(p => (@token.from_string(p.0), p.1)),
     name~,
     aliases~,

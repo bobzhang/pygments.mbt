@@ -289,7 +289,7 @@ fn compile_tokens() -> Array[@regex.Regex] {
 fn bench_tokenize(text : String) -> () -> Int32 {
   let res = compile_tokens()
   fn() {
-    let budget = @regex.Budget::new(1_000_000_000)
+    let budget = @regex.Budget(1_000_000_000)
     let mut sum = 0
     let mut pos = 0
     let n = text.length()
@@ -317,7 +317,7 @@ fn bench_tokenize(text : String) -> () -> Int32 {
 fn bench_tokenize_end(text : String) -> () -> Int32 {
   let res = compile_tokens()
   fn() {
-    let budget = @regex.Budget::new(1_000_000_000)
+    let budget = @regex.Budget(1_000_000_000)
     let mut sum = 0
     let mut pos = 0
     let n = text.length()

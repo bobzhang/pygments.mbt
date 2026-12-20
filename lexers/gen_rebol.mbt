@@ -100,7 +100,7 @@ let rebol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 10, Emit(tk_comment), Some([Push("commentString2")])),
     r(6072, 10, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RebolLexer",
     [
       "root", "string", "string2", "stringFile", "char", "tag", "tagString", "tuple",
@@ -131,20 +131,19 @@ let rebol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RebolLexer` (REBOL).
 pub fn rebol_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    rebol_lexer_info,
-    options,
-    opts => rebol_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        rebol_lexer_def.force(),
-        text,
-        stack,
-        callbacks=rebol_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(rebol_lexer_info, options, opts => rebol_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      rebol_lexer_def.force(),
+      text,
+      stack,
+      callbacks=rebol_lexer_callbacks(lx),
+    )
+  })
 }
 
 ///|
@@ -257,7 +256,7 @@ let red_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 10, Emit(tk_comment), Some([Push("commentString2")])),
     r(6072, 10, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RedLexer",
     [
       "root", "string", "string2", "stringFile", "char", "tag", "tagString", "tuple",
@@ -288,7 +287,7 @@ let red_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RedLexer` (Red).
 pub fn red_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(red_lexer_info, options, opts => red_lexer(options=opts), (
+  @lexer.Lexer(red_lexer_info, options, opts => red_lexer(options=opts), (
     lx,
     text,
     stack,

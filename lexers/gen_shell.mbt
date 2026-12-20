@@ -78,7 +78,7 @@ let bash_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(274, 8, Emit(tk_name_variable), None),
     r(729, 8, Emit(tk_literal_string_backtick), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BashLexer",
     [
       "root", "basic", "data", "interp", "string", "curly", "paren", "math", "backticks",
@@ -117,14 +117,11 @@ let bash_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BashLexer` (Bash).
 pub fn bash_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    bash_lexer_info,
-    options,
-    opts => bash_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, bash_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(bash_lexer_info, options, opts => bash_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, bash_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -147,7 +144,7 @@ pub let bash_session_lexer_info : @lexer.LexerInfo = {
 pub fn bash_session_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     bash_session_lexer_info,
     options,
     opts => bash_session_lexer(options=opts),
@@ -627,7 +624,7 @@ let batch_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(817, 10, Emit(tk_keyword), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BatchLexer",
     [
       "root", "redirect", "follow", "text", "variable-or-escape", "arithmetic", "call",
@@ -677,14 +674,11 @@ let batch_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BatchLexer` (Batchfile).
 pub fn batch_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    batch_lexer_info,
-    options,
-    opts => batch_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, batch_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(batch_lexer_info, options, opts => batch_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, batch_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -721,7 +715,7 @@ let execline_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(339, 8, Emit(tk_literal_string_interpol), Some([Pop])),
     r(2363, 8, Emit(tk_name_variable), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ExeclineLexer",
     ["root", "basic", "data", "interp", "string", "curly"],
     rules,
@@ -742,7 +736,7 @@ let execline_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn execline_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     execline_lexer_info,
     options,
     opts => execline_lexer(options=opts),
@@ -807,7 +801,7 @@ let fish_shell_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(747, 8, Emit(tk_literal_number), None),
     r(223, 8, Emit(tk_literal_number), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FishShellLexer",
     ["root", "basic", "data", "interp", "string", "paren", "math"],
     rules,
@@ -832,7 +826,7 @@ let fish_shell_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn fish_shell_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     fish_shell_lexer_info,
     options,
     opts => fish_shell_lexer(options=opts),
@@ -862,7 +856,7 @@ pub let msdos_session_lexer_info : @lexer.LexerInfo = {
 pub fn msdos_session_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     msdos_session_lexer_info,
     options,
     opts => msdos_session_lexer(options=opts),
@@ -928,7 +922,7 @@ let power_shell_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5682, 26, Emit(tk_literal_string_heredoc), None),
     r(76, 26, Emit(tk_literal_string_heredoc), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PowerShellLexer",
     ["root", "child", "multline", "string", "heredoc-double"],
     rules,
@@ -948,7 +942,7 @@ let power_shell_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn power_shell_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     power_shell_lexer_info,
     options,
     opts => power_shell_lexer(options=opts),
@@ -978,7 +972,7 @@ pub let power_shell_session_lexer_info : @lexer.LexerInfo = {
 pub fn power_shell_session_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     power_shell_session_lexer_info,
     options,
     opts => power_shell_session_lexer(options=opts),
@@ -1058,7 +1052,7 @@ let slurm_bash_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(274, 8, Emit(tk_name_variable), None),
     r(729, 8, Emit(tk_literal_string_backtick), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SlurmBashLexer",
     [
       "root", "basic", "data", "interp", "string", "curly", "paren", "math", "backticks",
@@ -1099,7 +1093,7 @@ let slurm_bash_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn slurm_bash_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     slurm_bash_lexer_info,
     options,
     opts => slurm_bash_lexer(options=opts),
@@ -1155,7 +1149,7 @@ let tcsh_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_keyword), Some([Pop])),
     r(729, 8, Emit(tk_literal_string_backtick), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TcshLexer",
     ["root", "basic", "data", "curly", "paren", "backticks"],
     rules,
@@ -1177,14 +1171,11 @@ let tcsh_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TcshLexer` (Tcsh).
 pub fn tcsh_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    tcsh_lexer_info,
-    options,
-    opts => tcsh_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, tcsh_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(tcsh_lexer_info, options, opts => tcsh_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, tcsh_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -1207,7 +1198,7 @@ pub let tcsh_session_lexer_info : @lexer.LexerInfo = {
 pub fn tcsh_session_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     tcsh_session_lexer_info,
     options,
     opts => tcsh_session_lexer(options=opts),

@@ -49,7 +49,7 @@ let capn_proto_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1142, 8, Emit(tk_name_attribute), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CapnProtoLexer",
     [
       "root", "type", "parentype", "expression", "parenexp", "annotation", "annexp",
@@ -73,7 +73,7 @@ let capn_proto_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn capn_proto_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     capn_proto_lexer_info,
     options,
     opts => capn_proto_lexer(options=opts),

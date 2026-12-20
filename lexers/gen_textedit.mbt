@@ -39,7 +39,7 @@ let awk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(92, 8, Emit(tk_literal_string_double), None),
     r(93, 8, Emit(tk_literal_string_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AwkLexer",
     ["commentsandwhitespace", "slashstartsregex", "badregex", "root"],
     rules,
@@ -56,7 +56,7 @@ let awk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AwkLexer` (Awk).
 pub fn awk_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(awk_lexer_info, options, opts => awk_lexer(options=opts), (
+  @lexer.Lexer(awk_lexer_info, options, opts => awk_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -154,7 +154,7 @@ let sed_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SedLexer",
     ["root"],
     rules,
@@ -166,7 +166,7 @@ let sed_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SedLexer` (Sed).
 pub fn sed_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(sed_lexer_info, options, opts => sed_lexer(options=opts), (
+  @lexer.Lexer(sed_lexer_info, options, opts => sed_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -235,7 +235,7 @@ let vim_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5933, 8, Emit(tk_name_other), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VimLexer",
     ["root"],
     rules,
@@ -247,7 +247,7 @@ let vim_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `VimLexer` (VimL).
 pub fn vim_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     vim_lexer_info,
     options,
     opts => vim_lexer(options=opts),

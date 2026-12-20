@@ -37,7 +37,7 @@ let sieve_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6579, 8, Emit(tk_literal_string), None),
     r(6580, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SieveLexer",
     ["root", "text"],
     rules,
@@ -49,12 +49,9 @@ let sieve_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SieveLexer` (Sieve).
 pub fn sieve_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    sieve_lexer_info,
-    options,
-    opts => sieve_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, sieve_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(sieve_lexer_info, options, opts => sieve_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, sieve_lexer_def.force(), text, stack))
 }

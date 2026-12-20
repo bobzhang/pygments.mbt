@@ -37,7 +37,7 @@ let fift_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FiftLexer",
     ["root", "comments", "string", "comment"],
     rules,
@@ -49,12 +49,9 @@ let fift_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FiftLexer` (Fift).
 pub fn fift_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    fift_lexer_info,
-    options,
-    opts => fift_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, fift_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(fift_lexer_info, options, opts => fift_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, fift_lexer_def.force(), text, stack))
 }

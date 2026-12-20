@@ -56,7 +56,7 @@ let sophia_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2404, 8, Emit(tk_name), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SophiaLexer",
     ["escape-sequence", "root", "comment", "string", "dotted"],
     rules,
@@ -77,12 +77,9 @@ let sophia_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SophiaLexer` (Sophia).
 pub fn sophia_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    sophia_lexer_info,
-    options,
-    opts => sophia_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, sophia_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(sophia_lexer_info, options, opts => sophia_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, sophia_lexer_def.force(), text, stack))
 }

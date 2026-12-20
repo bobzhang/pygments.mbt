@@ -65,7 +65,7 @@ let elm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2263, 8, Emit(tk_name_entity), Some([Pop])),
     r(1862, 8, ByGroups([Emit(tk_name_entity), Emit(tk_text_whitespace)]), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ElmLexer",
     ["root", "numbers", "comment", "doublequote", "imports", "shader"],
     rules,
@@ -84,7 +84,7 @@ let elm_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ElmLexer` (Elm).
 pub fn elm_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(elm_lexer_info, options, opts => elm_lexer(options=opts), (
+  @lexer.Lexer(elm_lexer_info, options, opts => elm_lexer(options=opts), (
     lx,
     text,
     stack,

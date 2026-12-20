@@ -99,7 +99,7 @@ let stata_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(729, 24, Emit(tk_name_variable), Some([Push("macro-local")])),
     r(6816, 24, Emit(tk_name_variable_global), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "StataLexer",
     [
       "root", "comments", "strings", "macros", "numbers", "keywords", "operators",
@@ -134,12 +134,9 @@ let stata_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `StataLexer` (Stata).
 pub fn stata_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    stata_lexer_info,
-    options,
-    opts => stata_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, stata_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(stata_lexer_info, options, opts => stata_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, stata_lexer_def.force(), text, stack))
 }

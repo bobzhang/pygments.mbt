@@ -41,7 +41,7 @@ let nit_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5071, 8, Emit(tk_text), None),
     r(5072, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NitLexer",
     ["root"],
     rules,
@@ -58,7 +58,7 @@ let nit_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NitLexer` (Nit).
 pub fn nit_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(nit_lexer_info, options, opts => nit_lexer(options=opts), (
+  @lexer.Lexer(nit_lexer_info, options, opts => nit_lexer(options=opts), (
     lx,
     text,
     stack,

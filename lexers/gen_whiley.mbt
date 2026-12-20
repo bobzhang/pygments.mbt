@@ -91,7 +91,7 @@ let whiley_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(583, 8, Emit(tk_literal_string), None),
     r(199, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WhileyLexer",
     ["root", "string"],
     rules,
@@ -109,12 +109,9 @@ let whiley_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `WhileyLexer` (Whiley).
 pub fn whiley_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    whiley_lexer_info,
-    options,
-    opts => whiley_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, whiley_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(whiley_lexer_info, options, opts => whiley_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, whiley_lexer_def.force(), text, stack))
 }

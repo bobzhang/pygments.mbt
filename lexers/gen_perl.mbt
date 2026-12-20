@@ -110,7 +110,7 @@ let perl6_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 24, Call("Perl6Lexer.embedded_perl6_callback", []), None),
     r(5415, 24, Emit(tk_literal_string_regex), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Perl6Lexer",
     ["common", "root", "pre-token", "token-sym-brackets", "token"],
     rules,
@@ -137,7 +137,7 @@ let perl6_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Perl6Lexer` (Perl6).
 pub fn perl6_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     perl6_lexer_info,
     options,
     opts => perl6_lexer(options=opts),
@@ -313,7 +313,7 @@ let perl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1850, 24, Emit(tk_literal_string_other), None),
     r(855, 24, Emit(tk_comment_preproc), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PerlLexer",
     [
       "balanced-regex", "root", "format", "varname", "name", "funcname", "cb-string",
@@ -344,12 +344,9 @@ let perl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PerlLexer` (Perl).
 pub fn perl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    perl_lexer_info,
-    options,
-    opts => perl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, perl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(perl_lexer_info, options, opts => perl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, perl_lexer_def.force(), text, stack))
 }

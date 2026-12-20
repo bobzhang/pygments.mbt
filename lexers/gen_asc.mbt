@@ -42,7 +42,7 @@ let asc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(504, 8, Emit(tk_generic_heading), Some([Push("root")])),
     r(502, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AscLexer",
     ["root", "data"],
     rules,
@@ -54,7 +54,7 @@ let asc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AscLexer` (ASCII armored).
 pub fn asc_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(asc_lexer_info, options, opts => asc_lexer(options=opts), (
+  @lexer.Lexer(asc_lexer_info, options, opts => asc_lexer(options=opts), (
     lx,
     text,
     stack,

@@ -51,7 +51,7 @@ let tera_term_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(523, 8, Emit(tk_comment_multiline), None),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TeraTermLexer",
     [
       "root", "comments", "labels", "commands", "builtin-variables", "user-variables",
@@ -80,7 +80,7 @@ let tera_term_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn tera_term_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     tera_term_lexer_info,
     options,
     opts => tera_term_lexer(options=opts),

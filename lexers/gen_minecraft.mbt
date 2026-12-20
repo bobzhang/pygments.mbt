@@ -123,7 +123,7 @@ let mc_function_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4465, 8, Emit(tk_name_tag), None),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MCFunctionLexer",
     [
       "root", "names", "resource-name", "comments", "literals", "whitespace", "property",
@@ -169,7 +169,7 @@ let mc_function_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn mc_function_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mc_function_lexer_info,
     options,
     opts => mc_function_lexer(options=opts),
@@ -245,7 +245,7 @@ let mc_schema_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(1915, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MCSchemaLexer",
     [
       "commentsandwhitespace", "slashstartsregex", "badregex", "singlestring", "doublestring",
@@ -272,7 +272,7 @@ let mc_schema_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn mc_schema_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mc_schema_lexer_info,
     options,
     opts => mc_schema_lexer(options=opts),
@@ -335,7 +335,7 @@ let snbt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 8, Emit(tk_punctuation), Some([Push("compound")])),
     r(151, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SNBTLexer",
     [
       "root", "whitespace", "operators", "literals", "literals.string_double", "literals.string_single",
@@ -359,12 +359,9 @@ let snbt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SNBTLexer` (SNBT).
 pub fn snbt_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    snbt_lexer_info,
-    options,
-    opts => snbt_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, snbt_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(snbt_lexer_info, options, opts => snbt_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, snbt_lexer_def.force(), text, stack))
 }

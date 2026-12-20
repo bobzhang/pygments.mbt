@@ -140,7 +140,7 @@ let matlab_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(139, 8, Emit(tk_punctuation), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MatlabLexer",
     [
       "expressions", "root", "blockcomment", "deffunc", "deffunc_args", "propattrs",
@@ -168,14 +168,11 @@ let matlab_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MatlabLexer` (Matlab).
 pub fn matlab_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    matlab_lexer_info,
-    options,
-    opts => matlab_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, matlab_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(matlab_lexer_info, options, opts => matlab_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, matlab_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -198,7 +195,7 @@ pub let matlab_session_lexer_info : @lexer.LexerInfo = {
 pub fn matlab_session_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     matlab_session_lexer_info,
     options,
     opts => matlab_session_lexer(options=opts),
@@ -282,7 +279,7 @@ let octave_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4625, 8, Emit(tk_text), None),
     r(4626, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OctaveLexer",
     [
       "root", "percentblockcomment", "hashblockcomment", "string", "deffunc", "deffunc_args",
@@ -306,14 +303,11 @@ let octave_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `OctaveLexer` (Octave).
 pub fn octave_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    octave_lexer_info,
-    options,
-    opts => octave_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, octave_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(octave_lexer_info, options, opts => octave_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, octave_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -382,7 +376,7 @@ let scilab_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4625, 8, Emit(tk_text), None),
     r(4626, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ScilabLexer",
     ["root", "string", "deffunc", "deffunc_args"],
     rules,
@@ -399,12 +393,9 @@ let scilab_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ScilabLexer` (Scilab).
 pub fn scilab_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    scilab_lexer_info,
-    options,
-    opts => scilab_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, scilab_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(scilab_lexer_info, options, opts => scilab_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, scilab_lexer_def.force(), text, stack))
 }

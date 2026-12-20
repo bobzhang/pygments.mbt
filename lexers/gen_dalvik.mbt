@@ -88,7 +88,7 @@ let smali_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 8, Emit(tk_text_whitespace), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SmaliLexer",
     [
       "root", "comment", "label", "field", "method", "class", "directive", "access-modifier",
@@ -117,12 +117,9 @@ let smali_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SmaliLexer` (Smali).
 pub fn smali_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    smali_lexer_info,
-    options,
-    opts => smali_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, smali_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(smali_lexer_info, options, opts => smali_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, smali_lexer_def.force(), text, stack))
 }

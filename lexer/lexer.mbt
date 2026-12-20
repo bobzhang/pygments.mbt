@@ -56,7 +56,7 @@ pub struct Lexer {
 ///|
 /// Builds a lexer instance. `create` must construct a new instance of the
 /// same lexer class (used by `using(this, ...)`).
-pub fn Lexer::new(
+pub fn Lexer::Lexer(
   info : LexerInfo,
   options : Options,
   create : (Options) -> Lexer raise,
@@ -93,7 +93,7 @@ pub let default_budget_steps : Int32 = 2_000_000_000
 
 ///|
 let current_budget : Ref[@regex.Budget] = Ref(
-  @regex.Budget::new(default_budget_steps),
+  @regex.Budget(default_budget_steps),
 )
 
 ///|
@@ -114,7 +114,7 @@ pub fn Lexer::get_tokens_unprocessed(
   stack~ : Array[String] = ["root"],
 ) -> Array[Token] raise {
   if nesting.val == 0 {
-    current_budget.val = @regex.Budget::new(default_budget_steps)
+    current_budget.val = @regex.Budget(default_budget_steps)
   }
   nesting.val += 1
   defer {

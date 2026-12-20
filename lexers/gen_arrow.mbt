@@ -106,7 +106,7 @@ let arrow_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), None),
     r(151, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ArrowLexer",
     [
       "root", "blocks", "statements", "expressions", "print", "fparams", "escape",
@@ -137,12 +137,9 @@ let arrow_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ArrowLexer` (Arrow).
 pub fn arrow_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    arrow_lexer_info,
-    options,
-    opts => arrow_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, arrow_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(arrow_lexer_info, options, opts => arrow_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, arrow_lexer_def.force(), text, stack))
 }

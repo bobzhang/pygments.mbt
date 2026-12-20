@@ -191,7 +191,7 @@ async fn main_async() -> Unit {
           match (obj.get("args"), obj.get("arg")) {
             (Some(Array(items)), _) => {
               let sel = items.map(a => if a is String(s) { s } else { "" })
-              @formatters.HtmlFormatter::new(options~).get_style_defs_for(sel)
+              @formatters.HtmlFormatter(options~).get_style_defs_for(sel)
             }
             (_, Some(String(arg))) =>
               @formatters.get_formatter_by_name(alias_, options~).get_style_defs(
