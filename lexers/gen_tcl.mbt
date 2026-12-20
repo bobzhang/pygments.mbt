@@ -67,7 +67,7 @@ let tcl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7116, 8, Emit(tk_comment), Some([Pop])),
     r(7117, 8, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TclLexer",
     [
       "root", "command", "basic", "data", "command-in-brace", "command-in-bracket",
@@ -101,7 +101,7 @@ let tcl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TclLexer` (Tcl).
 pub fn tcl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(tcl_lexer_info, options, opts => tcl_lexer(options=opts), (
+  @lexer.Lexer(tcl_lexer_info, options, opts => tcl_lexer(options=opts), (
     lx,
     text,
     stack,

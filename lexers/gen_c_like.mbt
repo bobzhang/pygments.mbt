@@ -262,7 +262,7 @@ let arduino_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ArduinoLexer",
     [
       "statements", "keywords", "types", "root", "whitespace", "classname", "enumname",
@@ -329,7 +329,7 @@ let arduino_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ArduinoLexer` (Arduino).
 pub fn arduino_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     arduino_lexer_info,
     options,
     opts => arduino_lexer(options=opts),
@@ -607,7 +607,7 @@ let charmci_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CharmciLexer",
     [
       "keywords", "statements", "types", "root", "whitespace", "classname", "enumname",
@@ -674,7 +674,7 @@ let charmci_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CharmciLexer` (Charmci).
 pub fn charmci_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     charmci_lexer_info,
     options,
     opts => charmci_lexer(options=opts),
@@ -718,7 +718,7 @@ let clay_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
     r(554, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ClayLexer",
     ["root", "strings", "nl", "dqs", "tdqs"],
     rules,
@@ -736,14 +736,11 @@ let clay_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ClayLexer` (Clay).
 pub fn clay_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    clay_lexer_info,
-    options,
-    opts => clay_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, clay_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(clay_lexer_info, options, opts => clay_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, clay_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -1008,7 +1005,7 @@ let cuda_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CudaLexer",
     [
       "statements", "keywords", "types", "root", "whitespace", "classname", "enumname",
@@ -1075,7 +1072,7 @@ let cuda_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CudaLexer` (CUDA).
 pub fn cuda_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cuda_lexer_info,
     options,
     opts => cuda_lexer(options=opts),
@@ -1276,7 +1273,7 @@ let ec_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ECLexer",
     [
       "statements", "keywords", "types", "whitespace", "root", "statement", "function",
@@ -1327,7 +1324,7 @@ let ec_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ECLexer` (eC).
 pub fn ec_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     ec_lexer_info,
     options,
     opts => ec_lexer(options=opts),
@@ -1602,7 +1599,7 @@ let mql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MqlLexer",
     [
       "statements", "keywords", "types", "root", "whitespace", "classname", "enumname",
@@ -1669,7 +1666,7 @@ let mql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MqlLexer` (MQL).
 pub fn mql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mql_lexer_info,
     options,
     opts => mql_lexer(options=opts),
@@ -1863,7 +1860,7 @@ let nes_c_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NesCLexer",
     [
       "statements", "keywords", "types", "whitespace", "root", "statement", "function",
@@ -1911,7 +1908,7 @@ let nes_c_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NesCLexer` (nesC).
 pub fn nes_c_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     nes_c_lexer_info,
     options,
     opts => nes_c_lexer(options=opts),
@@ -2161,7 +2158,7 @@ let omg_idl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OmgIdlLexer",
     [
       "values", "annotation_params", "whitespace", "annotation_params_maybe", "annotation_appl",
@@ -2218,7 +2215,7 @@ let omg_idl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `OmgIdlLexer` (OMG Interface Definition Language).
 pub fn omg_idl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     omg_idl_lexer_info,
     options,
     opts => omg_idl_lexer(options=opts),
@@ -2485,7 +2482,7 @@ let pike_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PikeLexer",
     [
       "statements", "keywords", "types", "classname", "root", "whitespace", "enumname",
@@ -2552,7 +2549,7 @@ let pike_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PikeLexer` (Pike).
 pub fn pike_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     pike_lexer_info,
     options,
     opts => pike_lexer(options=opts),
@@ -2743,7 +2740,7 @@ let promela_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PromelaLexer",
     [
       "statements", "keywords", "types", "whitespace", "root", "statement", "function",
@@ -2794,7 +2791,7 @@ let promela_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PromelaLexer` (Promela).
 pub fn promela_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     promela_lexer_info,
     options,
     opts => promela_lexer(options=opts),
@@ -3068,7 +3065,7 @@ let swig_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SwigLexer",
     [
       "root", "whitespace", "keywords", "types", "statements", "classname", "enumname",
@@ -3135,7 +3132,7 @@ let swig_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SwigLexer` (SWIG).
 pub fn swig_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     swig_lexer_info,
     options,
     opts => swig_lexer(options=opts),
@@ -3222,7 +3219,7 @@ let vala_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(274, 8, Emit(tk_name_class), Some([Pop])),
     r(975, 8, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ValaLexer",
     [
       "whitespace", "statements", "root", "statement", "string", "if0", "class",
@@ -3252,12 +3249,9 @@ let vala_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ValaLexer` (Vala).
 pub fn vala_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    vala_lexer_info,
-    options,
-    opts => vala_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, vala_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(vala_lexer_info, options, opts => vala_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, vala_lexer_def.force(), text, stack))
 }

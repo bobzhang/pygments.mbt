@@ -30,7 +30,7 @@ let bc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BCLexer",
     ["root", "comment"],
     rules,
@@ -42,7 +42,7 @@ let bc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BCLexer` (BC).
 pub fn bc_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(bc_lexer_info, options, opts => bc_lexer(options=opts), (
+  @lexer.Lexer(bc_lexer_info, options, opts => bc_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -69,7 +69,7 @@ pub let gap_console_lexer_info : @lexer.LexerInfo = {
 pub fn gap_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     gap_console_lexer_info,
     options,
     opts => gap_console_lexer(options=opts),
@@ -108,7 +108,7 @@ let gap_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2743, 8, Emit(tk_literal_number), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GAPLexer",
     ["root"],
     rules,
@@ -120,7 +120,7 @@ let gap_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GAPLexer` (GAP).
 pub fn gap_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(gap_lexer_info, options, opts => gap_lexer(options=opts), (
+  @lexer.Lexer(gap_lexer_info, options, opts => gap_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -162,7 +162,7 @@ let mathematica_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(314, 8, Emit(tk_literal_string), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MathematicaLexer",
     ["root"],
     rules,
@@ -176,7 +176,7 @@ let mathematica_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn mathematica_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mathematica_lexer_info,
     options,
     opts => mathematica_lexer(options=opts),
@@ -231,7 +231,7 @@ let mu_pad_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MuPADLexer",
     ["root", "comment"],
     rules,
@@ -246,12 +246,9 @@ let mu_pad_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MuPADLexer` (MuPAD).
 pub fn mu_pad_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    mu_pad_lexer_info,
-    options,
-    opts => mu_pad_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, mu_pad_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(mu_pad_lexer_info, options, opts => mu_pad_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, mu_pad_lexer_def.force(), text, stack))
 }

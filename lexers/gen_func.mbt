@@ -42,7 +42,7 @@ let func_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(233, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(2719, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FuncLexer",
     [
       "root", "keywords", "strings", "directives", "numeric", "comments", "storage",
@@ -69,12 +69,9 @@ let func_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FuncLexer` (FunC).
 pub fn func_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    func_lexer_info,
-    options,
-    opts => func_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, func_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(func_lexer_info, options, opts => func_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, func_lexer_def.force(), text, stack))
 }

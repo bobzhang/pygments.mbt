@@ -35,7 +35,7 @@ let bugs_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(995, 8, Emit(tk_operator), None),
     r(59, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BugsLexer",
     ["whitespace", "comments", "root"],
     rules,
@@ -47,14 +47,11 @@ let bugs_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BugsLexer` (BUGS).
 pub fn bugs_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    bugs_lexer_info,
-    options,
-    opts => bugs_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, bugs_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(bugs_lexer_info, options, opts => bugs_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, bugs_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -94,7 +91,7 @@ let jags_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3558, 8, Emit(tk_operator), None),
     r(59, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JagsLexer",
     ["whitespace", "names", "comments", "root"],
     rules,
@@ -106,14 +103,11 @@ let jags_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JagsLexer` (JAGS).
 pub fn jags_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    jags_lexer_info,
-    options,
-    opts => jags_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, jags_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(jags_lexer_info, options, opts => jags_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, jags_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -160,7 +154,7 @@ let modelica_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4670, 26, Using(Other(opts => html_lexer(options=opts)), None, []), None),
     r(4671, 24, Emit(tk_literal_string_double), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ModelicaLexer",
     ["whitespace", "root", "class", "package-prefix", "string"],
     rules,
@@ -180,7 +174,7 @@ let modelica_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn modelica_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     modelica_lexer_info,
     options,
     opts => modelica_lexer(options=opts),
@@ -274,7 +268,7 @@ let stan_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(59, 8, Emit(tk_punctuation), None),
     r(194, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "StanLexer",
     ["whitespace", "comments", "root"],
     rules,
@@ -293,12 +287,9 @@ let stan_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `StanLexer` (Stan).
 pub fn stan_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    stan_lexer_info,
-    options,
-    opts => stan_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, stan_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(stan_lexer_info, options, opts => stan_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, stan_lexer_def.force(), text, stack))
 }

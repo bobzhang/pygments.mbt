@@ -67,7 +67,7 @@ let cplint_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(523, 8, Emit(tk_comment_multiline), None),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CplintLexer",
     ["root", "nested-comment"],
     rules,
@@ -85,12 +85,9 @@ let cplint_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CplintLexer` (cplint).
 pub fn cplint_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cplint_lexer_info,
-    options,
-    opts => cplint_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cplint_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cplint_lexer_info, options, opts => cplint_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cplint_lexer_def.force(), text, stack))
 }

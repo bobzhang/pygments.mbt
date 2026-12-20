@@ -46,7 +46,7 @@ let ecl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2084, 10, Emit(tk_literal_string), Some([Pop])),
     r(2092, 10, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ECLLexer",
     [
       "root", "whitespace", "statements", "types", "keywords", "functions", "hash",
@@ -70,7 +70,7 @@ let ecl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ECLLexer` (ECL).
 pub fn ecl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(ecl_lexer_info, options, opts => ecl_lexer(options=opts), (
+  @lexer.Lexer(ecl_lexer_info, options, opts => ecl_lexer(options=opts), (
     lx,
     text,
     stack,

@@ -29,7 +29,7 @@ let pddl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1366, 8, Emit(tk_literal_number_float), None),
     r(21, 8, Emit(tk_literal_number_integer), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PddlLexer",
     ["root", "keywords", "builtins"],
     rules,
@@ -41,12 +41,9 @@ let pddl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PddlLexer` (PDDL).
 pub fn pddl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    pddl_lexer_info,
-    options,
-    opts => pddl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, pddl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(pddl_lexer_info, options, opts => pddl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, pddl_lexer_def.force(), text, stack))
 }

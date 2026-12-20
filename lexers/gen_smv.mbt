@@ -38,7 +38,7 @@ let nu_smv_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(0, 8, Emit(tk_text_whitespace), None),
     r(5130, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NuSMVLexer",
     ["root"],
     rules,
@@ -50,12 +50,9 @@ let nu_smv_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NuSMVLexer` (NuSMV).
 pub fn nu_smv_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    nu_smv_lexer_info,
-    options,
-    opts => nu_smv_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, nu_smv_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(nu_smv_lexer_info, options, opts => nu_smv_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, nu_smv_lexer_def.force(), text, stack))
 }

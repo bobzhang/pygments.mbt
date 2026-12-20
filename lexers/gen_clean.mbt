@@ -152,7 +152,7 @@ let clean_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(583, 8, Emit(tk_literal_string_double), None),
     r(1331, 8, Emit(tk_error), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CleanLexer",
     [
       "root", "comments", "keywords", "module", "import", "whitespace", "literals",
@@ -195,12 +195,9 @@ let clean_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CleanLexer` (Clean).
 pub fn clean_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    clean_lexer_info,
-    options,
-    opts => clean_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, clean_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(clean_lexer_info, options, opts => clean_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, clean_lexer_def.force(), text, stack))
 }

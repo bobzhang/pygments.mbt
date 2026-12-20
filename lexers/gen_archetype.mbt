@@ -147,7 +147,7 @@ let adl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(194, 8, Emit(tk_punctuation), Some([Push("code_rubric")])),
     r(210, 8, ByGroups([Emit(tk_name_decorator), Emit(tk_punctuation)]), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AdlLexer",
     [
       "whitespace", "odin_section", "cadl_section", "rules_section", "metadata",
@@ -181,7 +181,7 @@ let adl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AdlLexer` (ADL).
 pub fn adl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(adl_lexer_info, options, opts => adl_lexer(options=opts), (
+  @lexer.Lexer(adl_lexer_info, options, opts => adl_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -355,7 +355,7 @@ let cadl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(194, 8, Emit(tk_punctuation), Some([Push("code_rubric")])),
     r(210, 8, ByGroups([Emit(tk_name_decorator), Emit(tk_punctuation)]), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CadlLexer",
     [
       "path", "root", "whitespace", "constraint_values", "date_constraints", "values",
@@ -390,14 +390,11 @@ let cadl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CadlLexer` (cADL).
 pub fn cadl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cadl_lexer_info,
-    options,
-    opts => cadl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cadl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cadl_lexer_info, options, opts => cadl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cadl_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -535,7 +532,7 @@ let odin_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(194, 8, Emit(tk_punctuation), Some([Push("code_rubric")])),
     r(210, 8, ByGroups([Emit(tk_name_decorator), Emit(tk_punctuation)]), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "OdinLexer",
     [
       "path", "key", "values", "ordered_values", "type_cast", "root", "whitespace",
@@ -571,12 +568,9 @@ let odin_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `OdinLexer` (ODIN).
 pub fn odin_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    odin_lexer_info,
-    options,
-    opts => odin_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, odin_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(odin_lexer_info, options, opts => odin_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, odin_lexer_def.force(), text, stack))
 }

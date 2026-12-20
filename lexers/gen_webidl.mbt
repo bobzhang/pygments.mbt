@@ -147,7 +147,7 @@ let web_idl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7751, 8, Emit(tk_name_class), None),
     r(139, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WebIDLLexer",
     [
       "common", "root", "extended_attributes", "extended_attribute_rest", "extended_attribute_named_rest",
@@ -206,7 +206,7 @@ let web_idl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `WebIDLLexer` (Web IDL).
 pub fn web_idl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     web_idl_lexer_info,
     options,
     opts => web_idl_lexer(options=opts),

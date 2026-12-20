@@ -18,19 +18,18 @@ pub let cssul4_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `CSSUL4Lexer` (CSS+UL4).
 pub fn cssul4_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cssul4_lexer_info,
-    options,
-    opts => cssul4_lexer(options=opts),
-    (lx, text, _) => {
-      @lexer.delegate(
-        css_lexer(options=lx.options),
-        ul4_lexer(options=lx.options),
-        text,
-        needle=tk_other,
-      )
-    },
-  )
+  @lexer.Lexer(cssul4_lexer_info, options, opts => cssul4_lexer(options=opts), (
+    lx,
+    text,
+    _,
+  ) => {
+    @lexer.delegate(
+      css_lexer(options=lx.options),
+      ul4_lexer(options=lx.options),
+      text,
+      needle=tk_other,
+    )
+  })
 }
 
 ///|
@@ -51,7 +50,7 @@ pub let htmlul4_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `HTMLUL4Lexer` (HTML+UL4).
 pub fn htmlul4_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     htmlul4_lexer_info,
     options,
     opts => htmlul4_lexer(options=opts),
@@ -86,7 +85,7 @@ pub let javascript_ul4_lexer_info : @lexer.LexerInfo = {
 pub fn javascript_ul4_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     javascript_ul4_lexer_info,
     options,
     opts => javascript_ul4_lexer(options=opts),
@@ -121,7 +120,7 @@ pub let python_ul4_lexer_info : @lexer.LexerInfo = {
 pub fn python_ul4_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     python_ul4_lexer_info,
     options,
     opts => python_ul4_lexer(options=opts),
@@ -283,7 +282,7 @@ let ul4_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(199, 24, Emit(tk_literal_string), None),
     r(76, 24, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "UL4Lexer",
     [
       "root", "ignore", "note", "doc", "ul4", "end", "whitespace", "stringescapes",
@@ -314,7 +313,7 @@ let ul4_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `UL4Lexer` (UL4).
 pub fn ul4_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(ul4_lexer_info, options, opts => ul4_lexer(options=opts), (
+  @lexer.Lexer(ul4_lexer_info, options, opts => ul4_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -339,17 +338,16 @@ pub let xmlul4_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `XMLUL4Lexer` (XML+UL4).
 pub fn xmlul4_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    xmlul4_lexer_info,
-    options,
-    opts => xmlul4_lexer(options=opts),
-    (lx, text, _) => {
-      @lexer.delegate(
-        xml_lexer(options=lx.options),
-        ul4_lexer(options=lx.options),
-        text,
-        needle=tk_other,
-      )
-    },
-  )
+  @lexer.Lexer(xmlul4_lexer_info, options, opts => xmlul4_lexer(options=opts), (
+    lx,
+    text,
+    _,
+  ) => {
+    @lexer.delegate(
+      xml_lexer(options=lx.options),
+      ul4_lexer(options=lx.options),
+      text,
+      needle=tk_other,
+    )
+  })
 }

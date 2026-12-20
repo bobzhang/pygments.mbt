@@ -122,7 +122,7 @@ let arturo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(499, 8, Emit(tk_literal_string_single), Some([Pop])),
     r(500, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ArturoLexer",
     [
       "root", "builtin-functions", "inside-interpol", "inside-template", "string-escape",
@@ -154,7 +154,7 @@ let arturo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ArturoLexer` (Arturo).
 pub fn arturo_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     arturo_lexer_info,
     options,
     opts => arturo_lexer(options=opts),

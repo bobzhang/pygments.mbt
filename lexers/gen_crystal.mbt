@@ -333,7 +333,7 @@ let crystal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1632, 24, Emit(tk_literal_string_regex), None),
     r(1633, 24, Emit(tk_literal_string_regex), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CrystalLexer",
     [
       "root", "strings", "funcname", "classname", "in-intp", "string-intp", "string-escaped",
@@ -414,7 +414,7 @@ let crystal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CrystalLexer` (Crystal).
 pub fn crystal_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     crystal_lexer_info,
     options,
     opts => crystal_lexer(options=opts),

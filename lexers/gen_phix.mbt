@@ -36,7 +36,7 @@ let phix_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5496, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(5497, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PhixLexer",
     ["root", "comment"],
     rules,
@@ -48,12 +48,9 @@ let phix_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PhixLexer` (Phix).
 pub fn phix_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    phix_lexer_info,
-    options,
-    opts => phix_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, phix_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(phix_lexer_info, options, opts => phix_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, phix_lexer_def.force(), text, stack))
 }

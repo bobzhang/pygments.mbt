@@ -20,7 +20,7 @@ pub let json_bare_object_lexer_info : @lexer.LexerInfo = {
 pub fn json_bare_object_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     json_bare_object_lexer_info,
     options,
     opts => json_bare_object_lexer(options=opts),
@@ -46,7 +46,7 @@ pub let json_ld_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `JsonLdLexer` (JSON-LD).
 pub fn json_ld_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     json_ld_lexer_info,
     options,
     opts => json_ld_lexer(options=opts),
@@ -77,7 +77,7 @@ pub let json_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `JsonLexer` (JSON).
 pub fn json_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     json_lexer_info,
     options,
     opts => json_lexer(options=opts),
@@ -312,7 +312,7 @@ let yaml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(8169, 8, Emit(tk_name_variable), None),
     r(8178, 8, Emit(tk_name_variable), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "YamlLexer",
     [
       "root", "ignored-line", "yaml-directive", "tag-directive", "indentation", "block-line",
@@ -351,7 +351,7 @@ let yaml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `YamlLexer` (YAML).
 pub fn yaml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     yaml_lexer_info,
     options,
     opts => yaml_lexer(options=opts),

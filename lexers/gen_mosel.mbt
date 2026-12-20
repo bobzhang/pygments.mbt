@@ -40,7 +40,7 @@ let mosel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2620, 8, Emit(tk_literal_string_double), Some([Pop])),
     r(459, 8, Emit(tk_literal_string_double), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MoselLexer",
     ["root", "single_quote", "double_quote"],
     rules,
@@ -56,12 +56,9 @@ let mosel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MoselLexer` (Mosel).
 pub fn mosel_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    mosel_lexer_info,
-    options,
-    opts => mosel_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, mosel_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(mosel_lexer_info, options, opts => mosel_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, mosel_lexer_def.force(), text, stack))
 }

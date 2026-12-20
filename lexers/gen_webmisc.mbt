@@ -40,7 +40,7 @@ let cirru_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1286, 8, Emit(tk_text_whitespace), None),
     r(98, 0, Nop, Some([Push("line"), Push("function")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CirruLexer",
     ["string", "escape", "function", "line", "root"],
     rules,
@@ -58,14 +58,11 @@ let cirru_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CirruLexer` (Cirru).
 pub fn cirru_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cirru_lexer_info,
-    options,
-    opts => cirru_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cirru_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cirru_lexer_info, options, opts => cirru_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cirru_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -131,7 +128,7 @@ let duel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2056, 16, Using(Other(opts => html_lexer(options=opts)), None, []), None),
     r(855, 16, Using(Other(opts => html_lexer(options=opts)), None, []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DuelLexer",
     ["root"],
     rules,
@@ -143,14 +140,11 @@ let duel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DuelLexer` (Duel).
 pub fn duel_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    duel_lexer_info,
-    options,
-    opts => duel_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, duel_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(duel_lexer_info, options, opts => duel_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, duel_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -197,7 +191,7 @@ let qml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(92, 24, Emit(tk_literal_string_double), None),
     r(93, 24, Emit(tk_literal_string_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "QmlLexer",
     ["commentsandwhitespace", "slashstartsregex", "badregex", "root"],
     rules,
@@ -217,7 +211,7 @@ let qml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `QmlLexer` (QML).
 pub fn qml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(qml_lexer_info, options, opts => qml_lexer(options=opts), (
+  @lexer.Lexer(qml_lexer_info, options, opts => qml_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -306,7 +300,7 @@ let slim_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3038, 2, Emit(tk_comment_preproc), None),
     r(264, 2, Emit(tk_text), Some([Push("root")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SlimLexer",
     [
       "root", "css", "eval-or-plain", "content", "tag", "plain", "html-attributes",
@@ -330,20 +324,19 @@ let slim_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SlimLexer` (Slim).
 pub fn slim_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    slim_lexer_info,
-    options,
-    opts => slim_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        slim_lexer_def.force(),
-        text,
-        stack,
-        callbacks=slim_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(slim_lexer_info, options, opts => slim_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      slim_lexer_def.force(),
+      text,
+      stack,
+      callbacks=slim_lexer_callbacks(lx),
+    )
+  })
 }
 
 ///|
@@ -1196,7 +1189,7 @@ let x_query_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(7984, 24, Emit(tk_name_tag), Some([Push("operator")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "XQueryLexer",
     [
       "comment", "whitespace", "operator", "uritooperator", "namespacedecl", "namespacekeyword",
@@ -1262,7 +1255,7 @@ let x_query_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `XQueryLexer` (XQuery).
 pub fn x_query_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     x_query_lexer_info,
     options,
     opts => x_query_lexer(options=opts),

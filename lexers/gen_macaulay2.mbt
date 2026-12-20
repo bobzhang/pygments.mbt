@@ -39,7 +39,7 @@ let macaulay2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4511, 8, Emit(tk_literal_string), Some([Pop])),
     r(438, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Macaulay2Lexer",
     ["root", "block comment", "quote string", "slash string"],
     rules,
@@ -58,7 +58,7 @@ let macaulay2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn macaulay2_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     macaulay2_lexer_info,
     options,
     opts => macaulay2_lexer(options=opts),

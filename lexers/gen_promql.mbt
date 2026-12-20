@@ -70,7 +70,7 @@ let prom_ql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 8, Emit(tk_operator), Some([Dup])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PromQLLexer",
     ["root", "labels", "range", "function"],
     rules,
@@ -87,7 +87,7 @@ let prom_ql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PromQLLexer` (PromQL).
 pub fn prom_ql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     prom_ql_lexer_info,
     options,
     opts => prom_ql_lexer(options=opts),

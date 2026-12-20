@@ -50,7 +50,7 @@ let csound_document_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 8, Emit(tk_literal_string), Some([Pop])),
     r(316, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CsoundDocumentLexer",
     ["root", "orchestra", "score", "HTML", "tag", "attr"],
     rules,
@@ -71,7 +71,7 @@ let csound_document_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn csound_document_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     csound_document_lexer_info,
     options,
     opts => csound_document_lexer(options=opts),
@@ -288,7 +288,7 @@ let csound_orchestra_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
     r(138, 8, Emit(tk_comment_preproc), Some([Dup])),
     r(96, 8, Emit(tk_comment_preproc), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CsoundOrchestraLexer",
     [
       "root", "whitespace and macro uses", "whitespace", "macro uses", "preprocessor directives",
@@ -357,7 +357,7 @@ let csound_orchestra_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
 pub fn csound_orchestra_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     csound_orchestra_lexer_info,
     options,
     opts => csound_orchestra_lexer(options=opts),
@@ -492,7 +492,7 @@ let csound_score_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 8, Emit(tk_comment_preproc), Some([Dup])),
     r(96, 8, Emit(tk_comment_preproc), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CsoundScoreLexer",
     [
       "root", "whitespace and macro uses", "whitespace", "macro uses", "preprocessor directives",
@@ -543,7 +543,7 @@ let csound_score_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn csound_score_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     csound_score_lexer_info,
     options,
     opts => csound_score_lexer(options=opts),

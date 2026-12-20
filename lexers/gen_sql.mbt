@@ -98,7 +98,7 @@ let google_sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2947, 2, Emit(tk_name_quoted_escape), None),
     r(729, 2, Emit(tk_name_quoted), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GoogleSqlLexer",
     [
       "root", "multiline-comment", "single-quoted-string", "double-quoted-string",
@@ -128,7 +128,7 @@ let google_sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn google_sql_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     google_sql_lexer_info,
     options,
     opts => google_sql_lexer(options=opts),
@@ -242,7 +242,7 @@ let my_sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2947, 2, Emit(tk_name_quoted_escape), None),
     r(729, 2, Emit(tk_name_quoted), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MySqlLexer",
     [
       "root", "optimizer-hints", "multiline-comment", "single-quoted-string", "double-quoted-string",
@@ -271,14 +271,11 @@ let my_sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MySqlLexer` (MySQL).
 pub fn my_sql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    my_sql_lexer_info,
-    options,
-    opts => my_sql_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, my_sql_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(my_sql_lexer_info, options, opts => my_sql_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, my_sql_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -340,7 +337,7 @@ let pl_pgsql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(526, 2, Emit(tk_literal_string_name), None),
     r(173, 2, Emit(tk_literal_string_name), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PlPgsqlLexer",
     ["root", "multiline-comments", "string", "quoted-ident"],
     rules,
@@ -359,7 +356,7 @@ let pl_pgsql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn pl_pgsql_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     pl_pgsql_lexer_info,
     options,
     opts => pl_pgsql_lexer(options=opts),
@@ -387,7 +384,7 @@ pub let postgres_console_lexer_info : @lexer.LexerInfo = {
 pub fn postgres_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     postgres_console_lexer_info,
     options,
     opts => postgres_console_lexer(options=opts),
@@ -625,7 +622,7 @@ let postgres_explain_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
     r(223, 8, Emit(tk_literal_number_integer), None),
     r(4251, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PostgresExplainLexer",
     [
       "root", "expression", "object_name", "predicate", "instrumentation", "conflict",
@@ -655,7 +652,7 @@ let postgres_explain_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => 
 pub fn postgres_explain_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     postgres_explain_lexer_info,
     options,
     opts => postgres_explain_lexer(options=opts),
@@ -720,7 +717,7 @@ let postgres_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(526, 2, Emit(tk_literal_string_name), None),
     r(173, 2, Emit(tk_literal_string_name), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PostgresLexer",
     ["root", "multiline-comments", "string", "quoted-ident"],
     rules,
@@ -739,7 +736,7 @@ let postgres_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn postgres_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     postgres_lexer_info,
     options,
     opts => postgres_lexer(options=opts),
@@ -775,7 +772,7 @@ let rql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3834, 2, Emit(tk_literal_string_single), None),
     r(6174, 2, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RqlLexer",
     ["root"],
     rules,
@@ -787,7 +784,7 @@ let rql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RqlLexer` (RQL).
 pub fn rql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(rql_lexer_info, options, opts => rql_lexer(options=opts), (
+  @lexer.Lexer(rql_lexer_info, options, opts => rql_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -828,7 +825,7 @@ let sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1535, 2, Emit(tk_comment_multiline), None),
     r(1916, 2, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SqlLexer",
     ["root", "multiline-comments"],
     rules,
@@ -840,7 +837,7 @@ let sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SqlLexer` (SQL).
 pub fn sql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(sql_lexer_info, options, opts => sql_lexer(options=opts), (
+  @lexer.Lexer(sql_lexer_info, options, opts => sql_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -867,7 +864,7 @@ pub let sqlite_console_lexer_info : @lexer.LexerInfo = {
 pub fn sqlite_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     sqlite_console_lexer_info,
     options,
     opts => sqlite_console_lexer(options=opts),
@@ -931,7 +928,7 @@ let transact_sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1535, 2, Emit(tk_comment_multiline), None),
     r(1916, 2, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TransactSqlLexer",
     ["root", "multiline-comments"],
     rules,
@@ -951,7 +948,7 @@ let transact_sql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn transact_sql_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     transact_sql_lexer_info,
     options,
     opts => transact_sql_lexer(options=opts),
@@ -1024,7 +1021,7 @@ let psql_regex_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(25, 2, Emit(tk_literal_string_backtick), None),
     r(8276, 2, Emit(tk_literal_string_symbol), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PsqlRegexLexer",
     ["root", "multiline-comments", "string", "quoted-ident", "psql-command"],
     rules,
@@ -1042,7 +1039,7 @@ let psql_regex_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PsqlRegexLexer` (PostgreSQL console - regexp based lexer).
 fn psql_regex_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     psql_regex_lexer_info,
     options,
     opts => psql_regex_lexer(options=opts),

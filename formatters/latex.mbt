@@ -91,11 +91,11 @@ pub struct LatexFormatter {
 
 ///|
 /// Creates a LaTeX formatter from `options`.
-pub fn LatexFormatter::new(
+pub fn LatexFormatter::LatexFormatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> LatexFormatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let escapeinside = options.get("escapeinside").unwrap_or("")
   let f : LatexFormatter = {
     base,
@@ -339,7 +339,7 @@ pub fn LatexFormatter::format(self : LatexFormatter, tokens : Tokens) -> String 
 ///|
 /// Wraps the LaTeX formatter as a generic `Formatter`.
 pub fn LatexFormatter::to_formatter(self : LatexFormatter) -> Formatter {
-  Formatter::new(latex_info, self.base, tokens => self.format(tokens), style_defs=_ => {
+  Formatter(latex_info, self.base, tokens => self.format(tokens), style_defs=_ => {
     self.get_style_defs()
   })
 }

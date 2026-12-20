@@ -19,7 +19,7 @@ pub struct Budget {
 
 ///|
 /// Creates a budget of `steps` VM steps.
-pub fn Budget::new(steps : Int32) -> Budget {
+pub fn Budget::Budget(steps : Int32) -> Budget {
   { remaining: steps, }
 }
 
@@ -141,7 +141,7 @@ fn clamp_pos(pos : Int32) -> Int32 {
 fn budget_or_default(budget : Budget?) -> Budget {
   match budget {
     Some(b) => b
-    None => Budget::new(default_steps)
+    None => Budget(default_steps)
   }
 }
 

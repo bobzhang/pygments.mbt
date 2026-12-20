@@ -83,7 +83,7 @@ let ampl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(297, 8, Emit(tk_literal_number_integer), None),
     r(298, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AmplLexer",
     ["root"],
     rules,
@@ -95,12 +95,9 @@ let ampl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AmplLexer` (Ampl).
 pub fn ampl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    ampl_lexer_info,
-    options,
-    opts => ampl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, ampl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(ampl_lexer_info, options, opts => ampl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, ampl_lexer_def.force(), text, stack))
 }

@@ -51,7 +51,7 @@ let zig_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(434, 8, Emit(tk_literal_string), None),
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ZigLexer",
     ["root", "string"],
     rules,
@@ -69,7 +69,7 @@ let zig_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ZigLexer` (Zig).
 pub fn zig_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(zig_lexer_info, options, opts => zig_lexer(options=opts), (
+  @lexer.Lexer(zig_lexer_info, options, opts => zig_lexer(options=opts), (
     lx,
     text,
     stack,

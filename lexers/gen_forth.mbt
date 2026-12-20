@@ -49,7 +49,7 @@ let forth_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(502, 10, Emit(tk_name_class), Some([Pop])),
     r(920, 10, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ForthLexer",
     ["root", "worddef", "stringdef"],
     rules,
@@ -61,12 +61,9 @@ let forth_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ForthLexer` (Forth).
 pub fn forth_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    forth_lexer_info,
-    options,
-    opts => forth_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, forth_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(forth_lexer_info, options, opts => forth_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, forth_lexer_def.force(), text, stack))
 }

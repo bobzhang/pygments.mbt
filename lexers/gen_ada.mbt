@@ -147,7 +147,7 @@ let ada_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(160, 10, Emit(tk_text), None),
     r(96, 10, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AdaLexer",
     [
       "root", "attribute", "numbers", "subprogram", "end", "type_def", "array_def",
@@ -199,7 +199,7 @@ let ada_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AdaLexer` (Ada).
 pub fn ada_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(ada_lexer_info, options, opts => ada_lexer(options=opts), (
+  @lexer.Lexer(ada_lexer_info, options, opts => ada_lexer(options=opts), (
     lx,
     text,
     stack,

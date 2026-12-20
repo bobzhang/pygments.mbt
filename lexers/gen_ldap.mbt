@@ -124,7 +124,7 @@ let ldaprc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LdaprcLexer",
     ["root"],
     rules,
@@ -136,14 +136,11 @@ let ldaprc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LdaprcLexer` (LDAP configuration file).
 pub fn ldaprc_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    ldaprc_lexer_info,
-    options,
-    opts => ldaprc_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, ldaprc_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(ldaprc_lexer_info, options, opts => ldaprc_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, ldaprc_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -369,7 +366,7 @@ let ldif_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LdifLexer",
     [
       "root", "after-control", "property", "value", "url", "dn", "dn-value", "base64-dn",
@@ -392,12 +389,9 @@ let ldif_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LdifLexer` (LDIF).
 pub fn ldif_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    ldif_lexer_info,
-    options,
-    opts => ldif_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, ldif_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(ldif_lexer_info, options, opts => ldif_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, ldif_lexer_def.force(), text, stack))
 }

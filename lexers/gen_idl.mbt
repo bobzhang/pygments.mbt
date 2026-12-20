@@ -46,7 +46,7 @@ let idl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 10, Emit(tk_text_whitespace), None),
     r(76, 10, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "IDLLexer",
     ["root"],
     rules,
@@ -58,7 +58,7 @@ let idl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `IDLLexer` (IDL).
 pub fn idl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(idl_lexer_info, options, opts => idl_lexer(options=opts), (
+  @lexer.Lexer(idl_lexer_info, options, opts => idl_lexer(options=opts), (
     lx,
     text,
     stack,

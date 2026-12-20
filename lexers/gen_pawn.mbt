@@ -56,7 +56,7 @@ let pawn_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(442, 8, Emit(tk_comment_preproc), Some([Pop])),
     r(443, 8, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PawnLexer",
     ["root", "string", "macro", "if0"],
     rules,
@@ -76,14 +76,11 @@ let pawn_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PawnLexer` (Pawn).
 pub fn pawn_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    pawn_lexer_info,
-    options,
-    opts => pawn_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, pawn_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(pawn_lexer_info, options, opts => pawn_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, pawn_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -142,7 +139,7 @@ let source_pawn_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(442, 8, Emit(tk_comment_preproc), Some([Pop])),
     r(443, 8, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SourcePawnLexer",
     ["root", "string", "macro", "if0"],
     rules,
@@ -164,7 +161,7 @@ let source_pawn_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn source_pawn_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     source_pawn_lexer_info,
     options,
     opts => source_pawn_lexer(options=opts),

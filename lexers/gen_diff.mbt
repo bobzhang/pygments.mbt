@@ -79,7 +79,7 @@ let darcs_patch_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(144, 8, Emit(tk_generic_deleted), None),
     r(1865, 8, Emit(tk_generic_deleted), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DarcsPatchLexer",
     ["root", "comment", "specialText", "insert", "delete"],
     rules,
@@ -99,7 +99,7 @@ let darcs_patch_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn darcs_patch_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     darcs_patch_lexer_info,
     options,
     opts => darcs_patch_lexer(options=opts),
@@ -175,7 +175,7 @@ let diff_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(1862, 8, ByGroups([Emit(tk_text), Emit(tk_text_whitespace)]), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DiffLexer",
     ["root"],
     rules,
@@ -187,14 +187,11 @@ let diff_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DiffLexer` (Diff).
 pub fn diff_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    diff_lexer_info,
-    options,
-    opts => diff_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, diff_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(diff_lexer_info, options, opts => diff_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, diff_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -232,7 +229,7 @@ let w_diff_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7717, 24, Emit(tk_generic_deleted), None),
     r(76, 24, Emit(tk_generic_deleted), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WDiffLexer",
     ["root", "inserted", "deleted"],
     rules,
@@ -244,12 +241,9 @@ let w_diff_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `WDiffLexer` (WDiff).
 pub fn w_diff_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    w_diff_lexer_info,
-    options,
-    opts => w_diff_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, w_diff_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(w_diff_lexer_info, options, opts => w_diff_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, w_diff_lexer_def.force(), text, stack))
 }

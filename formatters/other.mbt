@@ -34,8 +34,8 @@ pub fn null_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
-  Formatter::new(null_info, base, tokens => {
+  let base = BaseOptions(options, style?)
+  Formatter(null_info, base, tokens => {
     let buf = StringBuilder()
     for tok in tokens {
       buf.write_string(tok.1)
@@ -53,7 +53,7 @@ pub fn raw_token_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let base = { ..base, encoding: Some("ascii"), }
   let compress = @lexer.get_choice_opt(
     options,
@@ -72,7 +72,7 @@ pub fn raw_token_formatter(
       "ValueError: Invalid color \{@pystr.repr(c)} specified",
     )
   }
-  Formatter::new(raw_token_info, base, tokens => {
+  Formatter(raw_token_info, base, tokens => {
     let buf = StringBuilder()
     for tok in tokens {
       let line = "\{tok.0}\t\{@pystr.ascii(tok.1)}\n"
@@ -92,7 +92,7 @@ pub fn testcase_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   match base.encoding {
     None | Some("utf-8") => ()
     Some(_) =>
@@ -100,7 +100,7 @@ pub fn testcase_formatter(
         "ValueError: Only None and utf-8 are allowed encodings.",
       )
   }
-  Formatter::new(testcase_info, base, tokens => {
+  Formatter(testcase_info, base, tokens => {
     let raw = StringBuilder()
     let body = StringBuilder()
     for tok in tokens {

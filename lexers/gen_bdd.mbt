@@ -28,7 +28,7 @@ let bdd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(825, 8, Emit(tk_keyword), None),
     r(502, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BddLexer",
     ["comments", "miscellaneous", "numbers", "root"],
     rules,
@@ -40,7 +40,7 @@ let bdd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BddLexer` (Bdd).
 pub fn bdd_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(bdd_lexer_info, options, opts => bdd_lexer(options=opts), (
+  @lexer.Lexer(bdd_lexer_info, options, opts => bdd_lexer(options=opts), (
     lx,
     text,
     stack,

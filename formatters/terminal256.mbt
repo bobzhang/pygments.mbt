@@ -215,7 +215,7 @@ fn terminal256_impl(
   style : @styles.Style?,
   true_color : Bool,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let usebold = !options.contains("nobold")
   let useunderline = !options.contains("nounderline")
   let useitalic = !options.contains("noitalic")
@@ -270,7 +270,7 @@ fn terminal256_impl(
     buf.write_string(@pystr.rjust(lineno.val.to_string(), 4, fill='0'))
     buf.write_string(": ")
   }
-  Formatter::new(info, base, tokens => {
+  Formatter(info, base, tokens => {
     let buf = StringBuilder()
     if linenos {
       write_lineno(buf)

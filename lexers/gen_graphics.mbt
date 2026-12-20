@@ -81,7 +81,7 @@ let asymptote_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(574, 8, Emit(tk_literal_string), None),
     r(200, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AsymptoteLexer",
     ["whitespace", "statements", "root", "statement", "function", "string"],
     rules,
@@ -108,7 +108,7 @@ let asymptote_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn asymptote_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     asymptote_lexer_info,
     options,
     opts => asymptote_lexer(options=opts),
@@ -155,7 +155,7 @@ let gl_shader_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2154, 8, Emit(tk_punctuation), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GLShaderLexer",
     ["root"],
     rules,
@@ -169,7 +169,7 @@ let gl_shader_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn gl_shader_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     gl_shader_lexer_info,
     options,
     opts => gl_shader_lexer(options=opts),
@@ -288,7 +288,7 @@ let gnuplot_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2876, 8, Emit(tk_name_builtin), None),
     r(2877, 8, Emit(tk_name_builtin), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GnuplotLexer",
     [
       "root", "whitespace", "comment", "noargs", "dqstring", "sqstring", "genericargs",
@@ -319,7 +319,7 @@ let gnuplot_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GnuplotLexer` (Gnuplot).
 pub fn gnuplot_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     gnuplot_lexer_info,
     options,
     opts => gnuplot_lexer(options=opts),
@@ -378,7 +378,7 @@ let hlsl_shader_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(351, 8, Emit(tk_literal_string), None),
     r(200, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HLSLShaderLexer",
     ["root", "string"],
     rules,
@@ -398,7 +398,7 @@ let hlsl_shader_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn hlsl_shader_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     hlsl_shader_lexer_info,
     options,
     opts => hlsl_shader_lexer(options=opts),
@@ -449,7 +449,7 @@ let post_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5593, 8, Emit(tk_literal_string_escape), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PostScriptLexer",
     ["root", "stringliteral", "escape"],
     rules,
@@ -467,7 +467,7 @@ let post_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn post_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     post_script_lexer_info,
     options,
     opts => post_script_lexer(options=opts),
@@ -510,7 +510,7 @@ let povray_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(92, 8, Emit(tk_literal_string), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PovrayLexer",
     ["root"],
     rules,
@@ -522,12 +522,9 @@ let povray_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PovrayLexer` (POVRay).
 pub fn povray_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    povray_lexer_info,
-    options,
-    opts => povray_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, povray_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(povray_lexer_info, options, opts => povray_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, povray_lexer_def.force(), text, stack))
 }

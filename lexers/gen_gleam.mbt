@@ -66,7 +66,7 @@ let gleam_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2845, 8, Emit(tk_literal_number_integer), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GleamLexer",
     ["root"],
     rules,
@@ -78,12 +78,9 @@ let gleam_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GleamLexer` (Gleam).
 pub fn gleam_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    gleam_lexer_info,
-    options,
-    opts => gleam_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, gleam_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(gleam_lexer_info, options, opts => gleam_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, gleam_lexer_def.force(), text, stack))
 }

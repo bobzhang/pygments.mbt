@@ -31,7 +31,7 @@ let rego_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6093, 8, Emit(tk_operator), None),
     r(6094, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RegoLexer",
     ["root"],
     rules,
@@ -43,12 +43,9 @@ let rego_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RegoLexer` (Rego).
 pub fn rego_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    rego_lexer_info,
-    options,
-    opts => rego_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, rego_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(rego_lexer_info, options, opts => rego_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, rego_lexer_def.force(), text, stack))
 }

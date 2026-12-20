@@ -20,7 +20,7 @@ pub let angular2_html_lexer_info : @lexer.LexerInfo = {
 pub fn angular2_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     angular2_html_lexer_info,
     options,
     opts => angular2_html_lexer(options=opts),
@@ -129,7 +129,7 @@ let angular2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 8, Emit(tk_literal_string), Some([Pop])),
     r(316, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Angular2Lexer",
     ["root", "ngExpression", "attr"],
     rules,
@@ -143,7 +143,7 @@ let angular2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn angular2_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     angular2_lexer_info,
     options,
     opts => angular2_lexer(options=opts),
@@ -173,7 +173,7 @@ pub let cheetah_html_lexer_info : @lexer.LexerInfo = {
 pub fn cheetah_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cheetah_html_lexer_info,
     options,
     opts => cheetah_html_lexer(options=opts),
@@ -213,7 +213,7 @@ pub let cheetah_javascript_lexer_info : @lexer.LexerInfo = {
 pub fn cheetah_javascript_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cheetah_javascript_lexer_info,
     options,
     opts => cheetah_javascript_lexer(options=opts),
@@ -282,7 +282,7 @@ let cheetah_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1278, 88, Emit(tk_other), None),
     r(0, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CheetahLexer",
     ["root"],
     rules,
@@ -294,7 +294,7 @@ let cheetah_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CheetahLexer` (Cheetah).
 pub fn cheetah_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cheetah_lexer_info,
     options,
     opts => cheetah_lexer(options=opts),
@@ -324,7 +324,7 @@ pub let cheetah_xml_lexer_info : @lexer.LexerInfo = {
 pub fn cheetah_xml_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cheetah_xml_lexer_info,
     options,
     opts => cheetah_xml_lexer(options=opts),
@@ -359,7 +359,7 @@ pub let coldfusion_cfc_lexer_info : @lexer.LexerInfo = {
 pub fn coldfusion_cfc_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     coldfusion_cfc_lexer_info,
     options,
     opts => coldfusion_cfc_lexer(options=opts),
@@ -394,7 +394,7 @@ pub let coldfusion_html_lexer_info : @lexer.LexerInfo = {
 pub fn coldfusion_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     coldfusion_html_lexer_info,
     options,
     opts => coldfusion_html_lexer(options=opts),
@@ -457,7 +457,7 @@ let coldfusion_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(861, 2, Emit(tk_literal_string_double), None),
     r(173, 2, Emit(tk_literal_string_double), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ColdfusionLexer",
     ["root", "string"],
     rules,
@@ -474,7 +474,7 @@ let coldfusion_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn coldfusion_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     coldfusion_lexer_info,
     options,
     opts => coldfusion_lexer(options=opts),
@@ -504,7 +504,7 @@ pub let css_django_lexer_info : @lexer.LexerInfo = {
 pub fn css_django_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     css_django_lexer_info,
     options,
     opts => css_django_lexer(options=opts),
@@ -537,7 +537,7 @@ pub let css_erb_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `CssErbLexer` (CSS+Ruby).
 pub fn css_erb_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     css_erb_lexer_info,
     options,
     opts => css_erb_lexer(options=opts),
@@ -572,7 +572,7 @@ pub let css_genshi_lexer_info : @lexer.LexerInfo = {
 pub fn css_genshi_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     css_genshi_lexer_info,
     options,
     opts => css_genshi_lexer(options=opts),
@@ -605,7 +605,7 @@ pub let css_php_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `CssPhpLexer` (CSS+PHP).
 pub fn css_php_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     css_php_lexer_info,
     options,
     opts => css_php_lexer(options=opts),
@@ -640,7 +640,7 @@ pub let css_smarty_lexer_info : @lexer.LexerInfo = {
 pub fn css_smarty_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     css_smarty_lexer_info,
     options,
     opts => css_smarty_lexer(options=opts),
@@ -774,7 +774,7 @@ let django_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(76, 24, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DjangoLexer",
     ["root", "varnames", "var", "block"],
     rules,
@@ -791,14 +791,11 @@ let django_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DjangoLexer` (Django/Jinja).
 pub fn django_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    django_lexer_info,
-    options,
-    opts => django_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, django_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(django_lexer_info, options, opts => django_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, django_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -819,7 +816,7 @@ pub let erb_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `ErbLexer` (ERB).
 pub fn erb_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     erb_lexer_info,
     options,
     opts => erb_lexer(options=opts),
@@ -847,7 +844,7 @@ pub let evoque_html_lexer_info : @lexer.LexerInfo = {
 pub fn evoque_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     evoque_html_lexer_info,
     options,
     opts => evoque_html_lexer(options=opts),
@@ -945,7 +942,7 @@ let evoque_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2355, 16, Emit(tk_comment_multiline), Some([Pop])),
     r(2356, 16, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "EvoqueLexer",
     ["root", "comment"],
     rules,
@@ -957,14 +954,11 @@ let evoque_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `EvoqueLexer` (Evoque).
 pub fn evoque_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    evoque_lexer_info,
-    options,
-    opts => evoque_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, evoque_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(evoque_lexer_info, options, opts => evoque_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, evoque_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -987,7 +981,7 @@ pub let evoque_xml_lexer_info : @lexer.LexerInfo = {
 pub fn evoque_xml_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     evoque_xml_lexer_info,
     options,
     opts => evoque_xml_lexer(options=opts),
@@ -1020,19 +1014,18 @@ pub let genshi_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `GenshiLexer` (Genshi).
 pub fn genshi_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    genshi_lexer_info,
-    options,
-    opts => genshi_lexer(options=opts),
-    (lx, text, _) => {
-      @lexer.delegate(
-        xml_lexer(options=lx.options),
-        genshi_markup_lexer(options=lx.options),
-        text,
-        needle=tk_other,
-      )
-    },
-  )
+  @lexer.Lexer(genshi_lexer_info, options, opts => genshi_lexer(options=opts), (
+    lx,
+    text,
+    _,
+  ) => {
+    @lexer.delegate(
+      xml_lexer(options=lx.options),
+      genshi_markup_lexer(options=lx.options),
+      text,
+      needle=tk_other,
+    )
+  })
 }
 
 ///|
@@ -1098,7 +1091,7 @@ let genshi_text_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GenshiTextLexer",
     ["root", "variable", "directive"],
     rules,
@@ -1112,7 +1105,7 @@ let genshi_text_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn genshi_text_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     genshi_text_lexer_info,
     options,
     opts => genshi_text_lexer(options=opts),
@@ -1142,7 +1135,7 @@ pub let handlebars_html_lexer_info : @lexer.LexerInfo = {
 pub fn handlebars_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     handlebars_html_lexer_info,
     options,
     opts => handlebars_html_lexer(options=opts),
@@ -1257,7 +1250,7 @@ let handlebars_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(1717, 8, Emit(tk_name_function), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HandlebarsLexer",
     ["root", "tag", "generic", "variable", "dynamic-partial"],
     rules,
@@ -1277,7 +1270,7 @@ let handlebars_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn handlebars_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     handlebars_lexer_info,
     options,
     opts => handlebars_lexer(options=opts),
@@ -1309,7 +1302,7 @@ pub let html_django_lexer_info : @lexer.LexerInfo = {
 pub fn html_django_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     html_django_lexer_info,
     options,
     opts => html_django_lexer(options=opts),
@@ -1344,7 +1337,7 @@ pub let html_genshi_lexer_info : @lexer.LexerInfo = {
 pub fn html_genshi_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     html_genshi_lexer_info,
     options,
     opts => html_genshi_lexer(options=opts),
@@ -1382,7 +1375,7 @@ pub let html_php_lexer_info : @lexer.LexerInfo = {
 pub fn html_php_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     html_php_lexer_info,
     options,
     opts => html_php_lexer(options=opts),
@@ -1417,7 +1410,7 @@ pub let html_smarty_lexer_info : @lexer.LexerInfo = {
 pub fn html_smarty_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     html_smarty_lexer_info,
     options,
     opts => html_smarty_lexer(options=opts),
@@ -1455,7 +1448,7 @@ pub let javascript_django_lexer_info : @lexer.LexerInfo = {
 pub fn javascript_django_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     javascript_django_lexer_info,
     options,
     opts => javascript_django_lexer(options=opts),
@@ -1492,7 +1485,7 @@ pub let javascript_erb_lexer_info : @lexer.LexerInfo = {
 pub fn javascript_erb_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     javascript_erb_lexer_info,
     options,
     opts => javascript_erb_lexer(options=opts),
@@ -1531,7 +1524,7 @@ pub let javascript_genshi_lexer_info : @lexer.LexerInfo = {
 pub fn javascript_genshi_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     javascript_genshi_lexer_info,
     options,
     opts => javascript_genshi_lexer(options=opts),
@@ -1568,7 +1561,7 @@ pub let javascript_php_lexer_info : @lexer.LexerInfo = {
 pub fn javascript_php_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     javascript_php_lexer_info,
     options,
     opts => javascript_php_lexer(options=opts),
@@ -1605,7 +1598,7 @@ pub let javascript_smarty_lexer_info : @lexer.LexerInfo = {
 pub fn javascript_smarty_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     javascript_smarty_lexer_info,
     options,
     opts => javascript_smarty_lexer(options=opts),
@@ -1638,7 +1631,7 @@ pub let jsp_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `JspLexer` (Java Server Page).
 pub fn jsp_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(jsp_lexer_info, options, opts => jsp_lexer(options=opts), (
+  @lexer.Lexer(jsp_lexer_info, options, opts => jsp_lexer(options=opts), (
     lx,
     text,
     _,
@@ -1672,7 +1665,7 @@ pub let lasso_css_lexer_info : @lexer.LexerInfo = {
 pub fn lasso_css_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     lasso_css_lexer_info,
     options,
     opts => lasso_css_lexer(options=opts),
@@ -1704,7 +1697,7 @@ pub let lasso_html_lexer_info : @lexer.LexerInfo = {
 pub fn lasso_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     lasso_html_lexer_info,
     options,
     opts => lasso_html_lexer(options=opts),
@@ -1741,7 +1734,7 @@ pub let lasso_javascript_lexer_info : @lexer.LexerInfo = {
 pub fn lasso_javascript_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     lasso_javascript_lexer_info,
     options,
     opts => lasso_javascript_lexer(options=opts),
@@ -1771,7 +1764,7 @@ pub let lasso_xml_lexer_info : @lexer.LexerInfo = {
 pub fn lasso_xml_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     lasso_xml_lexer_info,
     options,
     opts => lasso_xml_lexer(options=opts),
@@ -2040,7 +2033,7 @@ let liquid_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(245, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LiquidLexer",
     [
       "root", "tag-or-block", "end-of-block", "whitespace", "generic", "keyword",
@@ -2084,14 +2077,11 @@ let liquid_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LiquidLexer` (liquid).
 pub fn liquid_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    liquid_lexer_info,
-    options,
-    opts => liquid_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, liquid_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(liquid_lexer_info, options, opts => liquid_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, liquid_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -2114,7 +2104,7 @@ pub let mako_css_lexer_info : @lexer.LexerInfo = {
 pub fn mako_css_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mako_css_lexer_info,
     options,
     opts => mako_css_lexer(options=opts),
@@ -2149,7 +2139,7 @@ pub let mako_html_lexer_info : @lexer.LexerInfo = {
 pub fn mako_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mako_html_lexer_info,
     options,
     opts => mako_html_lexer(options=opts),
@@ -2186,7 +2176,7 @@ pub let mako_javascript_lexer_info : @lexer.LexerInfo = {
 pub fn mako_javascript_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mako_javascript_lexer_info,
     options,
     opts => mako_javascript_lexer(options=opts),
@@ -2305,7 +2295,7 @@ let mako_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 8, Emit(tk_literal_string), Some([Pop])),
     r(316, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MakoLexer",
     ["root", "ondeftags", "tag", "attr"],
     rules,
@@ -2322,14 +2312,11 @@ let mako_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MakoLexer` (Mako).
 pub fn mako_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    mako_lexer_info,
-    options,
-    opts => mako_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, mako_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(mako_lexer_info, options, opts => mako_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, mako_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -2352,7 +2339,7 @@ pub let mako_xml_lexer_info : @lexer.LexerInfo = {
 pub fn mako_xml_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     mako_xml_lexer_info,
     options,
     opts => mako_xml_lexer(options=opts),
@@ -2476,7 +2463,7 @@ let mason_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MasonLexer",
     ["root"],
     rules,
@@ -2488,14 +2475,11 @@ let mason_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MasonLexer` (Mason).
 pub fn mason_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    mason_lexer_info,
-    options,
-    opts => mason_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, mason_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(mason_lexer_info, options, opts => mason_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, mason_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -2518,7 +2502,7 @@ pub let myghty_css_lexer_info : @lexer.LexerInfo = {
 pub fn myghty_css_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     myghty_css_lexer_info,
     options,
     opts => myghty_css_lexer(options=opts),
@@ -2553,7 +2537,7 @@ pub let myghty_html_lexer_info : @lexer.LexerInfo = {
 pub fn myghty_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     myghty_html_lexer_info,
     options,
     opts => myghty_html_lexer(options=opts),
@@ -2590,7 +2574,7 @@ pub let myghty_javascript_lexer_info : @lexer.LexerInfo = {
 pub fn myghty_javascript_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     myghty_javascript_lexer_info,
     options,
     opts => myghty_javascript_lexer(options=opts),
@@ -2695,7 +2679,7 @@ let myghty_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(4592, 88, ByGroups([Emit(tk_other), Emit(tk_operator)]), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MyghtyLexer",
     ["root"],
     rules,
@@ -2707,14 +2691,11 @@ let myghty_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MyghtyLexer` (Myghty).
 pub fn myghty_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    myghty_lexer_info,
-    options,
-    opts => myghty_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, myghty_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(myghty_lexer_info, options, opts => myghty_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, myghty_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -2737,7 +2718,7 @@ pub let myghty_xml_lexer_info : @lexer.LexerInfo = {
 pub fn myghty_xml_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     myghty_xml_lexer_info,
     options,
     opts => myghty_xml_lexer(options=opts),
@@ -2770,19 +2751,18 @@ pub let rhtml_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `RhtmlLexer` (RHTML).
 pub fn rhtml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    rhtml_lexer_info,
-    options,
-    opts => rhtml_lexer(options=opts),
-    (lx, text, _) => {
-      @lexer.delegate(
-        html_lexer(options=lx.options),
-        erb_lexer(options=lx.options),
-        text,
-        needle=tk_other,
-      )
-    },
-  )
+  @lexer.Lexer(rhtml_lexer_info, options, opts => rhtml_lexer(options=opts), (
+    lx,
+    text,
+    _,
+  ) => {
+    @lexer.delegate(
+      html_lexer(options=lx.options),
+      erb_lexer(options=lx.options),
+      text,
+      needle=tk_other,
+    )
+  })
 }
 
 ///|
@@ -2845,7 +2825,7 @@ let smarty_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(93, 24, Emit(tk_literal_string_single), None),
     r(274, 24, Emit(tk_name_attribute), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SmartyLexer",
     ["root", "smarty"],
     rules,
@@ -2857,14 +2837,11 @@ let smarty_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SmartyLexer` (Smarty).
 pub fn smarty_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    smarty_lexer_info,
-    options,
-    opts => smarty_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, smarty_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(smarty_lexer_info, options, opts => smarty_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, smarty_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -2887,7 +2864,7 @@ pub let sql_jinja_lexer_info : @lexer.LexerInfo = {
 pub fn sql_jinja_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     sql_jinja_lexer_info,
     options,
     opts => sql_jinja_lexer(options=opts),
@@ -2920,7 +2897,7 @@ pub let ssp_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `SspLexer` (Scalate Server Page).
 pub fn ssp_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(ssp_lexer_info, options, opts => ssp_lexer(options=opts), (
+  @lexer.Lexer(ssp_lexer_info, options, opts => ssp_lexer(options=opts), (
     lx,
     text,
     _,
@@ -2954,7 +2931,7 @@ pub let tea_template_lexer_info : @lexer.LexerInfo = {
 pub fn tea_template_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     tea_template_lexer_info,
     options,
     opts => tea_template_lexer(options=opts),
@@ -2989,7 +2966,7 @@ pub let twig_html_lexer_info : @lexer.LexerInfo = {
 pub fn twig_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     twig_html_lexer_info,
     options,
     opts => twig_html_lexer(options=opts),
@@ -3124,7 +3101,7 @@ let twig_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(76, 24, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TwigLexer",
     ["root", "varnames", "var", "tag"],
     rules,
@@ -3141,14 +3118,11 @@ let twig_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TwigLexer` (Twig).
 pub fn twig_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    twig_lexer_info,
-    options,
-    opts => twig_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, twig_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(twig_lexer_info, options, opts => twig_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, twig_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -3171,7 +3145,7 @@ pub let velocity_html_lexer_info : @lexer.LexerInfo = {
 pub fn velocity_html_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     velocity_html_lexer_info,
     options,
     opts => velocity_html_lexer(options=opts),
@@ -3268,7 +3242,7 @@ let velocity_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(203, 24, Emit(tk_operator), None),
     r(151, 24, Emit(tk_operator), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VelocityLexer",
     ["root", "variable", "directiveparams", "funcparams", "rangeoperator"],
     rules,
@@ -3288,7 +3262,7 @@ let velocity_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn velocity_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     velocity_lexer_info,
     options,
     opts => velocity_lexer(options=opts),
@@ -3318,7 +3292,7 @@ pub let velocity_xml_lexer_info : @lexer.LexerInfo = {
 pub fn velocity_xml_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     velocity_xml_lexer_info,
     options,
     opts => velocity_xml_lexer(options=opts),
@@ -3353,7 +3327,7 @@ pub let xml_django_lexer_info : @lexer.LexerInfo = {
 pub fn xml_django_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     xml_django_lexer_info,
     options,
     opts => xml_django_lexer(options=opts),
@@ -3386,7 +3360,7 @@ pub let xml_erb_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `XmlErbLexer` (XML+Ruby).
 pub fn xml_erb_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     xml_erb_lexer_info,
     options,
     opts => xml_erb_lexer(options=opts),
@@ -3419,7 +3393,7 @@ pub let xml_php_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `XmlPhpLexer` (XML+PHP).
 pub fn xml_php_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     xml_php_lexer_info,
     options,
     opts => xml_php_lexer(options=opts),
@@ -3454,7 +3428,7 @@ pub let xml_smarty_lexer_info : @lexer.LexerInfo = {
 pub fn xml_smarty_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     xml_smarty_lexer_info,
     options,
     opts => xml_smarty_lexer(options=opts),
@@ -3489,7 +3463,7 @@ pub let yaml_jinja_lexer_info : @lexer.LexerInfo = {
 pub fn yaml_jinja_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     yaml_jinja_lexer_info,
     options,
     opts => yaml_jinja_lexer(options=opts),
@@ -3524,7 +3498,7 @@ let cheetah_python_lexer_info : @lexer.LexerInfo = {
 fn cheetah_python_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cheetah_python_lexer_info,
     options,
     opts => cheetah_python_lexer(options=opts),
@@ -3593,7 +3567,7 @@ let coldfusion_markup_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
     r(8288, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(8289, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ColdfusionMarkupLexer",
     ["root", "tags", "cfoutput", "cfcomment"],
     rules,
@@ -3612,7 +3586,7 @@ let coldfusion_markup_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
 fn coldfusion_markup_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     coldfusion_markup_lexer_info,
     options,
     opts => coldfusion_markup_lexer(options=opts),
@@ -3703,7 +3677,7 @@ let genshi_markup_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(224, 16, Emit(tk_literal_string), Some([Pop])),
     r(224, 16, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GenshiMarkupLexer",
     [
       "root", "variable", "pytag", "pyattr", "tag", "attr", "attr-dstring", "strings",
@@ -3730,7 +3704,7 @@ let genshi_markup_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 fn genshi_markup_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     genshi_markup_lexer_info,
     options,
     opts => genshi_markup_lexer(options=opts),
@@ -3765,7 +3739,7 @@ let jsp_root_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2963, 8, Emit(tk_keyword), Some([Pop])),
     r(8328, 8, Using(Other(opts => java_lexer(options=opts)), None, []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JspRootLexer",
     ["root", "sec"],
     rules,
@@ -3777,7 +3751,7 @@ let jsp_root_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JspRootLexer` (JspRootLexer).
 fn jsp_root_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     jsp_root_lexer_info,
     options,
     opts => jsp_root_lexer(options=opts),
@@ -3816,7 +3790,7 @@ let tea_template_root_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TeaTemplateRootLexer",
     ["root", "sec"],
     rules,
@@ -3830,7 +3804,7 @@ let tea_template_root_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
 fn tea_template_root_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     tea_template_root_lexer_info,
     options,
     opts => tea_template_root_lexer(options=opts),

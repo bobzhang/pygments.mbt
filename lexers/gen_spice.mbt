@@ -43,7 +43,7 @@ let spice_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1158, 8, Emit(tk_punctuation), None),
     r(1025, 8, Emit(tk_name_other), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SpiceLexer",
     ["root"],
     rules,
@@ -60,12 +60,9 @@ let spice_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SpiceLexer` (Spice).
 pub fn spice_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    spice_lexer_info,
-    options,
-    opts => spice_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, spice_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(spice_lexer_info, options, opts => spice_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, spice_lexer_def.force(), text, stack))
 }

@@ -85,7 +85,7 @@ let dtd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2046, 24, Emit(tk_name_attribute), None),
     r(943, 24, Emit(tk_keyword), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DtdLexer",
     ["root", "common", "comment", "element", "attlist", "entity", "notation"],
     rules,
@@ -105,7 +105,7 @@ let dtd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DtdLexer` (DTD).
 pub fn dtd_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(dtd_lexer_info, options, opts => dtd_lexer(options=opts), (
+  @lexer.Lexer(dtd_lexer_info, options, opts => dtd_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -224,7 +224,7 @@ let haml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(264, 2, Emit(tk_text), Some([Push("root")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HamlLexer",
     [
       "root", "css", "eval-or-plain", "content", "tag", "plain", "html-attributes",
@@ -251,20 +251,19 @@ let haml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HamlLexer` (Haml).
 pub fn haml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    haml_lexer_info,
-    options,
-    opts => haml_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        haml_lexer_def.force(),
-        text,
-        stack,
-        callbacks=haml_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(haml_lexer_info, options, opts => haml_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      haml_lexer_def.force(),
+      text,
+      stack,
+      callbacks=haml_lexer_callbacks(lx),
+    )
+  })
 }
 
 ///|
@@ -410,7 +409,7 @@ let html_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 18, Emit(tk_literal_string), Some([Pop])),
     r(316, 18, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HtmlLexer",
     ["root", "tag", "script-content", "style-content", "attr"],
     rules,
@@ -428,14 +427,11 @@ let html_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HtmlLexer` (HTML).
 pub fn html_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    html_lexer_info,
-    options,
-    opts => html_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, html_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(html_lexer_info, options, opts => html_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, html_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -564,7 +560,7 @@ let pug_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(264, 2, Emit(tk_text), Some([Push("root")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PugLexer",
     [
       "root", "css", "eval-or-plain", "content", "tag", "plain", "html-attributes",
@@ -591,7 +587,7 @@ let pug_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `PugLexer` (Pug).
 pub fn pug_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(pug_lexer_info, options, opts => pug_lexer(options=opts), (
+  @lexer.Lexer(pug_lexer_info, options, opts => pug_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -731,7 +727,7 @@ let scaml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(264, 2, Emit(tk_text), Some([Push("root")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ScamlLexer",
     [
       "root", "css", "eval-or-plain", "content", "tag", "plain", "html-attributes",
@@ -758,20 +754,19 @@ let scaml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ScamlLexer` (Scaml).
 pub fn scaml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    scaml_lexer_info,
-    options,
-    opts => scaml_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        scaml_lexer_def.force(),
-        text,
-        stack,
-        callbacks=scaml_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(scaml_lexer_info, options, opts => scaml_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      scaml_lexer_def.force(),
+      text,
+      stack,
+      callbacks=scaml_lexer_callbacks(lx),
+    )
+  })
 }
 
 ///|
@@ -804,13 +799,7 @@ let url_encoded_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
-    "UrlEncodedLexer",
-    ["root"],
-    rules,
-    [[0]],
-    extended=false,
-  )
+  @lexer.RegexDef("UrlEncodedLexer", ["root"], rules, [[0]], extended=false)
 })
 
 ///|
@@ -818,7 +807,7 @@ let url_encoded_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn url_encoded_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     url_encoded_lexer_info,
     options,
     opts => url_encoded_lexer(options=opts),
@@ -1020,7 +1009,7 @@ let vue_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 18, Emit(tk_literal_string), Some([Pop])),
     r(316, 18, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VueLexer",
     [
       "root", "tag", "name", "attr-directive", "script-content", "style-content",
@@ -1043,7 +1032,7 @@ let vue_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `VueLexer` (Vue).
 pub fn vue_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(vue_lexer_info, options, opts => vue_lexer(options=opts), (
+  @lexer.Lexer(vue_lexer_info, options, opts => vue_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -1090,7 +1079,7 @@ let xml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 24, Emit(tk_literal_string), Some([Pop])),
     r(316, 24, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "XmlLexer",
     ["root", "tag", "attr"],
     rules,
@@ -1102,7 +1091,7 @@ let xml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `XmlLexer` (XML).
 pub fn xml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(xml_lexer_info, options, opts => xml_lexer(options=opts), (
+  @lexer.Lexer(xml_lexer_info, options, opts => xml_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -1144,7 +1133,7 @@ let xslt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 24, Emit(tk_literal_string), Some([Pop])),
     r(316, 24, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "XsltLexer",
     ["root", "tag", "attr"],
     rules,
@@ -1156,7 +1145,7 @@ let xslt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `XsltLexer` (XSLT).
 pub fn xslt_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     xslt_lexer_info,
     options,
     opts => xslt_lexer(options=opts),

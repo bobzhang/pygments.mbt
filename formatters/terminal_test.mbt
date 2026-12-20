@@ -64,7 +64,7 @@ test "reasonable output lineno" {
 
 ///|
 fn my_style() -> @styles.Style raise {
-  @styles.Style::new([
+  @styles.Style([
     (@token.comment, "ansibrightblack"),
     (@token.string, "ansibrightblue bg:ansired"),
     (@token.number, "ansibrightgreen bg:ansigreen"),
@@ -85,7 +85,7 @@ let terminal_code : String =
 
 ///|
 test "style html" {
-  let style = @formatters.HtmlFormatter::new(style=my_style()).get_style_defs()
+  let style = @formatters.HtmlFormatter(style=my_style()).get_style_defs()
   assert_true(style.contains("#555"))
   assert_true(style.contains("36A"))
 }
@@ -97,14 +97,14 @@ test "others work" {
     @formatters.highlight(
       terminal_code,
       lx,
-      @formatters.LatexFormatter::new(style=my_style()).to_formatter(),
+      @formatters.LatexFormatter(style=my_style()).to_formatter(),
     ),
   )
   ignore(
     @formatters.highlight(
       terminal_code,
       lx,
-      @formatters.HtmlFormatter::new(style=my_style()).to_formatter(),
+      @formatters.HtmlFormatter(style=my_style()).to_formatter(),
     ),
   )
 }

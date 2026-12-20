@@ -96,7 +96,7 @@ let jsonnet_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), Some([Pop])),
     r(339, 8, Emit(tk_punctuation), Some([Pop, Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JsonnetLexer",
     [
       "_comments", "root", "singlestring", "doublestring", "array", "local_name",
@@ -162,7 +162,7 @@ let jsonnet_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JsonnetLexer` (Jsonnet).
 pub fn jsonnet_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     jsonnet_lexer_info,
     options,
     opts => jsonnet_lexer(options=opts),

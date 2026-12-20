@@ -39,7 +39,7 @@ let comal80_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1417, 2, Emit(tk_literal_string_escape), None),
     r(173, 2, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Comal80Lexer",
     ["root", "string"],
     rules,
@@ -51,7 +51,7 @@ let comal80_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Comal80Lexer` (COMAL-80).
 pub fn comal80_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     comal80_lexer_info,
     options,
     opts => comal80_lexer(options=opts),

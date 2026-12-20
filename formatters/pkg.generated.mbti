@@ -117,20 +117,20 @@ pub struct BaseOptions {
   encoding : String?
   options : Map[String, String]
 }
-pub fn BaseOptions::new(Map[String, String], style? : @styles.Style) -> Self raise
+pub fn BaseOptions::BaseOptions(Map[String, String], style? : @styles.Style) -> Self raise
 
 pub struct Formatter {
   info : FormatterInfo
   base : BaseOptions
   // private fields
 }
+pub fn Formatter::Formatter(FormatterInfo, BaseOptions, (Array[(@token.TokenType, String)]) -> String raise, style_defs? : (String?) -> String raise, aux_files? : () -> Array[AuxFile]) -> Self
 pub fn Formatter::aliases(Self) -> Array[String]
 pub fn Formatter::aux_files(Self) -> Array[AuxFile]
 pub fn Formatter::filenames(Self) -> Array[String]
 pub fn Formatter::format(Self, Array[(@token.TokenType, String)]) -> String raise
 pub fn Formatter::get_style_defs(Self, arg? : String) -> String raise
 pub fn Formatter::name(Self) -> String
-pub fn Formatter::new(FormatterInfo, BaseOptions, (Array[(@token.TokenType, String)]) -> String raise, style_defs? : (String?) -> String raise, aux_files? : () -> Array[AuxFile]) -> Self
 pub fn Formatter::options(Self) -> Map[String, String]
 pub fn Formatter::style(Self) -> @styles.Style
 
@@ -169,6 +169,7 @@ pub struct HtmlFormatter {
   hl_lines : Array[Int32]
   // private fields
 }
+pub fn HtmlFormatter::HtmlFormatter(options? : Map[String, String], style? : @styles.Style) -> Self raise
 pub fn HtmlFormatter::cssfile_contents(Self) -> String
 pub fn HtmlFormatter::format(Self, Array[(@token.TokenType, String)]) -> String raise FormatterError
 pub fn HtmlFormatter::get_background_style_defs(Self, arg? : String) -> Array[String]
@@ -179,7 +180,6 @@ pub fn HtmlFormatter::get_style_defs(Self, arg? : String) -> String
 pub fn HtmlFormatter::get_style_defs_for(Self, Array[String]) -> String
 pub fn HtmlFormatter::get_token_style_defs(Self, arg? : String) -> Array[String]
 pub fn HtmlFormatter::get_token_style_defs_for(Self, Array[String]) -> Array[String]
-pub fn HtmlFormatter::new(options? : Map[String, String], style? : @styles.Style) -> Self raise
 pub fn HtmlFormatter::to_formatter(Self) -> Formatter
 
 pub struct LatexFormatter {
@@ -199,9 +199,9 @@ pub struct LatexFormatter {
   envname : String
   // private fields
 }
+pub fn LatexFormatter::LatexFormatter(options? : Map[String, String], style? : @styles.Style) -> Self raise
 pub fn LatexFormatter::format(Self, Array[(@token.TokenType, String)]) -> String
 pub fn LatexFormatter::get_style_defs(Self) -> String
-pub fn LatexFormatter::new(options? : Map[String, String], style? : @styles.Style) -> Self raise
 pub fn LatexFormatter::to_formatter(Self) -> Formatter
 
 // Type aliases

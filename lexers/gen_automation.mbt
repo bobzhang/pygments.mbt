@@ -48,7 +48,7 @@ let auto_it_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(224, 8, Emit(tk_literal_string), Some([Pop])),
     r(609, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AutoItLexer",
     [
       "root", "commands", "labels", "builtInFunctions", "builtInMarcros", "stringescape",
@@ -79,7 +79,7 @@ let auto_it_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `AutoItLexer` (AutoIt).
 pub fn auto_it_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     auto_it_lexer_info,
     options,
     opts => auto_it_lexer(options=opts),
@@ -151,7 +151,7 @@ let autohotkey_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(625, 8, Emit(tk_generic), None),
     r(626, 8, Emit(tk_generic), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "AutohotkeyLexer",
     [
       "root", "commands", "labels", "builtInFunctions", "builtInVariables", "stringescape",
@@ -185,7 +185,7 @@ let autohotkey_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn autohotkey_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     autohotkey_lexer_info,
     options,
     opts => autohotkey_lexer(options=opts),

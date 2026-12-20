@@ -471,7 +471,7 @@ let factor_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(502, 8, Emit(tk_name_function), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FactorLexer",
     ["root", "base", "stackeffect", "slots", "vocabs", "classes", "words"],
     rules,
@@ -496,12 +496,9 @@ let factor_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FactorLexer` (Factor).
 pub fn factor_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    factor_lexer_info,
-    options,
-    opts => factor_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, factor_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(factor_lexer_info, options, opts => factor_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, factor_lexer_def.force(), text, stack))
 }

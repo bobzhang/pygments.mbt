@@ -52,7 +52,7 @@ let sas_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6324, 10, Emit(tk_literal_string), None),
     r(6325, 10, Emit(tk_name_variable), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SASLexer",
     [
       "root", "comments", "proc-data", "cards-datalines", "logs", "general", "keywords",
@@ -84,7 +84,7 @@ let sas_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SASLexer` (SAS).
 pub fn sas_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(sas_lexer_info, options, opts => sas_lexer(options=opts), (
+  @lexer.Lexer(sas_lexer_info, options, opts => sas_lexer(options=opts), (
     lx,
     text,
     stack,

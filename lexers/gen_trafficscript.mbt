@@ -33,7 +33,7 @@ let rts_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(527, 8, Emit(tk_literal_string), None),
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RtsLexer",
     ["root", "escapable-string"],
     rules,
@@ -45,7 +45,7 @@ let rts_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RtsLexer` (TrafficScript).
 pub fn rts_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(rts_lexer_info, options, opts => rts_lexer(options=opts), (
+  @lexer.Lexer(rts_lexer_info, options, opts => rts_lexer(options=opts), (
     lx,
     text,
     stack,

@@ -45,7 +45,7 @@ let croc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CrocLexer",
     ["root", "nestedcomment"],
     rules,
@@ -60,14 +60,11 @@ let croc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CrocLexer` (Croc).
 pub fn croc_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    croc_lexer_info,
-    options,
-    opts => croc_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, croc_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(croc_lexer_info, options, opts => croc_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, croc_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -177,7 +174,7 @@ let d_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(245, 8, Emit(tk_literal_string), Some([Dup])),
     r(339, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DLexer",
     [
       "root", "nested_comment", "token_string", "token_string_nest", "delimited_bracket",
@@ -215,7 +212,7 @@ let d_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DLexer` (D).
 pub fn d_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(d_lexer_info, options, opts => d_lexer(options=opts), (
+  @lexer.Lexer(d_lexer_info, options, opts => d_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -267,7 +264,7 @@ let mini_d_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MiniDLexer",
     ["root", "nestedcomment"],
     rules,
@@ -282,12 +279,9 @@ let mini_d_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MiniDLexer` (MiniD).
 pub fn mini_d_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    mini_d_lexer_info,
-    options,
-    opts => mini_d_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, mini_d_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(mini_d_lexer_info, options, opts => mini_d_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, mini_d_lexer_def.force(), text, stack))
 }

@@ -102,7 +102,7 @@ let savi_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(76, 8, Emit(tk_error), None),
     r(96, 8, Emit(tk_literal_string_interpol), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SaviLexer",
     ["root", "decl", "string.double", "string.char", "string.interpolation"],
     rules,
@@ -129,12 +129,9 @@ let savi_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SaviLexer` (Savi).
 pub fn savi_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    savi_lexer_info,
-    options,
-    opts => savi_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, savi_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(savi_lexer_info, options, opts => savi_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, savi_lexer_def.force(), text, stack))
 }

@@ -782,7 +782,7 @@ let haxe_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(339, 24, Emit(tk_punctuation), Some([Pop])),
     r(100, 24, Emit(tk_punctuation), Some([Pop, Push("object")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HaxeLexer",
     [
       "root", "spaces", "meta", "string-single-interpol", "string-single", "string-double",
@@ -931,20 +931,19 @@ let haxe_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HaxeLexer` (Haxe).
 pub fn haxe_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    haxe_lexer_info,
-    options,
-    opts => haxe_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        haxe_lexer_def.force(),
-        text,
-        stack,
-        callbacks=haxe_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(haxe_lexer_info, options, opts => haxe_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      haxe_lexer_def.force(),
+      text,
+      stack,
+      callbacks=haxe_lexer_callbacks(lx),
+    )
+  })
 }
 
 ///|
@@ -1020,7 +1019,7 @@ let hxml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(1103, 8, Emit(tk_comment_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HxmlLexer",
     ["root"],
     rules,
@@ -1032,12 +1031,9 @@ let hxml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HxmlLexer` (Hxml).
 pub fn hxml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    hxml_lexer_info,
-    options,
-    opts => hxml_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, hxml_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(hxml_lexer_info, options, opts => hxml_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, hxml_lexer_def.force(), text, stack))
 }

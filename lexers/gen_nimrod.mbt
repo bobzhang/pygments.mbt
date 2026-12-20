@@ -105,7 +105,7 @@ let nimrod_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5053, 10, Emit(tk_literal_string_other), Some([Pop])),
     r(5054, 10, Emit(tk_literal_string_other), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NimrodLexer",
     [
       "root", "chars", "strings", "doccomment", "comment", "dqs", "rdqs", "tdqs",
@@ -140,12 +140,9 @@ let nimrod_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NimrodLexer` (Nimrod).
 pub fn nimrod_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    nimrod_lexer_info,
-    options,
-    opts => nimrod_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, nimrod_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(nimrod_lexer_info, options, opts => nimrod_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, nimrod_lexer_def.force(), text, stack))
 }

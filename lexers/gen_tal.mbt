@@ -45,7 +45,7 @@ let tal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7093, 8, Emit(tk_keyword_namespace), None),
     r(502, 8, Emit(tk_name_function), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TalLexer",
     ["comment", "root"],
     rules,
@@ -63,7 +63,7 @@ let tal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TalLexer` (Tal).
 pub fn tal_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(tal_lexer_info, options, opts => tal_lexer(options=opts), (
+  @lexer.Lexer(tal_lexer_info, options, opts => tal_lexer(options=opts), (
     lx,
     text,
     stack,

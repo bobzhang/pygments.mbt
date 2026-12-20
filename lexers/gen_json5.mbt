@@ -50,7 +50,7 @@ let json5_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), Some([Pop])),
     r(339, 8, Emit(tk_punctuation), Some([Pop, Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Json5Lexer",
     [
       "_comments", "root", "singlestring", "doublestring", "array", "object", "double_field_name",
@@ -75,12 +75,9 @@ let json5_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Json5Lexer` (JSON5).
 pub fn json5_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    json5_lexer_info,
-    options,
-    opts => json5_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, json5_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(json5_lexer_info, options, opts => json5_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, json5_lexer_def.force(), text, stack))
 }

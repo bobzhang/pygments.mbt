@@ -38,7 +38,7 @@ let bqn_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(59, 8, Emit(tk_keyword_type), None),
     r(678, 8, Emit(tk_name_entity), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BQNLexer",
     ["root"],
     rules,
@@ -50,7 +50,7 @@ let bqn_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BQNLexer` (BQN).
 pub fn bqn_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(bqn_lexer_info, options, opts => bqn_lexer(options=opts), (
+  @lexer.Lexer(bqn_lexer_info, options, opts => bqn_lexer(options=opts), (
     lx,
     text,
     stack,

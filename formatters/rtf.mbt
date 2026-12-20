@@ -87,7 +87,7 @@ pub fn rtf_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let st = base.style
   let fontface = options.get("fontface").unwrap_or("")
   let fontsize = @lexer.get_int_opt(options, "fontsize", 0)
@@ -149,7 +149,7 @@ pub fn rtf_formatter(
       "{\\cf\{color_mapping[lineno_color]} \{s}\{padding}}"
     }
   }
-  Formatter::new(rtf_info, base, tokens => {
+  Formatter(rtf_info, base, tokens => {
     let buf = StringBuilder()
     // Python's `_rtf_header`
     let face = if fontface != "" { " " + rtf_escape(fontface) } else { "" }

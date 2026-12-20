@@ -77,7 +77,7 @@ pub fn bbcode_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let code = @lexer.get_bool_opt(options, "codetag", false)
   let mono = @lexer.get_bool_opt(options, "monofont", false)
   let styles : Map[@token.TokenType, (String, String)] = Map([])
@@ -103,7 +103,7 @@ pub fn bbcode_formatter(
     }
     styles[ttype] = (start, end)
   }
-  Formatter::new(bbcode_info, base, tokens => {
+  Formatter(bbcode_info, base, tokens => {
     let buf = StringBuilder()
     if code {
       buf.write_string("[code]")
@@ -137,7 +137,7 @@ pub fn pango_markup_formatter(
   options~ : @lexer.Options = Map([]),
   style? : @styles.Style,
 ) -> Formatter raise {
-  let base = BaseOptions::new(options, style?)
+  let base = BaseOptions(options, style?)
   let styles : Map[@token.TokenType, (String, String)] = Map([])
   for entry in base.style.iter() {
     let (ttype, ndef) = entry
@@ -161,7 +161,7 @@ pub fn pango_markup_formatter(
     }
     styles[ttype] = (start, end)
   }
-  Formatter::new(pango_info, base, tokens => {
+  Formatter(pango_info, base, tokens => {
     let buf = StringBuilder()
     buf.write_string("<tt>")
     write_merged(buf, styles, tokens, pango_escape)

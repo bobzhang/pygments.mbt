@@ -52,7 +52,7 @@ let limbo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(139, 8, Emit(tk_punctuation), Some([Pop])),
     r(98, 0, Nop, Some([Push("statement")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "LimboLexer",
     ["whitespace", "string", "statements", "statement", "root"],
     rules,
@@ -70,12 +70,9 @@ let limbo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `LimboLexer` (Limbo).
 pub fn limbo_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    limbo_lexer_info,
-    options,
-    opts => limbo_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, limbo_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(limbo_lexer_info, options, opts => limbo_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, limbo_lexer_def.force(), text, stack))
 }

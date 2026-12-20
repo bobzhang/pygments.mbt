@@ -84,7 +84,7 @@ let smart_game_format_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
     ),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SmartGameFormatLexer",
     ["root"],
     rules,
@@ -98,7 +98,7 @@ let smart_game_format_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =>
 pub fn smart_game_format_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     smart_game_format_lexer_info,
     options,
     opts => smart_game_format_lexer(options=opts),

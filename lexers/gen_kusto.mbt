@@ -44,7 +44,7 @@ let kusto_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2139, 8, Emit(tk_literal_string), Some([Pop])),
     r(729, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "KustoLexer",
     [
       "root", "single_string", "double_string", "single_verbatim", "double_verbatim",
@@ -66,12 +66,9 @@ let kusto_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `KustoLexer` (Kusto).
 pub fn kusto_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    kusto_lexer_info,
-    options,
-    opts => kusto_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, kusto_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(kusto_lexer_info, options, opts => kusto_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, kusto_lexer_def.force(), text, stack))
 }

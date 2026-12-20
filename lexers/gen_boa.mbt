@@ -33,7 +33,7 @@ let boa_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(21, 8, Emit(tk_literal_number_integer), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BoaLexer",
     ["root"],
     rules,
@@ -45,7 +45,7 @@ let boa_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BoaLexer` (Boa).
 pub fn boa_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(boa_lexer_info, options, opts => boa_lexer(options=opts), (
+  @lexer.Lexer(boa_lexer_info, options, opts => boa_lexer(options=opts), (
     lx,
     text,
     stack,

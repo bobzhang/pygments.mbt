@@ -40,7 +40,7 @@ let pointless_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 8, Emit(tk_error), None),
     r(199, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PointlessLexer",
     ["root", "multiString", "string"],
     rules,
@@ -58,7 +58,7 @@ let pointless_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn pointless_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     pointless_lexer_info,
     options,
     opts => pointless_lexer(options=opts),

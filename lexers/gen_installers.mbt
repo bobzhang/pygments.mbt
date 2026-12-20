@@ -156,7 +156,7 @@ let debian_control_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DebianControlLexer",
     ["root", "maintainer", "description", "package_list", "package_list_vers"],
     rules,
@@ -176,7 +176,7 @@ let debian_control_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn debian_control_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     debian_control_lexer_info,
     options,
     opts => debian_control_lexer(options=opts),
@@ -228,7 +228,7 @@ let debian_sources_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1940, 8, Emit(tk_text), Some([Pop])),
     r(1941, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DebianSourcesLexer",
     ["root", "signed-by"],
     rules,
@@ -242,7 +242,7 @@ let debian_sources_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn debian_sources_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     debian_sources_lexer_info,
     options,
     opts => debian_sources_lexer(options=opts),
@@ -317,7 +317,7 @@ let nsis_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4911, 2, Emit(tk_literal_string_escape), None),
     r(1111, 2, Emit(tk_literal_string_double), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NSISLexer",
     ["root", "macro", "interpol", "basic", "str_double", "str_backtick"],
     rules,
@@ -336,14 +336,11 @@ let nsis_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NSISLexer` (NSIS).
 pub fn nsis_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    nsis_lexer_info,
-    options,
-    opts => nsis_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, nsis_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(nsis_lexer_info, options, opts => nsis_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, nsis_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -402,7 +399,7 @@ let rpm_spec_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2861, 8, Emit(tk_literal_string_escape), None),
     r(76, 8, Emit(tk_literal_string_double), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RPMSpecLexer",
     ["root", "basic", "macro", "interpol", "description", "changelog", "string"],
     rules,
@@ -424,7 +421,7 @@ let rpm_spec_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn rpm_spec_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     rpm_spec_lexer_info,
     options,
     opts => rpm_spec_lexer(options=opts),
@@ -480,7 +477,7 @@ let sources_list_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(0, 8, Emit(tk_text_whitespace), None),
     r(502, 8, Emit(tk_keyword_pseudo), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SourcesListLexer",
     ["root", "distribution", "escaped-distribution", "components"],
     rules,
@@ -494,7 +491,7 @@ let sources_list_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn sources_list_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     sources_list_lexer_info,
     options,
     opts => sources_list_lexer(options=opts),

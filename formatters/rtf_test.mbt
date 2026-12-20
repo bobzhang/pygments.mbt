@@ -111,7 +111,7 @@ test "linenos newline characters" {
 
 ///|
 test "linenos python" {
-  let style = @styles.Style::new(
+  let style = @styles.Style(
     [(@token.token, ""), (@token.string, "#00ff00"), (@token.name, "#0000ff")],
     name="rtf_formatter_test",
     line_number_color="#ff0000",
@@ -257,14 +257,14 @@ test "hl linenostart lines highlighted" {
 
 ///|
 test "lineno color style specify hex" {
-  let style = @styles.Style::new([], line_number_color="#123456")
+  let style = @styles.Style([], line_number_color="#123456")
   let r = format_rtf("line1\nline2\n", options={ "linenos": "True" }, style~)
   assert_eq(extract_color_table(r)[0], rtf_color("#123456"))
 }
 
 ///|
 test "lineno color style specify inherit" {
-  let style = @styles.Style::new([], line_number_color="inherit")
+  let style = @styles.Style([], line_number_color="inherit")
   let r = format_rtf("line1\nline2\n", options={ "linenos": "True" }, style~)
   assert_eq(
     extract_color_table(r)[0],
@@ -274,7 +274,7 @@ test "lineno color style specify inherit" {
 
 ///|
 test "lineno color from cli option" {
-  let style = @styles.Style::new([], line_number_color="#123456")
+  let style = @styles.Style([], line_number_color="#123456")
   let r = format_rtf(
     "line1\nline2\n",
     options={ "linenos": "True", "lineno_color": "112233" },
@@ -285,7 +285,7 @@ test "lineno color from cli option" {
 
 ///|
 test "hl color style" {
-  let style = @styles.Style::new(
+  let style = @styles.Style(
     [],
     line_number_color="#123456",
     highlight_color=Some("#abcdef"),
@@ -305,7 +305,7 @@ test "hl color style" {
 
 ///|
 test "hl color style no linenos" {
-  let style = @styles.Style::new(
+  let style = @styles.Style(
     [],
     line_number_color="#123456",
     highlight_color=Some("#abcdef"),
@@ -323,7 +323,7 @@ test "hl color style no linenos" {
 
 ///|
 test "hl color option" {
-  let style = @styles.Style::new(
+  let style = @styles.Style(
     [],
     line_number_color="#123456",
     highlight_color=Some("#abcdef"),

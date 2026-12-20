@@ -123,7 +123,7 @@ let bare_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(693, 8, Emit(tk_comment), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BareLexer",
     ["root", "struct", "union", "typedef", "enum"],
     rules,
@@ -141,12 +141,9 @@ let bare_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BareLexer` (BARE).
 pub fn bare_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    bare_lexer_info,
-    options,
-    opts => bare_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, bare_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(bare_lexer_info, options, opts => bare_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, bare_lexer_def.force(), text, stack))
 }

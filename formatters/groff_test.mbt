@@ -54,7 +54,7 @@ test "groff basic" {
 
 ///|
 test "groff inheritance of custom tokens" {
-  let style = @styles.Style::new([(@token.name, "bold")])
+  let style = @styles.Style([(@token.name, "bold")])
   let tokens = [
     (@token.name, "a"),
     (@token.name.sub("Custom"), "b"),
@@ -74,7 +74,7 @@ test "groff inheritance of custom tokens" {
 
 ///|
 test "groff wrap does not duplicate characters" {
-  let style = @styles.Style::new([])
+  let style = @styles.Style([])
   let f = @formatters.groff_formatter(options={ "wrap": "4" }, style~)
   assert_eq(
     f.format([(@token.text, "abcdefghij"), (@token.text, "123456\n")]),

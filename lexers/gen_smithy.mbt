@@ -86,7 +86,7 @@ let smithy_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6677, 8, Emit(tk_punctuation), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SmithyLexer",
     ["root"],
     rules,
@@ -103,12 +103,9 @@ let smithy_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SmithyLexer` (Smithy).
 pub fn smithy_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    smithy_lexer_info,
-    options,
-    opts => smithy_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, smithy_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(smithy_lexer_info, options, opts => smithy_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, smithy_lexer_def.force(), text, stack))
 }

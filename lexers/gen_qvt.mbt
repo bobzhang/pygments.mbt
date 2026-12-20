@@ -100,7 +100,7 @@ let qv_to_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5921, 8, Emit(tk_keyword), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "QVToLexer",
     [
       "root", "keywords", "stringescape", "dqs", "strings", "_tmp_0", "sqs", "_tmp_1",
@@ -132,12 +132,9 @@ let qv_to_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `QVToLexer` (QVTO).
 pub fn qv_to_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    qv_to_lexer_info,
-    options,
-    opts => qv_to_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, qv_to_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(qv_to_lexer_info, options, opts => qv_to_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, qv_to_lexer_def.force(), text, stack))
 }

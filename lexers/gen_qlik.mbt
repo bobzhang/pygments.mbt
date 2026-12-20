@@ -70,7 +70,7 @@ let qlik_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(715, 2, Emit(tk_literal_string_symbol), None),
     r(96, 2, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "QlikLexer",
     [
       "comment", "numerics", "interp", "string", "assignment", "root", "field_name_quote",
@@ -99,12 +99,9 @@ let qlik_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `QlikLexer` (Qlik).
 pub fn qlik_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    qlik_lexer_info,
-    options,
-    opts => qlik_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, qlik_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(qlik_lexer_info, options, opts => qlik_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, qlik_lexer_def.force(), text, stack))
 }

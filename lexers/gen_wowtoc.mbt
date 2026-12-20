@@ -81,7 +81,7 @@ let wo_w_toc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2083, 8, Emit(tk_comment), None),
     r(7920, 8, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WoWTocLexer",
     ["root"],
     rules,
@@ -95,7 +95,7 @@ let wo_w_toc_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn wo_w_toc_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     wo_w_toc_lexer_info,
     options,
     opts => wo_w_toc_lexer(options=opts),

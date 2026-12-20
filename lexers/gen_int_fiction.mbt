@@ -411,7 +411,7 @@ let inform6_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(333, 24, Emit(tk_error), None),
     r(98, 0, Nop, Some([Push("_assembly-expression"), Push("_expression")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Inform6Lexer",
     [
       "root", "_whitespace", "default", "_expression", "expression", "_assembly-expression",
@@ -511,7 +511,7 @@ let inform6_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Inform6Lexer` (Inform 6).
 pub fn inform6_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     inform6_lexer_info,
     options,
     opts => inform6_lexer(options=opts),
@@ -1109,7 +1109,7 @@ let inform6_template_lexer_def__i6t_not_inline : @lazy.Lazy[@lexer.RegexDef] = @
       r(333, 24, Emit(tk_error), None),
       r(98, 0, Nop, Some([Push("_assembly-expression"), Push("_expression")])),
     ]
-    @lexer.RegexDef::new(
+    @lexer.RegexDef(
       "Inform6TemplateLexer",
       [
         "+i6-root", "+i6t-root", "root", "+titling-string", "+titling", "+main",
@@ -1830,7 +1830,7 @@ let inform6_template_lexer_def__i6t_inline : @lazy.Lazy[@lexer.RegexDef] = @lazy
       r(333, 24, Emit(tk_error), None),
       r(98, 0, Nop, Some([Push("_assembly-expression"), Push("_expression")])),
     ]
-    @lexer.RegexDef::new(
+    @lexer.RegexDef(
       "Inform6TemplateLexer",
       [
         "+i6-root", "+i6t-root", "root", "+titling-string", "+titling", "+main",
@@ -2544,7 +2544,7 @@ let inform6_template_lexer_def__i6t_use_option : @lazy.Lazy[@lexer.RegexDef] = @
       r(333, 24, Emit(tk_error), None),
       r(98, 0, Nop, Some([Push("_assembly-expression"), Push("_expression")])),
     ]
-    @lexer.RegexDef::new(
+    @lexer.RegexDef(
       "Inform6TemplateLexer",
       [
         "+i6-root", "+i6t-root", "root", "+titling-string", "+titling", "+main",
@@ -2704,7 +2704,7 @@ let inform6_template_lexer_variants : Array[
 pub fn inform6_template_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     inform6_template_lexer_info,
     options,
     opts => inform6_template_lexer(options=opts),
@@ -3302,7 +3302,7 @@ let inform7_lexer_def__i6t_not_inline : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy
       r(333, 24, Emit(tk_error), None),
       r(98, 0, Nop, Some([Push("_assembly-expression"), Push("_expression")])),
     ]
-    @lexer.RegexDef::new(
+    @lexer.RegexDef(
       "Inform7Lexer",
       [
         "+i6-root", "+i6t-root", "root", "+titling-string", "+titling", "+main",
@@ -4016,7 +4016,7 @@ let inform7_lexer_def__i6t_inline : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() 
     r(333, 24, Emit(tk_error), None),
     r(98, 0, Nop, Some([Push("_assembly-expression"), Push("_expression")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Inform7Lexer",
     [
       "+i6-root", "+i6t-root", "root", "+titling-string", "+titling", "+main", "+phrase-definition",
@@ -4728,7 +4728,7 @@ let inform7_lexer_def__i6t_use_option : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy
       r(333, 24, Emit(tk_error), None),
       r(98, 0, Nop, Some([Push("_assembly-expression"), Push("_expression")])),
     ]
-    @lexer.RegexDef::new(
+    @lexer.RegexDef(
       "Inform7Lexer",
       [
         "+i6-root", "+i6t-root", "root", "+titling-string", "+titling", "+main",
@@ -4884,7 +4884,7 @@ let inform7_lexer_variants : Array[(String, @lazy.Lazy[@lexer.RegexDef])] = [
 ///|
 /// Creates a `Inform7Lexer` (Inform 7).
 pub fn inform7_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     inform7_lexer_info,
     options,
     opts => inform7_lexer(options=opts),
@@ -5607,7 +5607,7 @@ let tads3_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7072, 24, Emit(tk_literal_string_regex), None),
     r(224, 24, Emit(tk_literal_string_regex), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Tads3Lexer",
     [
       "root", "whitespace", "main/root", "main/basic", "object-body/no-braces", "object-body",
@@ -5741,7 +5741,7 @@ let tads3_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Tads3Lexer` (TADS 3).
 pub fn tads3_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     tads3_lexer_info,
     options,
     opts => tads3_lexer(options=opts),

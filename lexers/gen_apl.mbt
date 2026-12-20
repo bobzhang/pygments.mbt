@@ -37,7 +37,7 @@ let apl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(58, 8, Emit(tk_name_builtin_pseudo), None),
     r(59, 8, Emit(tk_keyword_type), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "APLLexer",
     ["root"],
     rules,
@@ -49,7 +49,7 @@ let apl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `APLLexer` (APL).
 pub fn apl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(apl_lexer_info, options, opts => apl_lexer(options=opts), (
+  @lexer.Lexer(apl_lexer_info, options, opts => apl_lexer(options=opts), (
     lx,
     text,
     stack,

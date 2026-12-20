@@ -20,7 +20,7 @@ pub let dylan_console_lexer_info : @lexer.LexerInfo = {
 pub fn dylan_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     dylan_console_lexer_info,
     options,
     opts => dylan_console_lexer(options=opts),
@@ -110,7 +110,7 @@ let dylan_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(351, 2, Emit(tk_literal_string), None),
     r(200, 2, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DylanLexer",
     ["root", "code", "comment", "keyword", "string"],
     rules,
@@ -131,7 +131,7 @@ let dylan_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `DylanLexer` (Dylan).
 pub fn dylan_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     dylan_lexer_info,
     options,
     opts => dylan_lexer(options=opts),
@@ -176,13 +176,7 @@ let dylan_lid_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
-    "DylanLidLexer",
-    ["root"],
-    rules,
-    [[0, 1, 2]],
-    extended=false,
-  )
+  @lexer.RegexDef("DylanLidLexer", ["root"], rules, [[0, 1, 2]], extended=false)
 })
 
 ///|
@@ -190,7 +184,7 @@ let dylan_lid_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn dylan_lid_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     dylan_lid_lexer_info,
     options,
     opts => dylan_lid_lexer(options=opts),

@@ -76,7 +76,7 @@ let chapel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1266, 8, Emit(tk_name_other), Some([Pop])),
     r(1267, 8, Emit(tk_name_decorator), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ChapelLexer",
     ["root", "classname", "procname", "receivertype", "attributename"],
     rules,
@@ -97,12 +97,9 @@ let chapel_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ChapelLexer` (Chapel).
 pub fn chapel_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    chapel_lexer_info,
-    options,
-    opts => chapel_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, chapel_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(chapel_lexer_info, options, opts => chapel_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, chapel_lexer_def.force(), text, stack))
 }

@@ -57,7 +57,7 @@ let asn1_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
     r(527, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "Asn1Lexer",
     ["root", "comment", "string"],
     rules,
@@ -73,12 +73,9 @@ let asn1_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `Asn1Lexer` (ASN.1).
 pub fn asn1_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    asn1_lexer_info,
-    options,
-    opts => asn1_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, asn1_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(asn1_lexer_info, options, opts => asn1_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, asn1_lexer_def.force(), text, stack))
 }

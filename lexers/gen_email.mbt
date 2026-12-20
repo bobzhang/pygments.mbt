@@ -18,19 +18,18 @@ pub let email_lexer_info : @lexer.LexerInfo = {
 ///|
 /// Creates a `EmailLexer` (E-mail).
 pub fn email_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    email_lexer_info,
-    options,
-    opts => email_lexer(options=opts),
-    (lx, text, _) => {
-      @lexer.delegate(
-        email_header_lexer(options=lx.options),
-        mime_lexer(options=lx.options),
-        text,
-        needle=tk_comment,
-      )
-    },
-  )
+  @lexer.Lexer(email_lexer_info, options, opts => email_lexer(options=opts), (
+    lx,
+    text,
+    _,
+  ) => {
+    @lexer.delegate(
+      email_header_lexer(options=lx.options),
+      mime_lexer(options=lx.options),
+      text,
+      needle=tk_comment,
+    )
+  })
 }
 
 ///|
@@ -91,7 +90,7 @@ let email_header_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2685, 8, Emit(tk_text_whitespace), None),
     r(8312, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "EmailHeaderLexer",
     ["root", "header"],
     rules,
@@ -111,7 +110,7 @@ let email_header_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 fn email_header_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     email_header_lexer_info,
     options,
     opts => email_header_lexer(options=opts),

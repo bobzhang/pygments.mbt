@@ -135,7 +135,7 @@ let dns_zone_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
     r(920, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DnsZoneLexer",
     [
       "root", "values", "simple-value", "nested", "multiple-simple-values", "include",
@@ -160,7 +160,7 @@ let dns_zone_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn dns_zone_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     dns_zone_lexer_info,
     options,
     opts => dns_zone_lexer(options=opts),

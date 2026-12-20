@@ -93,7 +93,7 @@ let fancy_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2523, 8, Emit(tk_literal_number_float), None),
     r(223, 8, Emit(tk_literal_number_integer), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FancyLexer",
     ["balanced-regex", "root"],
     rules,
@@ -111,14 +111,11 @@ let fancy_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FancyLexer` (Fancy).
 pub fn fancy_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    fancy_lexer_info,
-    options,
-    opts => fancy_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, fancy_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(fancy_lexer_info, options, opts => fancy_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, fancy_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -141,7 +138,7 @@ pub let ruby_console_lexer_info : @lexer.LexerInfo = {
 pub fn ruby_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     ruby_console_lexer_info,
     options,
     opts => ruby_console_lexer(options=opts),
@@ -453,7 +450,7 @@ let ruby_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1627, 24, Emit(tk_literal_string_regex), None),
     r(1628, 24, Emit(tk_literal_string_regex), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RubyLexer",
     [
       "root", "strings", "funcname", "classname", "defexpr", "in-intp", "string-intp",
@@ -518,18 +515,17 @@ let ruby_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RubyLexer` (Ruby).
 pub fn ruby_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    ruby_lexer_info,
-    options,
-    opts => ruby_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(
-        lx,
-        ruby_lexer_def.force(),
-        text,
-        stack,
-        callbacks=ruby_lexer_callbacks(lx),
-      )
-    },
-  )
+  @lexer.Lexer(ruby_lexer_info, options, opts => ruby_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => {
+    @lexer.run_regex(
+      lx,
+      ruby_lexer_def.force(),
+      text,
+      stack,
+      callbacks=ruby_lexer_callbacks(lx),
+    )
+  })
 }

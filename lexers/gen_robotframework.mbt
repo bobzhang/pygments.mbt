@@ -20,7 +20,7 @@ pub let robot_framework_lexer_info : @lexer.LexerInfo = {
 pub fn robot_framework_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     robot_framework_lexer_info,
     options,
     opts => robot_framework_lexer(options=opts),

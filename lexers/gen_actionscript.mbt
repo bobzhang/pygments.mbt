@@ -129,7 +129,7 @@ let action_script3_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 24, Emit(tk_operator), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ActionScript3Lexer",
     ["root", "funcparams", "type", "defval"],
     rules,
@@ -148,7 +148,7 @@ let action_script3_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn action_script3_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     action_script3_lexer_info,
     options,
     opts => action_script3_lexer(options=opts),
@@ -196,7 +196,7 @@ let action_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(92, 16, Emit(tk_literal_string_double), None),
     r(93, 16, Emit(tk_literal_string_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ActionScriptLexer",
     ["root"],
     rules,
@@ -210,7 +210,7 @@ let action_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn action_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     action_script_lexer_info,
     options,
     opts => action_script_lexer(options=opts),
@@ -266,7 +266,7 @@ let mxml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(315, 24, Emit(tk_literal_string), Some([Pop])),
     r(316, 24, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MxmlLexer",
     ["root", "comment", "tag", "attr"],
     rules,
@@ -278,12 +278,9 @@ let mxml_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MxmlLexer` (MXML).
 pub fn mxml_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    mxml_lexer_info,
-    options,
-    opts => mxml_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, mxml_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(mxml_lexer_info, options, opts => mxml_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, mxml_lexer_def.force(), text, stack))
 }

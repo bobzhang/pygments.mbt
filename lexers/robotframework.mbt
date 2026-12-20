@@ -335,7 +335,7 @@ priv struct RfCell {
 }
 
 ///|
-fn RfCell::new(
+fn RfCell::RfCell(
   kind : RfCellKind,
   template_setter? : (String) -> Unit,
   support_assign~ : Bool = true,
@@ -415,9 +415,9 @@ fn RfCell::setting_tokenize(
   if index == 0 {
     let normalized = rf_normalize(value)
     if keyword_settings.contains(normalized) {
-      self.custom = Some(RfCell::new(KeywordCall, support_assign=false))
+      self.custom = Some(RfCell(KeywordCall, support_assign=false))
     } else if import_settings.contains(normalized) {
-      self.custom = Some(RfCell::new(ImportSetting))
+      self.custom = Some(RfCell(ImportSetting))
     } else if !other_settings.contains(normalized) {
       return One(rf_error)
     }
@@ -507,10 +507,10 @@ priv struct RfTable {
 }
 
 ///|
-fn RfTable::new(kind : RfTableKind) -> RfTable {
+fn RfTable::RfTable(kind : RfTableKind) -> RfTable {
   let t : RfTable = {
     kind,
-    tokenizer: RfCell::new(Comment),
+    tokenizer: RfCell(Comment),
     prev_tokenizer: None,
     prev_values: [],
     test_template: None,
@@ -525,19 +525,19 @@ fn RfTable::new(kind : RfTableKind) -> RfTable {
 /// An instance of `_tokenizer_class`.
 fn RfTable::new_tokenizer(self : RfTable) -> RfCell {
   match self.kind {
-    Unknown => RfCell::new(Comment)
-    Variable => RfCell::new(Variable)
-    Setting => RfCell::new(Setting)
-    Keyword => RfCell::new(KeywordCall)
+    Unknown => RfCell(Comment)
+    Variable => RfCell(Variable)
+    Setting => RfCell(Setting)
+    Keyword => RfCell(KeywordCall)
     TestCase =>
       if self.test_template is Some(true) ||
         (
           self.default_template is Some(true) &&
           !(self.test_template is Some(false))
         ) {
-        RfCell::new(TemplatedKeywordCall)
+        RfCell(TemplatedKeywordCall)
       } else {
-        RfCell::new(KeywordCall)
+        RfCell(KeywordCall)
       }
   }
 }
@@ -568,10 +568,7 @@ fn RfTable::tokenize_value(
   match self.kind {
     Setting =>
       if index == 0 && rf_normalize(value) == "testtemplate" {
-        self.tokenizer = RfCell::new(
-          Setting,
-          template_setter?=self.template_setter,
-        )
+        self.tokenizer = RfCell(Setting, template_setter?=self.template_setter)
       }
     TestCase | Keyword => {
       if index == 0 {
@@ -588,17 +585,17 @@ fn RfTable::tokenize_value(
       if index == 1 && value.has_prefix("[") && value.has_suffix("]") {
         if self.kind is TestCase && rf_normalize(value) == "[template]" {
           self.test_template = Some(false)
-          self.tokenizer = RfCell::new(setting_class, template_setter=t => {
+          self.tokenizer = RfCell(setting_class, template_setter=t => {
             self.test_template = Some(rf_is_template_set(t))
           })
         } else {
-          self.tokenizer = RfCell::new(setting_class)
+          self.tokenizer = RfCell(setting_class)
         }
       }
       if index == 1 &&
         value.has_prefix(":") &&
         rf_normalize(value, remove=":") == "for" {
-        self.tokenizer = RfCell::new(ForLoop)
+        self.tokenizer = RfCell(ForLoop)
       }
       if index == 1 && (value == "" || value == "\\") {
         return [(value, rf_syntax)]
@@ -695,16 +692,16 @@ priv struct RfRows {
 }
 
 ///|
-fn RfRows::new() -> RfRows {
-  let testcases = RfTable::new(TestCase)
-  let settings = RfTable::new(Setting)
+fn RfRows::RfRows() -> RfRows {
+  let testcases = RfTable(TestCase)
+  let settings = RfTable(Setting)
   settings.template_setter = Some(t => {
     testcases.default_template = Some(rf_is_template_set(t))
   })
-  let variables = RfTable::new(Variable)
-  let keywords = RfTable::new(Keyword)
+  let variables = RfTable(Variable)
+  let keywords = RfTable(Keyword)
   {
-    table: RfTable::new(Unknown),
+    table: RfTable(Unknown),
     tables: Map::from_array([
       ("settings", settings),
       ("setting", settings),
@@ -740,7 +737,7 @@ fn RfRows::tokenize(
     } else if index == 0 && value.has_prefix("*") {
       self.table = self.tables
         .get(rf_normalize(value, remove="*"))
-        .unwrap_or(RfTable::new(Unknown))
+        .unwrap_or(RfTable(Unknown))
       heading = true
     }
     if commented {
@@ -768,7 +765,7 @@ fn robot_framework_lexer_tokenizer(
   _stack : Array[String],
 ) -> Array[@lexer.Token] raise {
   let text = @lexer.expand_tabs(text, 2)
-  let rows = RfRows::new()
+  let rows = RfRows()
   let out : Array[@lexer.Token] = []
   let mut index = 0
   for row in splitlines(text) {

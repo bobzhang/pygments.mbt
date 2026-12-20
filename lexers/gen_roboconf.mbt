@@ -26,7 +26,7 @@ let roboconf_graph_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6149, 10, Emit(tk_text), None),
     r(1915, 10, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RoboconfGraphLexer",
     ["root"],
     rules,
@@ -40,7 +40,7 @@ let roboconf_graph_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn roboconf_graph_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     roboconf_graph_lexer_info,
     options,
     opts => roboconf_graph_lexer(options=opts),
@@ -76,7 +76,7 @@ let roboconf_instances_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =
     r(6149, 10, Emit(tk_text), None),
     r(1915, 10, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RoboconfInstancesLexer",
     ["root"],
     rules,
@@ -90,7 +90,7 @@ let roboconf_instances_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() =
 pub fn roboconf_instances_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     roboconf_instances_lexer_info,
     options,
     opts => roboconf_instances_lexer(options=opts),

@@ -150,7 +150,7 @@ let devicetree_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1961, 8, Emit(tk_literal_number_hex), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "DevicetreeLexer",
     [
       "macro", "whitespace", "statements", "root", "statement", "node", "string",
@@ -179,7 +179,7 @@ let devicetree_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn devicetree_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     devicetree_lexer_info,
     options,
     opts => devicetree_lexer(options=opts),

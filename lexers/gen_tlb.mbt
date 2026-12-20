@@ -33,7 +33,7 @@ let tlb_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TlbLexer",
     ["root", "comments", "comment"],
     rules,
@@ -45,7 +45,7 @@ let tlb_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TlbLexer` (Tl-b).
 pub fn tlb_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(tlb_lexer_info, options, opts => tlb_lexer(options=opts), (
+  @lexer.Lexer(tlb_lexer_info, options, opts => tlb_lexer(options=opts), (
     lx,
     text,
     stack,

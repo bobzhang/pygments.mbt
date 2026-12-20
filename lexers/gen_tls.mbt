@@ -30,7 +30,7 @@ let tls_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1158, 24, Emit(tk_punctuation), None),
     r(1025, 24, Emit(tk_name_other), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TlsLexer",
     ["root"],
     rules,
@@ -42,7 +42,7 @@ let tls_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TlsLexer` (TLS Presentation Language).
 pub fn tls_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(tls_lexer_info, options, opts => tls_lexer(options=opts), (
+  @lexer.Lexer(tls_lexer_info, options, opts => tls_lexer(options=opts), (
     lx,
     text,
     stack,

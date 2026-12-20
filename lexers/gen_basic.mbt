@@ -70,7 +70,7 @@ let bbc_basic_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
     r(264, 8, Emit(tk_error), Some([Push("root")])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BBCBasicLexer",
     ["root", "code", "string"],
     rules,
@@ -88,7 +88,7 @@ let bbc_basic_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn bbc_basic_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     bbc_basic_lexer_info,
     options,
     opts => bbc_basic_lexer(options=opts),
@@ -223,7 +223,7 @@ let blitz_basic_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(900, 10, Emit(tk_literal_string_double), Some([Pop])),
     r(607, 10, Emit(tk_literal_string_double), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BlitzBasicLexer",
     ["root", "string"],
     rules,
@@ -243,7 +243,7 @@ let blitz_basic_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn blitz_basic_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     blitz_basic_lexer_info,
     options,
     opts => blitz_basic_lexer(options=opts),
@@ -364,7 +364,7 @@ let blitz_max_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(900, 10, Emit(tk_literal_string_double), Some([Pop])),
     r(920, 10, Emit(tk_literal_string_double), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BlitzMaxLexer",
     ["root", "string"],
     rules,
@@ -384,7 +384,7 @@ let blitz_max_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn blitz_max_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     blitz_max_lexer_info,
     options,
     opts => blitz_max_lexer(options=opts),
@@ -424,7 +424,7 @@ let cbm_basic_v2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1166, 2, Emit(tk_punctuation), None),
     r(1167, 2, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CbmBasicV2Lexer",
     ["root"],
     rules,
@@ -438,7 +438,7 @@ let cbm_basic_v2_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn cbm_basic_v2_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     cbm_basic_v2_lexer_info,
     options,
     opts => cbm_basic_v2_lexer(options=opts),
@@ -563,7 +563,7 @@ let monkey_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 8, Emit(tk_comment_multiline), None),
     r(855, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MonkeyLexer",
     ["root", "funcname", "classname", "variables", "string", "comment"],
     rules,
@@ -585,14 +585,11 @@ let monkey_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MonkeyLexer` (Monkey).
 pub fn monkey_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    monkey_lexer_info,
-    options,
-    opts => monkey_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, monkey_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(monkey_lexer_info, options, opts => monkey_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, monkey_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -729,7 +726,7 @@ let q_basic_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(589, 8, Emit(tk_punctuation), None),
     r(5900, 8, Emit(tk_name_variable_global), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "QBasicLexer",
     [
       "root", "declarations", "functions", "metacommands", "operators", "statements",
@@ -755,7 +752,7 @@ let q_basic_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `QBasicLexer` (QBasic).
 pub fn q_basic_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     q_basic_lexer_info,
     options,
     opts => q_basic_lexer(options=opts),
@@ -912,7 +909,7 @@ let vb_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 2, Emit(tk_literal_string_double), Some([Pop])),
     r(264, 2, Emit(tk_error), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VBScriptLexer",
     ["root", "dim_more", "string"],
     rules,
@@ -933,7 +930,7 @@ let vb_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn vb_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     vb_script_lexer_info,
     options,
     opts => vb_script_lexer(options=opts),

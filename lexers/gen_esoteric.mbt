@@ -21,20 +21,17 @@ let aheui_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(242, 8, Emit(tk_operator), None),
     r(76, 8, Emit(tk_comment), None),
   ]
-  @lexer.RegexDef::new("AheuiLexer", ["root"], rules, [[0, 1]], extended=false)
+  @lexer.RegexDef("AheuiLexer", ["root"], rules, [[0, 1]], extended=false)
 })
 
 ///|
 /// Creates a `AheuiLexer` (Aheui).
 pub fn aheui_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    aheui_lexer_info,
-    options,
-    opts => aheui_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, aheui_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(aheui_lexer_info, options, opts => aheui_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, aheui_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -68,7 +65,7 @@ let befunge_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(834, 8, Emit(tk_comment), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BefungeLexer",
     ["root"],
     rules,
@@ -80,7 +77,7 @@ let befunge_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BefungeLexer` (Befunge).
 pub fn befunge_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     befunge_lexer_info,
     options,
     opts => befunge_lexer(options=opts),
@@ -117,7 +114,7 @@ let brainfuck_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(144, 8, Emit(tk_keyword), Some([Dup])),
     r(151, 8, Emit(tk_keyword), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BrainfuckLexer",
     ["common", "root", "loop"],
     rules,
@@ -131,7 +128,7 @@ let brainfuck_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn brainfuck_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     brainfuck_lexer_info,
     options,
     opts => brainfuck_lexer(options=opts),
@@ -205,7 +202,7 @@ let c_amk_es_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1006, 8, Emit(tk_name_builtin), None),
     r(274, 8, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CAmkESLexer",
     ["root"],
     rules,
@@ -219,7 +216,7 @@ let c_amk_es_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn c_amk_es_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     c_amk_es_lexer_info,
     options,
     opts => c_amk_es_lexer(options=opts),
@@ -271,7 +268,7 @@ let cap_dl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1134, 8, Emit(tk_literal_number), None),
     r(1135, 8, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CapDLLexer",
     ["root"],
     rules,
@@ -283,14 +280,11 @@ let cap_dl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CapDLLexer` (CapDL).
 pub fn cap_dl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cap_dl_lexer_info,
-    options,
-    opts => cap_dl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cap_dl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cap_dl_lexer_info, options, opts => cap_dl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cap_dl_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -321,7 +315,7 @@ let redcode_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6083, 8, Emit(tk_punctuation), None),
     r(382, 8, Emit(tk_literal_number_integer), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RedcodeLexer",
     ["root"],
     rules,
@@ -333,7 +327,7 @@ let redcode_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RedcodeLexer` (Redcode).
 pub fn redcode_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     redcode_lexer_info,
     options,
     opts => redcode_lexer(options=opts),

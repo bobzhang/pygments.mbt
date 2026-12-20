@@ -20,7 +20,7 @@ pub let r_console_lexer_info : @lexer.LexerInfo = {
 pub fn r_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     r_console_lexer_info,
     options,
     opts => r_console_lexer(options=opts),
@@ -55,7 +55,7 @@ let rd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6028, 8, Emit(tk_text), None),
     r(76, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RdLexer",
     ["root"],
     rules,
@@ -67,7 +67,7 @@ let rd_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RdLexer` (Rd).
 pub fn rd_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(rd_lexer_info, options, opts => rd_lexer(options=opts), (
+  @lexer.Lexer(rd_lexer_info, options, opts => rd_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -114,7 +114,7 @@ let s_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6336, 8, Emit(tk_literal_string), Some([Pop])),
     r(3683, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SLexer",
     [
       "comments", "valid_name", "function_name", "punctuation", "keywords", "operators",
@@ -142,7 +142,7 @@ let s_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SLexer` (S).
 pub fn s_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(s_lexer_info, options, opts => s_lexer(options=opts), (
+  @lexer.Lexer(s_lexer_info, options, opts => s_lexer(options=opts), (
     lx,
     text,
     stack,

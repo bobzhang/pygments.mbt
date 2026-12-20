@@ -39,7 +39,7 @@ let gsql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2785, 10, Emit(tk_operator), None),
     r(2786, 10, Emit(tk_operator), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GSQLLexer",
     [
       "root", "comment", "keywords", "clauses", "accums", "relations", "strings",
@@ -65,12 +65,9 @@ let gsql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GSQLLexer` (GSQL).
 pub fn gsql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    gsql_lexer_info,
-    options,
-    opts => gsql_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, gsql_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(gsql_lexer_info, options, opts => gsql_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, gsql_lexer_def.force(), text, stack))
 }

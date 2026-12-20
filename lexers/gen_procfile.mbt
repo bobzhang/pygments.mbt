@@ -36,7 +36,7 @@ let procfile_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(5730, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ProcfileLexer",
     ["root"],
     rules,
@@ -50,7 +50,7 @@ let procfile_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn procfile_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     procfile_lexer_info,
     options,
     opts => procfile_lexer(options=opts),

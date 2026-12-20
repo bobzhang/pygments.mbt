@@ -153,7 +153,7 @@ let felix_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2607, 8, Emit(tk_keyword), None),
     r(274, 8, Emit(tk_name), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FelixLexer",
     [
       "root", "whitespace", "comment", "operators", "stringescape", "tdqs", "strings",
@@ -196,12 +196,9 @@ let felix_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FelixLexer` (Felix).
 pub fn felix_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    felix_lexer_info,
-    options,
-    opts => felix_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, felix_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(felix_lexer_info, options, opts => felix_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, felix_lexer_def.force(), text, stack))
 }

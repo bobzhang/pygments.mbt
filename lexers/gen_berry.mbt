@@ -68,7 +68,7 @@ let berry_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(849, 8, Emit(tk_literal_string_double), Some([Pop])),
     r(850, 8, Emit(tk_literal_string_single), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BerryLexer",
     [
       "root", "whitespace", "numbers", "keywords", "expr", "controls", "builtins",
@@ -98,12 +98,9 @@ let berry_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BerryLexer` (Berry).
 pub fn berry_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    berry_lexer_info,
-    options,
-    opts => berry_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, berry_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(berry_lexer_info, options, opts => berry_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, berry_lexer_def.force(), text, stack))
 }

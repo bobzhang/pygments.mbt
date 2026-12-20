@@ -40,7 +40,7 @@ let teal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7128, 8, Emit(tk_literal_string), None),
     r(173, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TealLexer",
     ["root", "whitespace", "function-args", "string"],
     rules,
@@ -52,12 +52,9 @@ let teal_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TealLexer` (teal).
 pub fn teal_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    teal_lexer_info,
-    options,
-    opts => teal_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, teal_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(teal_lexer_info, options, opts => teal_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, teal_lexer_def.force(), text, stack))
 }

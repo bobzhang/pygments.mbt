@@ -125,7 +125,7 @@ let system_verilog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 8, Emit(tk_text_whitespace), Some([Pop])),
     r(6866, 8, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SystemVerilogLexer",
     ["root", "string", "macro", "import"],
     rules,
@@ -147,7 +147,7 @@ let system_verilog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn system_verilog_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     system_verilog_lexer_info,
     options,
     opts => system_verilog_lexer(options=opts),
@@ -244,7 +244,7 @@ let verilog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(264, 8, Emit(tk_text_whitespace), Some([Pop])),
     r(6866, 8, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VerilogLexer",
     ["root", "string", "macro", "import"],
     rules,
@@ -264,7 +264,7 @@ let verilog_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `VerilogLexer` (verilog).
 pub fn verilog_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     verilog_lexer_info,
     options,
     opts => verilog_lexer(options=opts),
@@ -402,7 +402,7 @@ let vhdl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(0, 10, Emit(tk_text_whitespace), None),
     r(139, 10, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VhdlLexer",
     ["root", "types", "keywords", "numbers", "endblock"],
     rules,
@@ -423,12 +423,9 @@ let vhdl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `VhdlLexer` (vhdl).
 pub fn vhdl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    vhdl_lexer_info,
-    options,
-    opts => vhdl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, vhdl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(vhdl_lexer_info, options, opts => vhdl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, vhdl_lexer_def.force(), text, stack))
 }

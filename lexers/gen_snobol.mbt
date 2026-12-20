@@ -46,7 +46,7 @@ let snobol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(1915, 8, Emit(tk_literal_string_heredoc), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SnobolLexer",
     ["root", "statement", "goto", "heredoc"],
     rules,
@@ -63,12 +63,9 @@ let snobol_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SnobolLexer` (Snobol).
 pub fn snobol_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    snobol_lexer_info,
-    options,
-    opts => snobol_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, snobol_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(snobol_lexer_info, options, opts => snobol_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, snobol_lexer_def.force(), text, stack))
 }

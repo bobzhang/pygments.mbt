@@ -152,7 +152,7 @@ let typst_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7377, 8, Emit(tk_punctuation), Some([Pop])),
     r(264, 8, Emit(tk_text_whitespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TypstLexer",
     ["root", "markup", "comment", "into_code", "math", "code", "inline_code"],
     rules,
@@ -187,7 +187,7 @@ let typst_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TypstLexer` (Typst).
 pub fn typst_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     typst_lexer_info,
     options,
     opts => typst_lexer(options=opts),

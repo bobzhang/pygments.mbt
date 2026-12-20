@@ -87,7 +87,7 @@ let j_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2862, 8, Emit(tk_literal_string), None),
     r(224, 8, Emit(tk_literal_string), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JLexer",
     [
       "root", "numbers", "comment", "explicitDefinition", "nounDefinition", "parentheses",
@@ -120,7 +120,7 @@ let j_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JLexer` (J).
 pub fn j_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(j_lexer_info, options, opts => j_lexer(options=opts), (
+  @lexer.Lexer(j_lexer_info, options, opts => j_lexer(options=opts), (
     lx,
     text,
     stack,

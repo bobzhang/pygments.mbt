@@ -49,7 +49,7 @@ let wren_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7938, 24, Emit(tk_literal_string), None),
     r(96, 24, Emit(tk_literal_string_interpol), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WrenLexer",
     ["root", "comment", "string", "interpolation"],
     rules,
@@ -66,12 +66,9 @@ let wren_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `WrenLexer` (Wren).
 pub fn wren_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    wren_lexer_info,
-    options,
-    opts => wren_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, wren_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(wren_lexer_info, options, opts => wren_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, wren_lexer_def.force(), text, stack))
 }

@@ -50,7 +50,7 @@ let table_gen_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       Some([Pop]),
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TableGenLexer",
     ["root", "comment", "strings", "dqs", "codeblock"],
     rules,
@@ -70,7 +70,7 @@ let table_gen_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn table_gen_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     table_gen_lexer_info,
     options,
     opts => table_gen_lexer(options=opts),

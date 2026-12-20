@@ -65,7 +65,7 @@ test "search skips impossible starts and handles surrogate pairs" {
 test "search budget covers the whole scan" {
   let re = @regex.compile("(a*)*b")
   let text = "x" + "a".repeat(30)
-  try re.search(text, budget=@regex.Budget::new(100000)) catch {
+  try re.search(text, budget=@regex.Budget(100000)) catch {
     BudgetExceeded(..) => ()
     e => fail("unexpected \{Repr(e)}")
   } noraise {
@@ -73,13 +73,13 @@ test "search budget covers the whole scan" {
   }
   // positions ruled out by the prefilter are charged one step each
   let lit = @regex.compile("z")
-  try lit.search("y".repeat(1000), budget=@regex.Budget::new(500)) catch {
+  try lit.search("y".repeat(1000), budget=@regex.Budget(500)) catch {
     BudgetExceeded(..) => ()
     e => fail("unexpected \{Repr(e)}")
   } noraise {
     _ => fail("expected budget exhaustion")
   }
-  let budget = @regex.Budget::new(5000)
+  let budget = @regex.Budget(5000)
   debug_inspect(
     lit.search("y".repeat(1000) + "z", budget~) is Some(_),
     content="true",

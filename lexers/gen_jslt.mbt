@@ -51,7 +51,7 @@ let jslt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
     r(583, 8, Emit(tk_literal_string_escape), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JSLTLexer",
     [
       "root", "import-path", "whitespace", "_tmp_0", "import-alias", "_tmp_1", "constant",
@@ -83,12 +83,9 @@ let jslt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JSLTLexer` (JSLT).
 pub fn jslt_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    jslt_lexer_info,
-    options,
-    opts => jslt_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, jslt_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(jslt_lexer_info, options, opts => jslt_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, jslt_lexer_def.force(), text, stack))
 }

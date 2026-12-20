@@ -155,7 +155,7 @@ let hexdump_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(326, 8, Emit(tk_text_whitespace), None),
     r(3153, 8, Emit(tk_punctuation), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HexdumpLexer",
     [
       "root", "offset", "offset-mode", "piped-strings", "bracket-strings", "nonpiped-strings",
@@ -176,7 +176,7 @@ let hexdump_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HexdumpLexer` (Hexdump).
 pub fn hexdump_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     hexdump_lexer_info,
     options,
     opts => hexdump_lexer(options=opts),

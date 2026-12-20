@@ -88,7 +88,7 @@ let sh_ex_c_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6555, 8, Emit(tk_operator), Some([Pop, Pop])),
     r(98, 0, Nop, Some([Pop, Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ShExCLexer",
     [
       "root", "triple-double-quoted-string", "single-double-quoted-string", "triple-single-quoted-string",
@@ -111,7 +111,7 @@ let sh_ex_c_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ShExCLexer` (ShExC).
 pub fn sh_ex_c_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     sh_ex_c_lexer_info,
     options,
     opts => sh_ex_c_lexer(options=opts),
@@ -211,7 +211,7 @@ let sparql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6555, 8, Emit(tk_operator), Some([Pop, Pop])),
     r(98, 0, Nop, Some([Pop, Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SparqlLexer",
     [
       "root", "triple-double-quoted-string", "single-double-quoted-string", "triple-single-quoted-string",
@@ -234,14 +234,11 @@ let sparql_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SparqlLexer` (SPARQL).
 pub fn sparql_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    sparql_lexer_info,
-    options,
-    opts => sparql_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, sparql_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(sparql_lexer_info, options, opts => sparql_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, sparql_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -368,7 +365,7 @@ let turtle_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     ),
     r(98, 0, Nop, Some([Pop, Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TurtleLexer",
     [
       "root", "triple-double-quoted-string", "single-double-quoted-string", "triple-single-quoted-string",
@@ -391,12 +388,9 @@ let turtle_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TurtleLexer` (Turtle).
 pub fn turtle_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    turtle_lexer_info,
-    options,
-    opts => turtle_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, turtle_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(turtle_lexer_info, options, opts => turtle_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, turtle_lexer_def.force(), text, stack))
 }

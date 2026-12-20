@@ -54,7 +54,7 @@ let wgsl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(524, 8, Emit(tk_comment_multiline), Some([Pop])),
     r(525, 8, Emit(tk_comment_multiline), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "WgslLexer",
     ["blankspace", "comments", "attribute", "root", "block_comment"],
     rules,
@@ -75,12 +75,9 @@ let wgsl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `WgslLexer` (WebGPU Shading Language).
 pub fn wgsl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    wgsl_lexer_info,
-    options,
-    opts => wgsl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, wgsl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(wgsl_lexer_info, options, opts => wgsl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, wgsl_lexer_def.force(), text, stack))
 }

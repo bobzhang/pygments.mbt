@@ -95,7 +95,7 @@ let vyper_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(173, 8, Emit(tk_literal_string_double), Some([Pop])),
     r(583, 8, Emit(tk_literal_string_escape), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VyperLexer",
     ["root", "multiline-comment", "single-string", "double-string"],
     rules,
@@ -115,12 +115,9 @@ let vyper_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `VyperLexer` (Vyper).
 pub fn vyper_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    vyper_lexer_info,
-    options,
-    opts => vyper_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, vyper_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(vyper_lexer_info, options, opts => vyper_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, vyper_lexer_def.force(), text, stack))
 }

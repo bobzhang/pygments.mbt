@@ -20,7 +20,7 @@ pub let julia_console_lexer_info : @lexer.LexerInfo = {
 pub fn julia_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     julia_console_lexer_info,
     options,
     opts => julia_console_lexer(options=opts),
@@ -282,7 +282,7 @@ let julia_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3765, 8, Emit(tk_literal_string_backtick), None),
     r(76, 8, Emit(tk_literal_string_backtick), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "JuliaLexer",
     [
       "root", "blockcomment", "curly", "tqrawstring", "rawstring", "interp", "in-intp",
@@ -323,12 +323,9 @@ let julia_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `JuliaLexer` (Julia).
 pub fn julia_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    julia_lexer_info,
-    options,
-    opts => julia_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, julia_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(julia_lexer_info, options, opts => julia_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, julia_lexer_def.force(), text, stack))
 }

@@ -63,7 +63,7 @@ pub struct Rule {
 ///|
 /// Creates a rule. `transition` is `None` when the rule does not change
 /// the state stack.
-pub fn Rule::new(
+pub fn Rule::Rule(
   pattern : String,
   flags : Int32,
   action : Action,
@@ -160,7 +160,7 @@ fn py_index(text : String, pos : Int32) -> Int32 {
 
 ///|
 /// Builds a definition from rules and, per state, the indices of its rules.
-pub fn RegexDef::new(
+pub fn RegexDef::RegexDef(
   name : String,
   state_names : Array[String],
   rules : Array[Rule],
@@ -451,7 +451,7 @@ pub fn run_context(ctx : Ctx) -> Unit raise {
 
 ///|
 /// Creates a context for `run_context`, e.g. to pre-set the position or stack.
-pub fn Ctx::new(
+pub fn Ctx::Ctx(
   lexer : Lexer,
   def : RegexDef,
   text : String,

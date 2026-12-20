@@ -67,7 +67,7 @@ let boo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(274, 8, Emit(tk_name_class), Some([Pop])),
     r(975, 8, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "BooLexer",
     ["root", "comment", "funcname", "classname", "namespace"],
     rules,
@@ -88,7 +88,7 @@ let boo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `BooLexer` (Boo).
 pub fn boo_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(boo_lexer_info, options, opts => boo_lexer(options=opts), (
+  @lexer.Lexer(boo_lexer_info, options, opts => boo_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -115,7 +115,7 @@ pub let c_sharp_aspx_lexer_info : @lexer.LexerInfo = {
 pub fn c_sharp_aspx_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     c_sharp_aspx_lexer_info,
     options,
     opts => c_sharp_aspx_lexer(options=opts),
@@ -230,7 +230,7 @@ let c_sharp_lexer_def_none : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1083, 24, Emit(tk_text), Some([Pop])),
     r(1084, 24, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CSharpLexer",
     ["root", "numbers", "numbers_float", "numbers_int", "class", "namespace"],
     rules,
@@ -334,7 +334,7 @@ let c_sharp_lexer_def_basic : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1083, 24, Emit(tk_text), Some([Pop])),
     r(1087, 24, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CSharpLexer",
     ["root", "numbers", "numbers_float", "numbers_int", "class", "namespace"],
     rules,
@@ -438,7 +438,7 @@ let c_sharp_lexer_def_full : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1083, 24, Emit(tk_text), Some([Pop])),
     r(1090, 24, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CSharpLexer",
     ["root", "numbers", "numbers_float", "numbers_int", "class", "namespace"],
     rules,
@@ -467,7 +467,7 @@ let c_sharp_lexer_variants : Array[(String, @lazy.Lazy[@lexer.RegexDef])] = [
 ///|
 /// Creates a `CSharpLexer` (C#).
 pub fn c_sharp_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     c_sharp_lexer_info,
     options,
     opts => c_sharp_lexer(options=opts),
@@ -610,7 +610,7 @@ let f_sharp_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2408, 8, Emit(tk_literal_string), Some([Pop])),
     r(173, 8, Emit(tk_literal_string), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "FSharpLexer",
     ["escape-sequence", "root", "dotted", "comment", "string", "lstring", "tqs"],
     rules,
@@ -633,7 +633,7 @@ let f_sharp_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `FSharpLexer` (F#).
 pub fn f_sharp_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     f_sharp_lexer_info,
     options,
     opts => f_sharp_lexer(options=opts),
@@ -804,7 +804,7 @@ let nemerle_lexer_def_none : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 24, Emit(tk_punctuation), Some([Dup])),
     r(96, 24, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NemerleLexer",
     [
       "root", "class", "preproc", "namespace", "splice-string", "splice-string2",
@@ -974,7 +974,7 @@ let nemerle_lexer_def_basic : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 24, Emit(tk_punctuation), Some([Dup])),
     r(96, 24, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NemerleLexer",
     [
       "root", "class", "preproc", "namespace", "splice-string", "splice-string2",
@@ -1144,7 +1144,7 @@ let nemerle_lexer_def_full : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 24, Emit(tk_punctuation), Some([Dup])),
     r(96, 24, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NemerleLexer",
     [
       "root", "class", "preproc", "namespace", "splice-string", "splice-string2",
@@ -1178,7 +1178,7 @@ let nemerle_lexer_variants : Array[(String, @lazy.Lazy[@lexer.RegexDef])] = [
 ///|
 /// Creates a `NemerleLexer` (Nemerle).
 pub fn nemerle_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     nemerle_lexer_info,
     options,
     opts => nemerle_lexer(options=opts),
@@ -1206,7 +1206,7 @@ pub let vb_net_aspx_lexer_info : @lexer.LexerInfo = {
 pub fn vb_net_aspx_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     vb_net_aspx_lexer_info,
     options,
     opts => vb_net_aspx_lexer(options=opts),
@@ -1306,7 +1306,7 @@ let vb_net_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(7605, 10, Emit(tk_keyword), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VbNetLexer",
     ["root", "string", "dim", "funcname", "classname", "namespace", "end"],
     rules,
@@ -1329,14 +1329,11 @@ let vb_net_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `VbNetLexer` (VB.net).
 pub fn vb_net_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    vb_net_lexer_info,
-    options,
-    opts => vb_net_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, vb_net_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(vb_net_lexer_info, options, opts => vb_net_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, vb_net_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -1457,7 +1454,7 @@ let xpp_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1083, 8, Emit(tk_text), Some([Pop])),
     r(8113, 8, Emit(tk_name_namespace), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "XppLexer",
     ["root", "class", "namespace"],
     rules,
@@ -1476,7 +1473,7 @@ let xpp_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `XppLexer` (X++).
 pub fn xpp_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(xpp_lexer_info, options, opts => xpp_lexer(options=opts), (
+  @lexer.Lexer(xpp_lexer_info, options, opts => xpp_lexer(options=opts), (
     lx,
     text,
     stack,
@@ -1520,7 +1517,7 @@ let generic_aspx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(2056, 16, Using(Other(opts => xml_lexer(options=opts)), None, []), None),
     r(855, 16, Using(Other(opts => xml_lexer(options=opts)), None, []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GenericAspxLexer",
     ["root"],
     rules,
@@ -1534,7 +1531,7 @@ let generic_aspx_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 fn generic_aspx_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     generic_aspx_lexer_info,
     options,
     opts => generic_aspx_lexer(options=opts),

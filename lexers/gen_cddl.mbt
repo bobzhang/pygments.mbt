@@ -84,7 +84,7 @@ let cddl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(583, 8, Emit(tk_literal_string_escape), None),
     r(1031, 8, Emit(tk_literal_string_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "CddlLexer",
     ["commentsandwhitespace", "root", "bstrb64url", "bstrh", "bstr"],
     rules,
@@ -105,12 +105,9 @@ let cddl_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `CddlLexer` (CDDL).
 pub fn cddl_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    cddl_lexer_info,
-    options,
-    opts => cddl_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, cddl_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(cddl_lexer_info, options, opts => cddl_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, cddl_lexer_def.force(), text, stack))
 }

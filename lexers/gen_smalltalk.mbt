@@ -64,7 +64,7 @@ let newspeak_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5003, 8, Emit(tk_literal_string_symbol), None),
     r(5004, 8, Emit(tk_literal_string_symbol), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NewspeakLexer",
     ["root", "expressionstat", "whitespace", "literals"],
     rules,
@@ -86,7 +86,7 @@ let newspeak_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn newspeak_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     newspeak_lexer_info,
     options,
     opts => newspeak_lexer(options=opts),
@@ -256,7 +256,7 @@ let smalltalk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6643, 8, Emit(tk_text), None),
     r(6644, 8, Emit(tk_text), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SmalltalkLexer",
     [
       "root", "squeak fileout", "whitespaces", "method definition", "objects", "literals",
@@ -288,7 +288,7 @@ let smalltalk_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn smalltalk_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     smalltalk_lexer_info,
     options,
     opts => smalltalk_lexer(options=opts),

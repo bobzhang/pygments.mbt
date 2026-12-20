@@ -66,7 +66,7 @@ let monte_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4251, 8, Emit(tk_text_whitespace), None),
     r(4817, 8, Emit(tk_name_variable), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "MonteLexer",
     [
       "root", "char", "charEnd", "interface", "method", "string", "ql", "qlNest",
@@ -106,12 +106,9 @@ let monte_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `MonteLexer` (Monte).
 pub fn monte_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    monte_lexer_info,
-    options,
-    opts => monte_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, monte_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(monte_lexer_info, options, opts => monte_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, monte_lexer_def.force(), text, stack))
 }

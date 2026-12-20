@@ -49,7 +49,7 @@ let py_py_log_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(333, 8, Emit(tk_punctuation), None),
     r(223, 8, Emit(tk_literal_number), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "PyPyLogLexer",
     ["root", "extra-stuff", "jit-log", "jit-backend-counts"],
     rules,
@@ -68,7 +68,7 @@ let py_py_log_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn py_py_log_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     py_py_log_lexer_info,
     options,
     opts => py_py_log_lexer(options=opts),
@@ -106,7 +106,7 @@ let vc_tree_status_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(502, 8, Emit(tk_text), None),
     r(0, 8, Emit(tk_text_whitespace), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "VCTreeStatusLexer",
     ["root"],
     rules,
@@ -120,7 +120,7 @@ let vc_tree_status_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn vc_tree_status_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     vc_tree_status_lexer_info,
     options,
     opts => vc_tree_status_lexer(options=opts),

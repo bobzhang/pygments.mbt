@@ -246,7 +246,7 @@ let elpi_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(138, 8, Emit(tk_punctuation), Some([Dup])),
     r(96, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ElpiLexer",
     [
       "root", "elpi", "_elpi-comment", "elpi-indexing-expr", "elpi-type", "elpi-chr-rule-start",
@@ -300,12 +300,9 @@ let elpi_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ElpiLexer` (Elpi).
 pub fn elpi_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    elpi_lexer_info,
-    options,
-    opts => elpi_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, elpi_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(elpi_lexer_info, options, opts => elpi_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, elpi_lexer_def.force(), text, stack))
 }

@@ -71,7 +71,7 @@ let isabelle_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(200, 8, Emit(tk_literal_string_other), None),
     r(729, 8, Emit(tk_literal_string_other), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "IsabelleLexer",
     ["root", "comment", "cartouche", "string", "fact"],
     rules,
@@ -94,7 +94,7 @@ let isabelle_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn isabelle_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     isabelle_lexer_info,
     options,
     opts => isabelle_lexer(options=opts),
@@ -187,7 +187,7 @@ let rocq_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(6169, 0, Emit(tk_name), Some([Pop])),
     r(98, 0, Nop, Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "RocqLexer",
     ["root", "set-options", "sn-notation", "comment", "string", "dotted"],
     rules,
@@ -209,12 +209,9 @@ let rocq_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `RocqLexer` (Rocq Prover).
 pub fn rocq_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    rocq_lexer_info,
-    options,
-    opts => rocq_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, rocq_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(rocq_lexer_info, options, opts => rocq_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, rocq_lexer_def.force(), text, stack))
 }

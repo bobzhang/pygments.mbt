@@ -51,7 +51,7 @@ let gettext_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
       None,
     ),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GettextLexer",
     ["root"],
     rules,
@@ -63,7 +63,7 @@ let gettext_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `GettextLexer` (Gettext Catalog).
 pub fn gettext_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     gettext_lexer_info,
     options,
     opts => gettext_lexer(options=opts),
@@ -126,7 +126,7 @@ let http_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3202, 16, Emit(tk_text), Some([Push("content")])),
     r(855, 16, Call("HttpLexer.content_callback", []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "HttpLexer",
     ["root", "headers", "content"],
     rules,
@@ -138,7 +138,7 @@ let http_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `HttpLexer` (HTTP).
 pub fn http_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     http_lexer_info,
     options,
     opts => http_lexer(options=opts),
@@ -197,7 +197,7 @@ let irc_logs_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(3474, 72, Emit(tk_name_attribute), None),
     r(1915, 72, Emit(tk_text), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "IrcLogsLexer",
     ["root", "msg"],
     rules,
@@ -211,7 +211,7 @@ let irc_logs_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn irc_logs_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     irc_logs_lexer_info,
     options,
     opts => irc_logs_lexer(options=opts),
@@ -257,7 +257,7 @@ let kernel_log_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(1941, 8, Emit(tk_generic_strong), Some([Pop])),
     r(1941, 8, Emit(tk_generic_error), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "KernelLogLexer",
     ["root", "unknown", "base", "debug", "info", "warn", "error"],
     rules,
@@ -279,7 +279,7 @@ let kernel_log_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn kernel_log_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     kernel_log_lexer_info,
     options,
     opts => kernel_log_lexer(options=opts),
@@ -378,7 +378,7 @@ let notmuch_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(5112, 8, Emit(tk_comment), None),
     r(5113, 24, Call("NotmuchLexer._highlight_code", []), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "NotmuchLexer",
     ["root", "message-attr", "message", "header", "body", "part-attr", "part"],
     rules,
@@ -398,7 +398,7 @@ let notmuch_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `NotmuchLexer` (Notmuch).
 pub fn notmuch_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     notmuch_lexer_info,
     options,
     opts => notmuch_lexer(options=opts),
@@ -467,7 +467,7 @@ let todotxt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(502, 8, Emit(tk_text), None),
     r(0, 8, Emit(tk_text), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "TodotxtLexer",
     ["root", "complete", "incomplete"],
     rules,
@@ -479,7 +479,7 @@ let todotxt_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `TodotxtLexer` (Todotxt).
 pub fn todotxt_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     todotxt_lexer_info,
     options,
     opts => todotxt_lexer(options=opts),

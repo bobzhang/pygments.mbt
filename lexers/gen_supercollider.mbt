@@ -43,7 +43,7 @@ let super_collider_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(92, 24, Emit(tk_literal_string_double), None),
     r(93, 24, Emit(tk_literal_string_single), None),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SuperColliderLexer",
     ["commentsandwhitespace", "slashstartsregex", "badregex", "root"],
     rules,
@@ -62,7 +62,7 @@ let super_collider_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn super_collider_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     super_collider_lexer_info,
     options,
     opts => super_collider_lexer(options=opts),

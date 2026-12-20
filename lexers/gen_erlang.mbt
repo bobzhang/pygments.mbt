@@ -20,7 +20,7 @@ pub let elixir_console_lexer_info : @lexer.LexerInfo = {
 pub fn elixir_console_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     elixir_console_lexer_info,
     options,
     opts => elixir_console_lexer(options=opts),
@@ -290,7 +290,7 @@ let elixir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(583, 8, Emit(tk_literal_string_other), None),
     r(2244, 8, Emit(tk_literal_string_other), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ElixirLexer",
     [
       "root", "sigils", "heredoc_double", "heredoc_interpol", "escapes", "interpol",
@@ -372,7 +372,7 @@ let elixir_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ElixirLexer` (Elixir).
 pub fn elixir_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     elixir_lexer_info,
     options,
     opts => elixir_lexer(options=opts),
@@ -464,7 +464,7 @@ let erlang_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(100, 8, Emit(tk_punctuation), Some([Pop])),
     r(2218, 8, Emit(tk_punctuation), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "ErlangLexer",
     ["root", "string", "directive", "map_key", "map_val"],
     rules,
@@ -491,14 +491,11 @@ let erlang_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `ErlangLexer` (Erlang).
 pub fn erlang_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
-    erlang_lexer_info,
-    options,
-    opts => erlang_lexer(options=opts),
-    (lx, text, stack) => {
-      @lexer.run_regex(lx, erlang_lexer_def.force(), text, stack)
-    },
-  )
+  @lexer.Lexer(erlang_lexer_info, options, opts => erlang_lexer(options=opts), (
+    lx,
+    text,
+    stack,
+  ) => @lexer.run_regex(lx, erlang_lexer_def.force(), text, stack))
 }
 
 ///|
@@ -521,7 +518,7 @@ pub let erlang_shell_lexer_info : @lexer.LexerInfo = {
 pub fn erlang_shell_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     erlang_shell_lexer_info,
     options,
     opts => erlang_shell_lexer(options=opts),

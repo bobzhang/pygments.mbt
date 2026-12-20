@@ -136,7 +136,7 @@ let gd_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(98, 0, Nop, Some([Pop])),
     r(274, 8, Emit(tk_name_class), Some([Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "GDScriptLexer",
     [
       "root", "keywords", "builtins", "stringescape", "tdqs", "strings-double", "_tmp_0",
@@ -176,7 +176,7 @@ let gd_script_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 pub fn gd_script_lexer(
   options~ : @lexer.Options = Map([]),
 ) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     gd_script_lexer_info,
     options,
     opts => gd_script_lexer(options=opts),

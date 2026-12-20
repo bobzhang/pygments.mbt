@@ -28,7 +28,7 @@ let srcinfo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
     r(4251, 8, Emit(tk_text_whitespace), None),
     r(6768, 8, Emit(tk_text), Some([Pop, Pop])),
   ]
-  @lexer.RegexDef::new(
+  @lexer.RegexDef(
     "SrcinfoLexer",
     ["root", "assignment", "value"],
     rules,
@@ -40,7 +40,7 @@ let srcinfo_lexer_def : @lazy.Lazy[@lexer.RegexDef] = @lazy.Lazy(() => {
 ///|
 /// Creates a `SrcinfoLexer` (Srcinfo).
 pub fn srcinfo_lexer(options~ : @lexer.Options = Map([])) -> @lexer.Lexer raise {
-  @lexer.Lexer::new(
+  @lexer.Lexer(
     srcinfo_lexer_info,
     options,
     opts => srcinfo_lexer(options=opts),
