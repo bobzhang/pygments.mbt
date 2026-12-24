@@ -20,10 +20,6 @@ pub extend TokenType with Compare::{lt, le, ge, compare, gt}
 pub extend TokenType with Debug::{to_repr}
 
 ///|
-#deprecated
-pub extend TokenType with Show::{output}
-
-///|
 priv struct Registry {
   parents : Array[Int32]
   names : Array[String]
