@@ -192,8 +192,6 @@ pub fn TokenType::last(Self) -> String
 pub fn TokenType::le(Self, Self) -> Bool
 pub fn TokenType::lt(Self, Self) -> Bool
 pub fn TokenType::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::output(Self, &Logger) -> Unit
 pub fn TokenType::parent(Self) -> Self?
 pub fn TokenType::path(Self) -> Array[String]
 pub fn TokenType::split(Self) -> Array[Self]
