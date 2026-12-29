@@ -1,0 +1,52 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+/// Regenerate every generated MoonBit file from the pinned Pygments checkout.
+
+///|
+async fn find_repo_root() -> String {
+  let mut dir = @path.Path(@env.current_dir().unwrap_or("."))
+  for ;; {
+    let marker = (dir / @path.Path("scripts/PYGMENTS_COMMIT")).to_string()
+    if @fs.exists(marker) {
+      return dir.to_string()
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      return "."
+    }
+    dir = parent
+  }
+}
+
+///|
+async fn run_cmd(root : String, cmd : String, args : Array[String]) -> Unit {
+  @process.run(cmd, args, cwd=root, extra_env={ "PYTHONHASHSEED": "0" }, accepted_exit_code=code => {
+    code == 0
+  })
+  |> ignore
+}
+
+///|
+fn main {
+  let root = find_repo_root()
+  run_cmd(root, "moon", [
+    "run", "--target", "native", "scripts/fetch_pygments.mbtx",
+  ])
+  run_cmd(root, "python3", [
+    "scripts/gen_unicode_tables.py", "regex/unicode_tables.mbt",
+  ])
+  run_cmd(root, "python3", ["scripts/gen_pystr_tables.py"])
+  run_cmd(root, "python3", ["scripts/export_lexers.py"])
+  run_cmd(root, "python3", ["scripts/export_styles.py"])
+  run_cmd(root, "python3", ["scripts/export_filters.py"])
+  run_cmd(root, "python3", ["scripts/export_cli_docs.py"])
+  run_cmd(root, "moon", ["fmt"])
+}

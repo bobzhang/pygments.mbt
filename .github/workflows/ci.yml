@@ -97,9 +97,9 @@ jobs:
 
       - name: Generated files are up to date
         run: |
-          scripts/regen.sh
+          moon run --target native scripts/regen.mbtx
           git status --short
           git diff --exit-code
 
       - name: Differential tests (regex, lexers, analyse, formatters, CLI)
-        run: scripts/conformance.sh
+        run: moon run --target native scripts/conformance.mbtx

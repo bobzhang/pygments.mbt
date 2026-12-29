@@ -1,0 +1,76 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+/// Differential tests against the pinned Python Pygments: regex engine,
+/// lexers, `analyse_text`/`guess_lexer`, formatters and the `pygmentize` CLI.
+
+///|
+async fn find_repo_root() -> String {
+  let mut dir = @path.Path(@env.current_dir().unwrap_or("."))
+  for ;; {
+    let marker = (dir / @path.Path("scripts/PYGMENTS_COMMIT")).to_string()
+    if @fs.exists(marker) {
+      return dir.to_string()
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      return "."
+    }
+    dir = parent
+  }
+}
+
+///|
+async fn run_cmd(root : String, cmd : String, args : Array[String]) -> Unit {
+  @process.run(cmd, args, cwd=root, extra_env={ "PYTHONHASHSEED": "0" }, accepted_exit_code=code => {
+    code == 0
+  })
+  |> ignore
+}
+
+///|
+fn main {
+  let root = find_repo_root()
+  run_cmd(root, "moon", [
+    "run", "--target", "native", "scripts/fetch_pygments.mbtx",
+  ])
+  @fs.mkdir("\{root}/.oracle", recursive=true, allow_existing=true)
+  run_cmd(root, "python3", ["scripts/regex_oracle.py", ".oracle/regex.jsonl"])
+  run_cmd(root, "python3", ["scripts/lexer_oracle.py", ".oracle/lexers.jsonl"])
+  run_cmd(root, "python3", [
+    "scripts/analyse_oracle.py", ".oracle/lexers.jsonl", ".oracle/analyse.jsonl",
+  ])
+  run_cmd(root, "python3", ["scripts/cross_oracle.py", ".oracle/cross.jsonl"])
+  run_cmd(root, "python3", [
+    "scripts/formatter_oracle.py", ".oracle/formatters.jsonl",
+  ])
+  run_cmd(root, "moon", ["build", "--target", "native", "--release"])
+  let b = "_build/native/release/build/cmd"
+  run_cmd(root, "\{b}/regex_oracle/regex_oracle.exe", [".oracle/regex.jsonl"])
+  run_cmd(root, "\{b}/lexer_oracle/lexer_oracle.exe", [
+    ".oracle/lexers.jsonl", "--quiet",
+  ])
+  run_cmd(root, "\{b}/lexer_oracle/lexer_oracle.exe", [
+    ".oracle/cross.jsonl", "--quiet",
+  ])
+  run_cmd(root, "\{b}/lexer_oracle/lexer_oracle.exe", [
+    "--analyse", ".oracle/analyse.jsonl", "--quiet",
+  ])
+  run_cmd(root, "\{b}/formatter_oracle/formatter_oracle.exe", [
+    ".oracle/formatters.jsonl", "--quiet",
+  ])
+  run_cmd(root, "moon", [
+    "run",
+    "--target",
+    "native",
+    "scripts/cli_compare.mbtx",
+    "\{b}/pygmentize/pygmentize.exe",
+  ])
+}

@@ -1,0 +1,128 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+/// Builds the inputs used for the README performance table in `.bench/`:
+/// `python.py` (all upstream lexer modules, 4.1 MB), `c.c` (C example files
+/// x10, 1.1 MB) and `html.html` (HTML example files x40, 1.4 MB).
+
+///|
+async fn find_repo_root() -> String {
+  let mut dir = @path.Path(@env.current_dir().unwrap_or("."))
+  for ;; {
+    let marker = (dir / @path.Path("scripts/PYGMENTS_COMMIT")).to_string()
+    if @fs.exists(marker) {
+      return dir.to_string()
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      return "."
+    }
+    dir = parent
+  }
+}
+
+///|
+async fn collect_files(
+  dir_path : String,
+  matches : (String) -> Bool,
+  out : Array[String],
+) -> Unit {
+  let dir = @fs.opendir(dir_path)
+  defer dir.close()
+  while dir.next(include_hidden=true, include_special=false) is Some(ent) {
+    let full = "\{dir_path}/\{ent.name}"
+    if ent.is_dir {
+      collect_files(full, matches, out)
+    } else if matches(ent.name) {
+      out.push(full)
+    }
+  }
+}
+
+///|
+async fn concat_files(paths : Array[String]) -> Bytes {
+  let buf = Buffer()
+  for path in paths {
+    buf.write_bytesview(@fs.read_binary(path))
+  }
+  buf.to_bytes()
+}
+
+///|
+async fn write_repeated(path : String, data : Bytes, times : Int32) -> Unit {
+  let file = @fs.open(path, mode=WriteOnly, create_mode=CreateOrTruncate)
+  defer file.close()
+  for _ in 0..<times {
+    file.write(data)
+  }
+}
+
+///|
+fn main {
+  let root = find_repo_root()
+  @process.run(
+    "moon",
+    ["run", "--target", "native", "scripts/fetch_pygments.mbtx"],
+    cwd=root,
+    accepted_exit_code=code => code == 0,
+  )
+  |> ignore
+  let pyg = "\{root}/.repos/pygments"
+  let bench_dir = "\{root}/.bench"
+  @fs.mkdir(bench_dir, recursive=true, allow_existing=true)
+
+  let lexers_dir = "\{pyg}/pygments/lexers"
+  let py_files : Array[String] = []
+  for name in @fs.readdir(lexers_dir) {
+    if name.has_suffix(".py") {
+      py_files.push("\{lexers_dir}/\{name}")
+    }
+  }
+  py_files.sort_by(String::lexical_compare)
+  let py_data = concat_files(py_files)
+  @fs.write_binary(
+    "\{bench_dir}/python.py",
+    py_data,
+    create_mode=CreateOrTruncate,
+  )
+
+  let examples = "\{pyg}/tests/examplefiles"
+  let c_files : Array[String] = []
+  collect_files(
+    examples,
+    name => name.has_suffix(".c") || name.has_suffix(".h"),
+    c_files,
+  )
+  c_files.sort_by(String::lexical_compare)
+  let c_data = concat_files(c_files)
+  write_repeated("\{bench_dir}/c.c", c_data, 10)
+
+  let html_files : Array[String] = []
+  collect_files(
+    examples,
+    name => name.has_suffix(".html") || name.has_suffix(".htm"),
+    html_files,
+  )
+  html_files.sort_by(String::lexical_compare)
+  let html_data = concat_files(html_files)
+  write_repeated("\{bench_dir}/html.html", html_data, 40)
+
+  let mut total : Int64 = 0L
+  let entries = @fs.readdir(bench_dir)
+  entries.sort_by(String::lexical_compare)
+  for name in entries {
+    let size = @fs.file_size("\{bench_dir}/\{name}")
+    total += size
+    println("\{size} .bench/\{name}")
+  }
+  if entries.length() > 1 {
+    println("\{total} total")
+  }
+}
