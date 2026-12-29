@@ -86,7 +86,7 @@ moonx bobzhang/pygments/cmd/scat --langs            # all 600+ languages
 
 `cmd/pygmentize` mirrors Python's `pygmentize` (`-l -g -f -O -P -F -o -s -S -a
 -L -N -C -H -V`, `--json`); a differential script compares both
-implementations (`scripts/cli_compare.py`):
+implementations (`scripts/cli_compare.mbtx`):
 
 ```bash
 # run straight from mooncakes.io, no checkout needed
@@ -104,7 +104,7 @@ in Python without PIL.
 
 Best of 3 runs, lexing then formatting with `terminal256`, on an Apple M-series
 machine (`cmd/bench` vs `scripts/bench.py`, CPython 3.14; inputs from
-`scripts/bench_inputs.sh`):
+`scripts/bench_inputs.mbtx`):
 
 | Input | Python lex / format | native lex / format | wasm (`moonx`) lex / format |
 |---|---|---|---|
@@ -159,9 +159,9 @@ The upstream checkout is pinned in `scripts/PYGMENTS_COMMIT`; CI runs the same
 scripts on every push.
 
 ```bash
-moon test                       # unit tests (also --target js / wasm-gc)
-scripts/conformance.sh          # differential tests against Python 3.14 + Pygments
-scripts/regen.sh                # regenerate all generated MoonBit files
+moon test                                         # unit tests (also --target js / wasm-gc)
+moon run --target native scripts/conformance.mbtx # differential tests against Python 3.14 + Pygments
+moon run --target native scripts/regen.mbtx       # regenerate all generated MoonBit files
 ```
 
 ## License

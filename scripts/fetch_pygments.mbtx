@@ -1,0 +1,61 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+----
+
+///|
+/// Fetch the pinned upstream Pygments checkout into `.repos/pygments`.
+
+///|
+async fn find_repo_root() -> String {
+  let mut dir = @path.Path(@env.current_dir().unwrap_or("."))
+  for ;; {
+    let marker = (dir / @path.Path("scripts/PYGMENTS_COMMIT")).to_string()
+    if @fs.exists(marker) {
+      return dir.to_string()
+    }
+    let parent = dir.dirname()
+    if parent == dir {
+      return "."
+    }
+    dir = parent
+  }
+}
+
+///|
+async fn git(repo_dir : String, args : Array[String]) -> Unit {
+  let full_args : Array[String] = ["-C", repo_dir, ..args]
+  @process.run("git", full_args, accepted_exit_code=code => code == 0) |> ignore
+}
+
+///|
+fn main {
+  let root = find_repo_root()
+  let commit = @fs.read_text("\{root}/scripts/PYGMENTS_COMMIT")
+    .trim()
+    .to_owned()
+  let repo_dir = "\{root}/.repos/pygments"
+  if @fs.exists("\{repo_dir}/.git") {
+    let res = @process.run(
+      "git",
+      ["-C", repo_dir, "rev-parse", "HEAD"],
+      stdout=Collect,
+      stderr=Discard,
+    )
+    if res.exit_code == 0 && res.stdout_text().trim().to_owned() == commit {
+      return
+    }
+  }
+  @fs.remove(repo_dir, recursive=true, allow_missing=true)
+  @fs.mkdir(repo_dir, recursive=true, allow_existing=true)
+  git(repo_dir, ["init", "-q"])
+  git(repo_dir, [
+    "remote", "add", "origin", "https://github.com/pygments/pygments",
+  ])
+  git(repo_dir, ["fetch", "-q", "--depth", "1", "origin", commit])
+  git(repo_dir, ["checkout", "-q", "FETCH_HEAD"])
+}
