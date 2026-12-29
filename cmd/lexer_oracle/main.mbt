@@ -4,7 +4,7 @@
 ///
 /// Usage: lexer_oracle [corpus.jsonl] [-v] [--only ALIAS] [--quiet]
 ///        lexer_oracle --analyse [.oracle/analyse.jsonl] [--only CLASS] [--quiet]
-async fn main {
+fn main {
   let args = @env.args()
   let mut path = ".oracle/lexers.jsonl"
   let mut verbose = false

@@ -1,7 +1,7 @@
 ///|
 /// Times lexing and formatting of a file (best of `repeat` runs).
 /// Usage: bench <alias> <file> [repeat] [formatter]
-async fn main {
+fn main {
   let args = @env.args()
   let text = @fs.read_file(args[2]).text()
   let repeat = if args.length() > 3 {
