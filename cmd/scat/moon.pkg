@@ -5,6 +5,7 @@ import {
   "bobzhang/pygments/formatters",
   "bobzhang/pygments/styles",
   "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/io",
   "moonbitlang/core/async/os_error",
   "moonbitlang/core/async/stdio",
   "moonbitlang/core/env",

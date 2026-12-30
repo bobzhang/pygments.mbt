@@ -7,6 +7,7 @@ import {
   "bobzhang/pygments/filters",
   "bobzhang/pygments/styles",
   "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/io",
   "moonbitlang/core/async/os_error",
   "bobzhang/pygments/pystr",
   "moonbitlang/core/async/stdio",

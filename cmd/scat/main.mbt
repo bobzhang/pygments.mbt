@@ -50,6 +50,8 @@ fn error_text(e : Error) -> String {
     @lexers.ClassNotFound(msg) => msg
     @formatters.ClassNotFound(msg) => msg
     @styles.ClassNotFound(_) => "unknown style (see scat --styles)"
+    @io.ReaderError::TransportError(inner, ..) => error_text(inner)
+    @io.WriterError::TransportError(inner, ..) => error_text(inner)
     @os_error.OsError(_) as e => os_message(e)
     _ => Repr(e).to_string()
   }

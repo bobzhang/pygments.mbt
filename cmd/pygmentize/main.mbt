@@ -38,6 +38,8 @@ fn error_message(e : Error) -> String {
 /// Python's `str(OSError)`: `[Errno N] message: 'path'`.
 fn os_error_message(e : Error, path : String) -> String {
   match e {
+    @io.ReaderError::TransportError(inner, ..) => os_error_message(inner, path)
+    @io.WriterError::TransportError(inner, ..) => os_error_message(inner, path)
     @os_error.OsError(_, raw_code=errno, ..) as e =>
       "[Errno \{errno}] \{os_message(e)}: \{@pystr.repr(path)}"
     _ => error_message(e)
