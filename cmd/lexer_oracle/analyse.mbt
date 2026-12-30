@@ -2,7 +2,7 @@
 /// Compares `analyse_text` scores and `guess_lexer` results with
 /// `.oracle/analyse.jsonl` (see `scripts/analyse_oracle.py`).
 async fn run_analyse(path : String, only : String?, quiet : Bool) -> Unit {
-  let data = @fs.read_file(path).text()
+  let data = @fs.read_text(path)
   let score_bad : Map[String, Int32] = Map([])
   let mut guess_ok = 0
   let mut guess_bad = 0

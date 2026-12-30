@@ -1,12 +1,12 @@
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "bobzhang/pygments/lexer",
   "bobzhang/pygments/lexers",
   "bobzhang/pygments/formatters",
   "bobzhang/pygments/styles",
-  "moonbitlang/async/fs",
-  "moonbitlang/async/os_error",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/os_error",
+  "moonbitlang/core/async/stdio",
   "moonbitlang/core/env",
   "moonbitlang/core/encoding/utf8",
 }

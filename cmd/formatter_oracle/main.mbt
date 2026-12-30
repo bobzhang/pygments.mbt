@@ -95,7 +95,7 @@ async fn main_async() -> Unit {
     }
     i += 1
   }
-  let data = @fs.read_file(path).text()
+  let data = @fs.read_text(path)
   let token_sets : Map[String, Array[(@token.TokenType, String)]] = Map([])
   let tally = { pass: Map([]), fail: Map([]), }
   for line in data.split("\n") {
