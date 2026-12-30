@@ -15,6 +15,5 @@ description = "A port of Pygments (generic syntax highlighter) to MoonBit"
 preferred_target = "native"
 
 import {
-  "moonbitlang/async@0.22.11",
   "moonbitlang/x@0.5.10",
 }

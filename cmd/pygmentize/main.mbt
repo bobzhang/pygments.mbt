@@ -15,12 +15,12 @@ async fn main_async() -> Unit {
 
 ///|
 async fn eprint(s : String) -> Unit {
-  @stdio.stderr.write(s)
+  @stdio.stderr.text.write(s)
 }
 
 ///|
 async fn print(s : String) -> Unit {
-  @stdio.stdout.write(s)
+  @stdio.stdout.text.write(s)
 }
 
 ///|
@@ -38,7 +38,9 @@ fn error_message(e : Error) -> String {
 /// Python's `str(OSError)`: `[Errno N] message: 'path'`.
 fn os_error_message(e : Error, path : String) -> String {
   match e {
-    @os_error.OSError(errno, ..) as e =>
+    @io.ReaderError::TransportError(inner, ..) => os_error_message(inner, path)
+    @io.WriterError::TransportError(inner, ..) => os_error_message(inner, path)
+    @os_error.OsError(_, raw_code=errno, ..) as e =>
       "[Errno \{errno}] \{os_message(e)}: \{@pystr.repr(path)}"
     _ => error_message(e)
   }
@@ -61,7 +63,7 @@ fn guess_decode(data : Bytes) -> String {
 
 ///|
 async fn read_stdin() -> String {
-  guess_decode(@stdio.stdin.read_all().binary())
+  guess_decode(@stdio.stdin.read_all())
 }
 
 ///|
@@ -224,13 +226,13 @@ async fn run(argv : Array[String]) -> Int32 {
         eprint("Error: -s option not usable when input file specified\n")
         return 2
       }
-      let data = @fs.read_file(infn) catch {
+      let data = @fs.read_binary(infn) catch {
         e => {
           eprint("Error: cannot read infile: \{os_error_message(e, infn)}\n")
           return 1
         }
       }
-      code = guess_decode(data.binary())
+      code = guess_decode(data)
       if lexer is None {
         lexer = Some(
           @lexers.get_lexer_for_filename(infn, code~, options~) catch {
@@ -314,7 +316,7 @@ async fn run(argv : Array[String]) -> Int32 {
     write_aux_files(fmter, args.output)
     match args.output {
       Some(outfn) =>
-        @fs.write_file(outfn, out, permission=0o644) catch {
+        @fs.write_text(outfn, out, permission=0o644) catch {
           e => {
             eprint(
               "Error: cannot open outfile: \{os_error_message(e, outfn)}\n",
@@ -328,7 +330,7 @@ async fn run(argv : Array[String]) -> Int32 {
   }
   // -s: line by line
   let buffered = StringBuilder()
-  while @stdio.stdin.read_until("\n") is Some(line) {
+  while @stdio.stdin.text.read_until("\n") is Some(line) {
     let out = fmter.format(lexer.get_tokens(line + "\n"))
     match args.output {
       Some(_) => buffered.write_string(out)
@@ -336,7 +338,7 @@ async fn run(argv : Array[String]) -> Int32 {
     }
   }
   match args.output {
-    Some(outfn) => @fs.write_file(outfn, buffered.to_string())
+    Some(outfn) => @fs.write_text(outfn, buffered.to_string())
     None => ()
   }
   0
@@ -370,7 +372,7 @@ async fn write_aux_files(
     if aux.noclobber && @fs.exists(path) {
       continue
     }
-    @fs.write_file(path, aux.contents, permission=0o644)
+    @fs.write_text(path, aux.contents, permission=0o644)
   }
 }
 
@@ -393,18 +395,12 @@ fn default_terminal_formatter(
 }
 
 ///|
-/// The system message of an `OSError` ("No such file or directory").
-fn os_message(e : @os_error.OSError) -> String {
+/// The system message of an `OsError` ("No such file or directory").
+fn os_message(e : @os_error.OsError) -> String {
   let s = e.to_string()
-  let msg = match s.rev_find(": ") {
+  match s.rev_find(": ") {
     Some(i) => s.unsafe_substring(start=i + 2, end=s.length())
     None => s
-  }
-  // `to_string` renders `OSError("context: message")`
-  if msg.has_suffix("\")") {
-    msg.unsafe_substring(start=0, end=msg.length() - 2)
-  } else {
-    msg
   }
 }
 

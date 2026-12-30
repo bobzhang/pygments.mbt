@@ -34,7 +34,7 @@ fn main {
     run_analyse(path, only, quiet)
     return
   }
-  let data = @fs.read_file(path).text()
+  let data = @fs.read_text(path)
   let mut pass = 0
   let mut failed = 0
   let mut errors = 0

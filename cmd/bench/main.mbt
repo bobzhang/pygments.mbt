@@ -3,7 +3,7 @@
 /// Usage: bench <alias> <file> [repeat] [formatter]
 fn main {
   let args = @env.args()
-  let text = @fs.read_file(args[2]).text()
+  let text = @fs.read_text(args[2])
   let repeat = if args.length() > 3 {
     @string.parse_int(args[3]) catch {
       _ => 1

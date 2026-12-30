@@ -11,7 +11,7 @@
 async fn main_async() -> Unit {
   let code = run(@env.args()[1:].to_owned()) catch {
     e => {
-      @stdio.stderr.write("scat: \{error_text(e)}\n")
+      @stdio.stderr.text.write("scat: \{error_text(e)}\n")
       1
     }
   }
@@ -50,7 +50,9 @@ fn error_text(e : Error) -> String {
     @lexers.ClassNotFound(msg) => msg
     @formatters.ClassNotFound(msg) => msg
     @styles.ClassNotFound(_) => "unknown style (see scat --styles)"
-    @os_error.OSError(_) as e => os_message(e)
+    @io.ReaderError::TransportError(inner, ..) => error_text(inner)
+    @io.WriterError::TransportError(inner, ..) => error_text(inner)
+    @os_error.OsError(_) as e => os_message(e)
     _ => Repr(e).to_string()
   }
 }
@@ -71,7 +73,7 @@ async fn run(argv : Array[String]) -> Int32 {
     i += 1
     match a {
       "-h" | "--help" => {
-        @stdio.stdout.write(usage)
+        @stdio.stdout.text.write(usage)
         return 0
       }
       "--langs" => {
@@ -79,11 +81,11 @@ async fn run(argv : Array[String]) -> Int32 {
           .filter(e => !e.0.aliases.is_empty())
           .map(e => "\{e.0.aliases.join(", ")}: \{e.0.name}")
         names.sort()
-        @stdio.stdout.write(names.join("\n") + "\n")
+        @stdio.stdout.text.write(names.join("\n") + "\n")
         return 0
       }
       "--styles" => {
-        @stdio.stdout.write(@styles.get_all_styles().join("\n") + "\n")
+        @stdio.stdout.text.write(@styles.get_all_styles().join("\n") + "\n")
         return 0
       }
       "-n" => cfg.numbers = true
@@ -91,7 +93,9 @@ async fn run(argv : Array[String]) -> Int32 {
       "--light" => cfg.light = true
       "-l" | "-s" => {
         if i >= argv.length() {
-          @stdio.stderr.write("scat: option \{a} needs an argument\n" + usage)
+          @stdio.stderr.text.write(
+            "scat: option \{a} needs an argument\n" + usage,
+          )
           return 2
         }
         if a == "-l" {
@@ -103,7 +107,7 @@ async fn run(argv : Array[String]) -> Int32 {
       }
       _ =>
         if a.has_prefix("-") && a != "-" {
-          @stdio.stderr.write("scat: unknown option \{a}\n" + usage)
+          @stdio.stderr.text.write("scat: unknown option \{a}\n" + usage)
           return 2
         } else {
           cfg.files.push(a)
@@ -117,20 +121,20 @@ async fn run(argv : Array[String]) -> Int32 {
   let mut status = 0
   for file in cfg.files {
     let text = if file == "-" {
-      decode(@stdio.stdin.read_all().binary())
+      decode(@stdio.stdin.read_all())
     } else {
       decode(
-        (@fs.read_file(file) catch {
+        @fs.read_binary(file) catch {
           e => {
-            @stdio.stderr.write("scat: \{file}: \{error_text(e)}\n")
+            @stdio.stderr.text.write("scat: \{file}: \{error_text(e)}\n")
             status = 1
             continue
           }
-        }).binary(),
+        },
       )
     }
     let lexer = pick_lexer(cfg.lang, file, text)
-    @stdio.stdout.write(formatter.format(lexer.get_tokens(text)))
+    @stdio.stdout.text.write(formatter.format(lexer.get_tokens(text)))
   }
   status
 }
@@ -203,18 +207,12 @@ fn decode(data : Bytes) -> String {
 }
 
 ///|
-/// The system message of an `OSError` ("No such file or directory").
-fn os_message(e : @os_error.OSError) -> String {
+/// The system message of an `OsError` ("No such file or directory").
+fn os_message(e : @os_error.OsError) -> String {
   let s = e.to_string()
-  let msg = match s.rev_find(": ") {
+  match s.rev_find(": ") {
     Some(i) => s.unsafe_substring(start=i + 2, end=s.length())
     None => s
-  }
-  // `to_string` renders `OSError("context: message")`
-  if msg.has_suffix("\")") {
-    msg.unsafe_substring(start=0, end=msg.length() - 2)
-  } else {
-    msg
   }
 }
 

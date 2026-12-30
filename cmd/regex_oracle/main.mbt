@@ -5,7 +5,7 @@ async fn main_async() -> Unit {
   let args = @env.args()
   let path = if args.length() > 1 { args[1] } else { ".oracle/regex.jsonl" }
   let verbose = args.contains("-v")
-  let data = @fs.read_file(path).text()
+  let data = @fs.read_text(path)
   let lines = data.split("\n").to_array()
   guard @json.parse(lines[0]) is { "texts": Array(texts_json), .. } else {
     fail("bad header")
