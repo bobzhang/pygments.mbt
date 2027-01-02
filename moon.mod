@@ -1,6 +1,6 @@
 name = "bobzhang/pygments"
 
-version = "0.2.11"
+version = "0.2.12"
 
 readme = "README.mbt.md"
 
